@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeJobs360 - Admin Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    :root {
+      --ink: #0E1A35;
+      --brand-blue: #1D63EB;
+      --royal: #123FA8;
+      --icon-blue: #1E60D5;
+      --ice: #EEF3FF;
+      --ice-line: #DCE5F7;
+      --gold: #D99A2B;
+      --sand: #F3ECDF;
+      --sage: #2F7D62;
+      --white: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background-color: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-fraunces {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-[#0E1A35] relative"><div aria-hidden="true" class="hidden lg:block absolute left-0 top-0 bottom-0 w-[232px] bg-[#EEF3FF] border-r border-[#DCE5F7] pointer-events-none z-0"></div>
+<!-- Mobile Backdrop -->
+<div aria-hidden="true" class="fixed inset-0 z-40 hidden bg-[#0E1A35]/40 lg:hidden" id="sidebar-backdrop"></div>
+<!-- Left Sidebar (Light) -->
+<aside class="fixed inset-y-0 left-0 z-50 flex w-[232px] -translate-x-full flex-col justify-between border-r border-[#DCE5F7] bg-[#EEF3FF] px-4 py-6 transition-transform duration-200 lg:translate-x-0" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="flex items-start justify-between px-1">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-2.5 focus:outline-none" href="#">
+<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white">
+<svg aria-label="SAFE" class="h-[27px] w-auto" role="img" viewbox="0 0 582 628" xmlns="http://www.w3.org/2000/svg">
+<path d="M2 315 L536 2 L504 182 L291 308 C225 284 120 280 2 315 Z" fill="#3A86AD"></path>
+<path d="M52 475 L298 332 C395 350 436 430 431 525 C335 442 190 440 52 475 Z" fill="#3A86AD"></path>
+<path d="M320 316 L500 208 L446 461 C430 385 392 338 320 316 Z" fill="#155892"></path>
+<path d="M523 200 L580 167 L493 627 C485 598 470 570 449 547 Z" fill="#3A86AD"></path>
+<text fill="#155892" font-family="Plus Jakarta Sans, sans-serif" font-size="108" font-style="italic" font-weight="600" textlength="290" x="92" y="601">SAFE</text>
+</svg>
+</div>
+<span aria-hidden="true" class="h-6 w-px bg-[#DCE5F7]"></span>
+<span class="font-fraunces text-[21px] leading-none text-[#0E1A35]">Jobs<span class="text-[#123FA8]">360</span></span>
+</a>
+<span class="inline-flex w-fit items-center rounded-full bg-[#0E1A35] px-2.5 py-0.5 text-[11px] font-semibold text-white">Admin</span>
+</div>
+<button aria-label="Close menu" class="flex h-9 w-9 items-center justify-center rounded-full text-[#0E1A35]/75 hover:bg-white lg:hidden" id="sidebar-close" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Navigation -->
+<nav aria-label="Admin Navigation" class="mt-8 flex flex-col gap-1">
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] bg-[#0E1A35] px-3.5 text-[14px] font-semibold text-white whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+<span>Overview</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">work</span>
+<span>Manage Jobs</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Add New Job</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span>Manage Applications</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Manage Users</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Logout -->
+<div class="border-t border-[#DCE5F7] pt-3">
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Right Content Shell -->
+<div class="flex min-h-screen flex-col lg:ml-[232px]">
+<!-- Top Bar -->
+<header class="border-b border-[#0E1A35]/10 bg-white px-5 py-3.5 sm:px-8">
+<div class="flex min-h-[44px] items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<button aria-label="Open menu" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0E1A35] text-white lg:hidden" id="sidebar-open" type="button">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+</button>
+<h1 class="font-fraunces leading-tight text-[#0E1A35] text-[20px] sm:text-[24px] whitespace-nowrap">Admin Dashboard</h1>
+</div>
+<div class="flex items-center gap-3">
+<!-- Desktop Search -->
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-[#0E1A35]/60">search</span>
+<input class="h-[44px] rounded-full border border-[#0E1A35]/20 bg-white pl-10 pr-4 text-[13px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none md:w-[220px] min-[1200px]:w-[310px] text-ellipsis" placeholder="Search jobs, candidates, companies" type="text"/>
+</div>
+<!-- Bell Button -->
+<button aria-label="Notifications" class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span aria-hidden="true" class="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-[#D99A2B]"></span>
+</button>
+<!-- Profile Dropdown -->
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="true" class="flex items-center gap-2.5 rounded-full border border-[#0E1A35]/15 bg-white p-1 md:pr-3.5" id="profile-menu-btn" type="button">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0E1A35] text-[13px] font-semibold text-white">NS</span>
+<span class="hidden text-[14px] font-semibold text-[#0E1A35] md:inline whitespace-nowrap">Neha Sharma</span>
+<span class="material-symbols-outlined hidden text-[18px] text-[#0E1A35]/60 md:inline">keyboard_arrow_down</span>
+</button>
+<div class="absolute right-0 z-30 mt-2 hidden w-44 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" id="profile-dropdown" role="menu">
+<a class="block px-4 py-2 text-[14px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" href="#" role="menuitem">My Account</a>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<a class="block px-4 py-2 text-[14px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" href="#" role="menuitem">Logout</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Mobile Search Row (<768px) -->
+<div class="relative mt-3 md:hidden">
+<span class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-[#0E1A35]/60">search</span>
+<input class="h-[44px] w-full rounded-full border border-[#0E1A35]/20 bg-white pl-10 pr-4 text-[13px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none" placeholder="Search jobs, candidates, companies" type="text"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex flex-1 flex-col gap-[28px] bg-white p-5 sm:p-8">
+<!-- Section 1: Welcome -->
+<section aria-label="Welcome" class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+<div>
+<h2 class="font-fraunces text-[30px] leading-tight text-[#0E1A35]">Welcome back, Admin!</h2>
+<p class="mt-1 text-[15px] text-[#0E1A35]/65">Here's what's happening across SAFEJOBS360 today.</p>
+</div>
+<p class="text-[13px] text-[#0E1A35]/65">Tuesday, 22 December 2026</p>
+</section>
+<!-- Section 2: Quick Actions -->
+<section aria-label="Quick Actions">
+<p class="mb-2.5 text-[13px] font-semibold text-[#0E1A35]">Quick Actions</p>
+<div class="flex flex-wrap items-center gap-2.5">
+<a class="inline-flex h-10 items-center gap-2 rounded-full bg-[#1D63EB] px-4 text-[13px] font-semibold text-white" href="#">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add New Job</span>
+</a>
+<a class="inline-flex h-10 items-center gap-2 rounded-full border border-[#0E1A35]/15 bg-white px-4 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" href="#">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">work</span>
+<span>Manage Jobs</span>
+</a>
+<a class="inline-flex h-10 items-center gap-2 rounded-full border border-[#0E1A35]/15 bg-white px-4 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" href="#">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>
+<span>Review Applications</span>
+</a>
+<a class="inline-flex h-10 items-center gap-2 rounded-full border border-[#0E1A35]/15 bg-white px-4 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" href="#">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">group</span>
+<span>Manage Users</span>
+</a>
+</div>
+</section>
+<!-- Section 3: Statistics -->
+<section aria-label="Statistics" class="overflow-hidden rounded-[20px] border border-[#0E1A35]/10 bg-white">
+<div class="grid grid-cols-1 divide-y divide-[#0E1A35]/10 sm:grid-cols-2 sm:divide-y-0 min-[1200px]:grid-cols-4 min-[1200px]:divide-x">
+<!-- Stat 1 -->
+<div class="p-[22px] sm:border-b sm:border-r sm:border-[#0E1A35]/10 min-[1200px]:border-b-0 min-[1200px]:border-r-0">
+<div class="flex items-center gap-2 text-[13px] font-medium text-[#0E1A35]/75">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">group</span>
+<span>Total Registered Users</span>
+</div>
+<p class="font-fraunces mt-2.5 text-[34px] leading-none text-[#0E1A35]">12,450</p>
+<div class="mt-2.5 flex items-center gap-1.5 text-[12px]">
+<span class="inline-flex items-center font-semibold text-[#2F7D62]">
+<span class="material-symbols-outlined text-[15px]">arrow_upward</span>8.4%
+              </span>
+<span class="text-[#0E1A35]/60">vs end of November</span>
+</div>
+<div class="mt-3 flex h-1 w-full gap-[2px] overflow-hidden rounded-full"><div class="h-full bg-[#123FA8]" style="width: 92.3%;"></div><div class="h-full bg-[#1D63EB]" style="width: 7.7%;"></div></div>
+</div>
+<!-- Stat 2 -->
+<div class="p-[22px] sm:border-b sm:border-[#0E1A35]/10 min-[1200px]:border-b-0">
+<div class="flex items-center gap-2 text-[13px] font-medium text-[#0E1A35]/75">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">work</span>
+<span>Active Jobs</span>
+</div>
+<p class="font-fraunces mt-2.5 text-[34px] leading-none text-[#0E1A35]">186</p>
+<div class="mt-2.5 flex items-center gap-1.5 text-[12px]">
+<span class="inline-flex items-center font-semibold text-[#2F7D62]">
+<span class="material-symbols-outlined text-[15px]">arrow_upward</span>5.1%
+              </span>
+<span class="text-[#0E1A35]/60">vs end of November</span>
+</div>
+<div class="mt-3 flex h-1 w-full gap-[2px] overflow-hidden rounded-full"><div class="h-full bg-[#123FA8]" style="width: 95.2%;"></div><div class="h-full bg-[#1D63EB]" style="width: 4.8%;"></div></div>
+</div>
+<!-- Stat 3 -->
+<div class="p-[22px] sm:border-r sm:border-[#0E1A35]/10 min-[1200px]:border-r-0">
+<div class="flex items-center gap-2 text-[13px] font-medium text-[#0E1A35]/75">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>
+<span>Total Applications</span>
+</div>
+<p class="font-fraunces mt-2.5 text-[34px] leading-none text-[#0E1A35]">8,920</p>
+<div class="mt-2.5 flex items-center gap-1.5 text-[12px]">
+<span class="inline-flex items-center font-semibold text-[#2F7D62]">
+<span class="material-symbols-outlined text-[15px]">arrow_upward</span>15.2%
+              </span>
+<span class="text-[#0E1A35]/60">vs end of November</span>
+</div>
+<div class="mt-3 flex h-1 w-full gap-[2px] overflow-hidden rounded-full"><div class="h-full bg-[#123FA8]" style="width: 86.8%;"></div><div class="h-full bg-[#1D63EB]" style="width: 13.2%;"></div></div>
+</div>
+<!-- Stat 4 -->
+<div class="p-[22px]">
+<div class="flex items-center gap-2 text-[13px] font-medium text-[#0E1A35]/75">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">fact_check</span>
+<span>Shortlisted Candidates</span>
+</div>
+<p class="font-fraunces mt-2.5 text-[34px] leading-none text-[#0E1A35]">1,240</p>
+<div class="mt-2.5 flex items-center gap-1.5 text-[12px]">
+<span class="inline-flex items-center font-semibold text-[#2F7D62]">
+<span class="material-symbols-outlined text-[15px]">arrow_upward</span>8.0%
+              </span>
+<span class="text-[#0E1A35]/60">vs end of November</span>
+</div>
+<div class="mt-3 flex h-1 w-full gap-[2px] overflow-hidden rounded-full"><div class="h-full bg-[#123FA8]" style="width: 92.6%;"></div><div class="h-full bg-[#1D63EB]" style="width: 7.4%;"></div></div>
+</div>
+</div>
+</section>
+<!-- Section 4: Analytics -->
+<section aria-label="Analytics">
+<div class="mb-4 flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+<h3 class="font-fraunces text-[22px] leading-tight text-[#0E1A35]">Analytics</h3>
+<p class="text-[13px] text-[#0E1A35]/60">July to December 2026. December is up to the 22nd.</p>
+</div>
+<div class="grid grid-cols-1 gap-5 min-[1200px]:grid-cols-12">
+<!-- Large Chart Card (~58% -> 7 cols) -->
+<div class="flex flex-col rounded-[20px] border border-[#0E1A35]/10 bg-white p-[22px] min-[1200px]:col-span-7">
+<div>
+<h4 class="text-[15px] font-semibold text-[#0E1A35]">Application trends</h4>
+<p class="mt-0.5 text-[12px] text-[#0E1A35]/60">Applications received per month</p>
+</div>
+<div class="mt-4 w-full"><svg aria-label="Application trends line chart" class="hidden h-auto w-full sm:block" role="img" viewbox="0 0 520 390"><line stroke="#0E1A35" stroke-opacity="0.1" stroke-width="1" x1="48" x2="508" y1="350" y2="350"></line><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="end" x="40" y="354">0</text><line stroke="#0E1A35" stroke-opacity="0.1" stroke-width="1" x1="48" x2="508" y1="267.5" y2="267.5"></line><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="end" x="40" y="271.5">500</text><line stroke="#0E1A35" stroke-opacity="0.1" stroke-width="1" x1="48" x2="508" y1="185" y2="185"></line><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="end" x="40" y="189">1,000</text><line stroke="#0E1A35" stroke-opacity="0.1" stroke-width="1" x1="48" x2="508" y1="102.5" y2="102.5"></line><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="end" x="40" y="106.5">1,500</text><line stroke="#0E1A35" stroke-opacity="0.1" stroke-width="1" x1="48" x2="508" y1="20" y2="20"></line><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="end" x="40" y="24">2,000</text><polyline fill="none" points="86,188.3 163,165.2 240,142.1 317,120.7 394,100.9" stroke="#1D63EB" stroke-width="2.5"></polyline><line stroke="#1D63EB" stroke-dasharray="5 4" stroke-width="2.5" x1="394" x2="471" y1="100.9" y2="155.3"></line><circle cx="86" cy="188.3" fill="#FFFFFF" r="4.5" stroke="#1D63EB" stroke-width="2.5"></circle><circle cx="163" cy="165.2" fill="#FFFFFF" r="4.5" stroke="#1D63EB" stroke-width="2.5"></circle><circle cx="240" cy="142.1" fill="#FFFFFF" r="4.5" stroke="#1D63EB" stroke-width="2.5"></circle><circle cx="317" cy="120.7" fill="#FFFFFF" r="4.5" stroke="#1D63EB" stroke-width="2.5"></circle><circle cx="394" cy="100.9" fill="#FFFFFF" r="4.5" stroke="#1D63EB" stroke-width="2.5"></circle><circle cx="471" cy="155.3" fill="#FFFFFF" r="4.5" stroke="#1D63EB" stroke-width="2.5"></circle><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" style="paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round;" text-anchor="middle" x="86" y="174.3">980</text><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" style="paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round;" text-anchor="middle" x="163" y="151.2">1,120</text><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" style="paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round;" text-anchor="middle" x="240" y="128.1">1,260</text><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" style="paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round;" text-anchor="middle" x="317" y="106.7">1,390</text><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" style="paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round;" text-anchor="middle" x="394" y="86.9">1,510</text><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" style="paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round;" text-anchor="middle" x="471" y="141.3">1,180</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="86" y="374">Jul</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="163" y="374">Aug</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="240" y="374">Sep</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="317" y="374">Oct</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="394" y="374">Nov</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="471" y="374">Dec</text></svg><svg aria-label="Application trends line chart" class="h-auto w-full sm:hidden" role="img" viewbox="0 0 290 220"><line stroke="#0E1A35" stroke-opacity="0.1" stroke-width="1" x1="40" x2="282" y1="190" y2="190"></line><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="end" x="34" y="194">0</text><line stroke="#0E1A35" stroke-opacity="0.1" stroke-width="1" x1="40" x2="282" y1="105" y2="105"></line><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="end" x="34" y="109">1,000</text><line stroke="#0E1A35" stroke-opacity="0.1" stroke-width="1" x1="40" x2="282" y1="20" y2="20"></line><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="end" x="34" y="24">2,000</text><polyline fill="none" points="56,106.7 97,94.8 138,82.9 179,71.8 220,61.6" stroke="#1D63EB" stroke-width="2.5"></polyline><line stroke="#1D63EB" stroke-dasharray="5 4" stroke-width="2.5" x1="220" x2="261" y1="61.6" y2="89.7"></line><circle cx="56" cy="106.7" fill="#FFFFFF" r="4" stroke="#1D63EB" stroke-width="2"></circle><circle cx="97" cy="94.8" fill="#FFFFFF" r="4" stroke="#1D63EB" stroke-width="2"></circle><circle cx="138" cy="82.9" fill="#FFFFFF" r="4" stroke="#1D63EB" stroke-width="2"></circle><circle cx="179" cy="71.8" fill="#FFFFFF" r="4" stroke="#1D63EB" stroke-width="2"></circle><circle cx="220" cy="61.6" fill="#FFFFFF" r="4" stroke="#1D63EB" stroke-width="2"></circle><circle cx="261" cy="89.7" fill="#FFFFFF" r="4" stroke="#1D63EB" stroke-width="2"></circle><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" style="paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round;" text-anchor="middle" x="56" y="95.7">980</text><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" style="paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round;" text-anchor="middle" x="97" y="83.8">1,120</text><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" style="paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round;" text-anchor="middle" x="138" y="71.9">1,260</text><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" style="paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round;" text-anchor="middle" x="179" y="60.8">1,390</text><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" style="paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round;" text-anchor="middle" x="220" y="50.6">1,510</text><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" style="paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round;" text-anchor="middle" x="261" y="78.7">1,180</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="56" y="210">Jul</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="97" y="210">Aug</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="138" y="210">Sep</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="179" y="210">Oct</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="220" y="210">Nov</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="261" y="210">Dec</text></svg></div>
+</div>
+<!-- Right Stacked Small Charts (~42% -> 5 cols) -->
+<div class="flex flex-col gap-5 min-[1200px]:col-span-5">
+<!-- Small Chart 1: Job posting trends -->
+<div class="rounded-[20px] border border-[#0E1A35]/10 bg-white p-[22px]">
+<h4 class="text-[15px] font-semibold text-[#0E1A35]">Job posting trends</h4>
+<p class="mt-0.5 text-[12px] text-[#0E1A35]/60">New jobs posted per month</p>
+<div class="mt-3 w-full"><svg aria-label="Job posting trends bar chart" class="hidden h-auto w-full sm:block" role="img" viewbox="0 0 420 150"><line stroke="#0E1A35" stroke-opacity="0.1" stroke-width="1" x1="16" x2="404" y1="120" y2="120"></line><rect fill="#123FA8" height="49" rx="4" width="28" x="36" y="71"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="50" y="64">38</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="50" y="140">Jul</text><rect fill="#123FA8" height="54" rx="4" width="28" x="99" y="66"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="113" y="59">42</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="113" y="140">Aug</text><rect fill="#123FA8" height="60" rx="4" width="28" x="162" y="60"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="176" y="53">47</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="176" y="140">Sep</text><rect fill="#123FA8" height="71" rx="4" width="28" x="225" y="49"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="239" y="42">55</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="239" y="140">Oct</text><rect fill="#123FA8" height="78" rx="4" width="28" x="288" y="42"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="302" y="35">61</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="302" y="140">Nov</text><rect fill="#123FA8" fill-opacity="0.45" height="57" rx="4" width="28" x="351" y="63"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="365" y="56">44</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="365" y="140">Dec</text></svg><svg aria-label="Job posting trends bar chart" class="h-auto w-full sm:hidden" role="img" viewbox="0 0 290 220"><line stroke="#0E1A35" stroke-opacity="0.1" stroke-width="1" x1="8" x2="282" y1="190" y2="190"></line><rect fill="#123FA8" height="81" rx="4" width="26" x="17" y="109"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="30" y="101">38</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="30" y="210">Jul</text><rect fill="#123FA8" height="90" rx="4" width="26" x="63" y="100"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="76" y="92">42</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="76" y="210">Aug</text><rect fill="#123FA8" height="100" rx="4" width="26" x="109" y="90"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="122" y="82">47</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="122" y="210">Sep</text><rect fill="#123FA8" height="117" rx="4" width="26" x="155" y="73"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="168" y="65">55</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="168" y="210">Oct</text><rect fill="#123FA8" height="130" rx="4" width="26" x="201" y="60"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="214" y="52">61</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="214" y="210">Nov</text><rect fill="#123FA8" fill-opacity="0.45" height="94" rx="4" width="26" x="247" y="96"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="260" y="88">44</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="260" y="210">Dec</text></svg></div>
+</div>
+<!-- Small Chart 2: Candidate registrations -->
+<div class="rounded-[20px] border border-[#0E1A35]/10 bg-white p-[22px]">
+<h4 class="text-[15px] font-semibold text-[#0E1A35]">Candidate registrations</h4>
+<p class="mt-0.5 text-[12px] text-[#0E1A35]/60">New candidates per month</p>
+<div class="mt-3 w-full"><svg aria-label="Candidate registrations bar chart" class="hidden h-auto w-full sm:block" role="img" viewbox="0 0 420 150"><line stroke="#0E1A35" stroke-opacity="0.1" stroke-width="1" x1="16" x2="404" y1="120" y2="120"></line><rect fill="#0E1A35" height="49" rx="4" width="28" x="36" y="71"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="50" y="64">820</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="50" y="140">Jul</text><rect fill="#0E1A35" height="55" rx="4" width="28" x="99" y="65"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="113" y="58">910</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="113" y="140">Aug</text><rect fill="#0E1A35" height="62" rx="4" width="28" x="162" y="58"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="176" y="51">1,040</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="176" y="140">Sep</text><rect fill="#0E1A35" height="71" rx="4" width="28" x="225" y="49"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="239" y="42">1,180</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="239" y="140">Oct</text><rect fill="#0E1A35" height="79" rx="4" width="28" x="288" y="41"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="302" y="34">1,320</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="302" y="140">Nov</text><rect fill="#0E1A35" fill-opacity="0.45" height="58" rx="4" width="28" x="351" y="62"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="365" y="55">960</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="365" y="140">Dec</text></svg><svg aria-label="Candidate registrations bar chart" class="h-auto w-full sm:hidden" role="img" viewbox="0 0 290 220"><line stroke="#0E1A35" stroke-opacity="0.1" stroke-width="1" x1="8" x2="282" y1="190" y2="190"></line><rect fill="#0E1A35" height="81" rx="4" width="26" x="17" y="109"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="30" y="101">820</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="30" y="210">Jul</text><rect fill="#0E1A35" height="90" rx="4" width="26" x="63" y="100"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="76" y="92">910</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="76" y="210">Aug</text><rect fill="#0E1A35" height="102" rx="4" width="26" x="109" y="88"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="122" y="80">1,040</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="122" y="210">Sep</text><rect fill="#0E1A35" height="116" rx="4" width="26" x="155" y="74"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="168" y="66">1,180</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="168" y="210">Oct</text><rect fill="#0E1A35" height="130" rx="4" width="26" x="201" y="60"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="214" y="52">1,320</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="214" y="210">Nov</text><rect fill="#0E1A35" fill-opacity="0.45" height="95" rx="4" width="26" x="247" y="95"></rect><text fill="#0E1A35" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="260" y="87">960</text><text fill="#0E1A35" fill-opacity="0.6" font-family="Plus Jakarta Sans, sans-serif" font-size="12" text-anchor="middle" x="260" y="210">Dec</text></svg></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: Recent Job Postings -->
+<section aria-label="Recent Job Postings">
+<div class="mb-4 flex items-center justify-between gap-4">
+<h3 class="font-fraunces text-[22px] leading-tight text-[#0E1A35]">Recent Job Postings</h3>
+<a class="text-[13px] font-semibold text-[#1D63EB] hover:underline" href="#">Manage Jobs</a>
+</div>
+<div class="w-full">
+<!-- Desktop Table Header -->
+<div class="hidden rounded-t-[12px] bg-[#EEF3FF] px-4 py-3 text-[12px] font-semibold text-[#0E1A35] min-[1200px]:grid min-[1200px]:grid-cols-[minmax(0,1.4fr)_minmax(0,1.3fr)_96px_96px_110px_110px_100px] min-[1200px]:gap-3">
+<span>Job Title</span>
+<span>Company / Department</span>
+<span>Location</span>
+<span>Applications</span>
+<span>Posted Date</span>
+<span>Status</span>
+<span>Actions</span>
+</div>
+<div class="divide-y divide-[#0E1A35]/10 border-b border-[#0E1A35]/10 text-[13px]">
+<!-- Row 1 -->
+<div class="py-4 min-[1200px]:grid min-[1200px]:min-h-[60px] min-[1200px]:grid-cols-[minmax(0,1.4fr)_minmax(0,1.3fr)_96px_96px_110px_110px_100px] min-[1200px]:items-center min-[1200px]:gap-3 min-[1200px]:px-4 min-[1200px]:py-2.5">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<p class="font-semibold text-[#0E1A35]">Relationship Manager, Wealth</p>
+<div class="shrink-0 min-[1200px]:order-6">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Active
+                  </span>
+</div>
+</div>
+<div class="mt-1 min-[1200px]:order-2 min-[1200px]:mt-0">
+<p class="font-semibold text-[#0E1A35]">Aravali Wealth Partners</p>
+<p class="text-[12px] text-[#0E1A35]/60">Private Clients</p>
+</div>
+<div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[#0E1A35]/75 min-[1200px]:contents">
+<span class="min-[1200px]:order-3"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Jaipur</span>
+<span class="min-[1200px]:order-4"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applications: </span>64</span>
+<span class="min-[1200px]:order-5"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Posted: </span>21 Dec 2026</span>
+</div>
+<div class="mt-2.5 flex items-center gap-3 min-[1200px]:order-7 min-[1200px]:mt-0">
+<a class="font-semibold text-[#1D63EB] hover:underline" href="#">View</a>
+<a class="font-semibold text-[#1D63EB] hover:underline" href="#">Edit</a>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="py-4 min-[1200px]:grid min-[1200px]:min-h-[60px] min-[1200px]:grid-cols-[minmax(0,1.4fr)_minmax(0,1.3fr)_96px_96px_110px_110px_100px] min-[1200px]:items-center min-[1200px]:gap-3 min-[1200px]:px-4 min-[1200px]:py-2.5">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<p class="font-semibold text-[#0E1A35]">Credit Underwriter</p>
+<div class="shrink-0 min-[1200px]:order-6">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Active
+                  </span>
+</div>
+</div>
+<div class="mt-1 min-[1200px]:order-2 min-[1200px]:mt-0">
+<p class="font-semibold text-[#0E1A35]">Marudhara Capital Finance</p>
+<p class="text-[12px] text-[#0E1A35]/60">Risk</p>
+</div>
+<div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[#0E1A35]/75 min-[1200px]:contents">
+<span class="min-[1200px]:order-3"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Jodhpur</span>
+<span class="min-[1200px]:order-4"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applications: </span>38</span>
+<span class="min-[1200px]:order-5"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Posted: </span>20 Dec 2026</span>
+</div>
+<div class="mt-2.5 flex items-center gap-3 min-[1200px]:order-7 min-[1200px]:mt-0">
+<a class="font-semibold text-[#1D63EB] hover:underline" href="#">View</a>
+<a class="font-semibold text-[#1D63EB] hover:underline" href="#">Edit</a>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="py-4 min-[1200px]:grid min-[1200px]:min-h-[60px] min-[1200px]:grid-cols-[minmax(0,1.4fr)_minmax(0,1.3fr)_96px_96px_110px_110px_100px] min-[1200px]:items-center min-[1200px]:gap-3 min-[1200px]:px-4 min-[1200px]:py-2.5">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<p class="font-semibold text-[#0E1A35]">Branch Operations Manager</p>
+<div class="shrink-0 min-[1200px]:order-6">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#0E1A35]/15 bg-white px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full border-[1.5px] border-[#0E1A35]/60"></span>Draft
+                  </span>
+</div>
+</div>
+<div class="mt-1 min-[1200px]:order-2 min-[1200px]:mt-0">
+<p class="font-semibold text-[#0E1A35]">Navkiran Small Finance Bank</p>
+<p class="text-[12px] text-[#0E1A35]/60">Operations</p>
+</div>
+<div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[#0E1A35]/75 min-[1200px]:contents">
+<span class="min-[1200px]:order-3"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Lucknow</span>
+<span class="min-[1200px]:order-4"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applications: </span>0</span>
+<span class="min-[1200px]:order-5">Not posted</span>
+</div>
+<div class="mt-2.5 flex items-center gap-3 min-[1200px]:order-7 min-[1200px]:mt-0">
+<a class="font-semibold text-[#1D63EB] hover:underline" href="#">View</a>
+<a class="font-semibold text-[#1D63EB] hover:underline" href="#">Edit</a>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="py-4 min-[1200px]:grid min-[1200px]:min-h-[60px] min-[1200px]:grid-cols-[minmax(0,1.4fr)_minmax(0,1.3fr)_96px_96px_110px_110px_100px] min-[1200px]:items-center min-[1200px]:gap-3 min-[1200px]:px-4 min-[1200px]:py-2.5">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<p class="font-semibold text-[#0E1A35]">Equity Dealer, NISM Certified</p>
+<div class="shrink-0 min-[1200px]:order-6">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Active
+                  </span>
+</div>
+</div>
+<div class="mt-1 min-[1200px]:order-2 min-[1200px]:mt-0">
+<p class="font-semibold text-[#0E1A35]">Dhanvriksh Broking</p>
+<p class="text-[12px] text-[#0E1A35]/60">Trading Desk</p>
+</div>
+<div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[#0E1A35]/75 min-[1200px]:contents">
+<span class="min-[1200px]:order-3"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Ahmedabad</span>
+<span class="min-[1200px]:order-4"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applications: </span>92</span>
+<span class="min-[1200px]:order-5"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Posted: </span>17 Dec 2026</span>
+</div>
+<div class="mt-2.5 flex items-center gap-3 min-[1200px]:order-7 min-[1200px]:mt-0">
+<a class="font-semibold text-[#1D63EB] hover:underline" href="#">View</a>
+<a class="font-semibold text-[#1D63EB] hover:underline" href="#">Edit</a>
+</div>
+</div>
+<!-- Row 5 -->
+<div class="py-4 min-[1200px]:grid min-[1200px]:min-h-[60px] min-[1200px]:grid-cols-[minmax(0,1.4fr)_minmax(0,1.3fr)_96px_96px_110px_110px_100px] min-[1200px]:items-center min-[1200px]:gap-3 min-[1200px]:px-4 min-[1200px]:py-2.5">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<p class="font-semibold text-[#0E1A35]">KYC Operations Analyst</p>
+<div class="shrink-0 min-[1200px]:order-6">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#0E1A35]/15 bg-white px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#0E1A35]/40"></span>Closed
+                  </span>
+</div>
+</div>
+<div class="mt-1 min-[1200px]:order-2 min-[1200px]:mt-0">
+<p class="font-semibold text-[#0E1A35]">Sahyadri Payments</p>
+<p class="text-[12px] text-[#0E1A35]/60">Compliance</p>
+</div>
+<div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[#0E1A35]/75 min-[1200px]:contents">
+<span class="min-[1200px]:order-3"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Pune</span>
+<span class="min-[1200px]:order-4"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applications: </span>117</span>
+<span class="min-[1200px]:order-5"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Posted: </span>12 Dec 2026</span>
+</div>
+<div class="mt-2.5 flex items-center gap-3 min-[1200px]:order-7 min-[1200px]:mt-0">
+<a class="font-semibold text-[#1D63EB] hover:underline" href="#">View</a>
+<a class="font-semibold text-[#1D63EB] hover:underline" href="#">Edit</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 6: Two Columns (~60/40 from 1200px) -->
+<section aria-label="Recent Activity" class="grid grid-cols-1 gap-6 min-[1200px]:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
+<!-- Left: Recent Applications (~60% -> 7 cols) -->
+<div class="">
+<div class="mb-4 flex items-center justify-between gap-4">
+<h3 class="font-fraunces text-[22px] leading-tight text-[#0E1A35]">Recent Applications</h3>
+<a class="text-[13px] font-semibold text-[#1D63EB] hover:underline" href="#">Review Applications</a>
+</div>
+<div class="hidden rounded-t-[12px] bg-[#EEF3FF] py-3 text-[12px] font-semibold text-[#0E1A35] min-[1200px]:grid min-[1200px]:grid-cols-[112px_minmax(0,1fr)_84px_142px_34px] gap-x-[10px] px-3">
+<span>Candidate</span>
+<span>Applied Job</span>
+<span>Date</span>
+<span>Status</span>
+<span>Action</span>
+</div>
+<div class="divide-y divide-[#0E1A35]/10 border-b border-[#0E1A35]/10 text-[13px]">
+<!-- App 1 -->
+<div class="py-3.5 min-[1200px]:grid min-[1200px]:min-h-[60px] min-[1200px]:items-center min-[1200px]:py-2.5 min-[1200px]:grid-cols-[112px_minmax(0,1fr)_84px_142px_34px] gap-x-[10px] px-3">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<p class="font-semibold text-[#0E1A35] whitespace-nowrap">Priya Nair</p>
+<div class="shrink-0 min-[1200px]:order-4">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#0E1A35]/15 bg-white px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full border-[1.5px] border-[#1E60D5]"></span>Applied
+                  </span>
+</div>
+</div>
+<p class="mt-1 text-[#0E1A35]/75 min-[1200px]:order-2 min-[1200px]:mt-0 line-clamp-2">Equity Dealer, NISM Certified</p>
+<div class="mt-2 flex items-center justify-between gap-3 min-[1200px]:contents">
+<span class="text-[#0E1A35]/60 min-[1200px]:order-3 whitespace-nowrap"><span class="font-semibold min-[1200px]:hidden">Date: </span>22 Dec 2026</span>
+<a class="font-semibold text-[#1D63EB] hover:underline min-[1200px]:order-5" href="#">View</a>
+</div>
+</div>
+<!-- App 2 -->
+<div class="py-3.5 min-[1200px]:grid min-[1200px]:min-h-[60px] min-[1200px]:items-center min-[1200px]:py-2.5 min-[1200px]:grid-cols-[112px_minmax(0,1fr)_84px_142px_34px] gap-x-[10px] px-3">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<p class="font-semibold text-[#0E1A35] whitespace-nowrap">Arjun Rathore</p>
+<div class="shrink-0 min-[1200px]:order-4">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#0E1A35]/15 bg-white px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#123FA8]"></span>Under Review
+                  </span>
+</div>
+</div>
+<p class="mt-1 text-[#0E1A35]/75 min-[1200px]:order-2 min-[1200px]:mt-0 line-clamp-2">Relationship Manager, Wealth</p>
+<div class="mt-2 flex items-center justify-between gap-3 min-[1200px]:contents">
+<span class="text-[#0E1A35]/60 min-[1200px]:order-3 whitespace-nowrap"><span class="font-semibold min-[1200px]:hidden">Date: </span>22 Dec 2026</span>
+<a class="font-semibold text-[#1D63EB] hover:underline min-[1200px]:order-5" href="#">View</a>
+</div>
+</div>
+<!-- App 3 -->
+<div class="py-3.5 min-[1200px]:grid min-[1200px]:min-h-[60px] min-[1200px]:items-center min-[1200px]:py-2.5 min-[1200px]:grid-cols-[112px_minmax(0,1fr)_84px_142px_34px] gap-x-[10px] px-3">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<p class="font-semibold text-[#0E1A35] whitespace-nowrap">Sneha Kulkarni</p>
+<div class="shrink-0 min-[1200px]:order-4">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#F3ECDF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#D99A2B]"></span>Shortlisted
+                  </span>
+</div>
+</div>
+<p class="mt-1 text-[#0E1A35]/75 min-[1200px]:order-2 min-[1200px]:mt-0 line-clamp-2">KYC Operations Analyst</p>
+<div class="mt-2 flex items-center justify-between gap-3 min-[1200px]:contents">
+<span class="text-[#0E1A35]/60 min-[1200px]:order-3 whitespace-nowrap"><span class="font-semibold min-[1200px]:hidden">Date: </span>21 Dec 2026</span>
+<a class="font-semibold text-[#1D63EB] hover:underline min-[1200px]:order-5" href="#">View</a>
+</div>
+</div>
+<!-- App 4 -->
+<div class="py-3.5 min-[1200px]:grid min-[1200px]:min-h-[60px] min-[1200px]:items-center min-[1200px]:py-2.5 min-[1200px]:grid-cols-[112px_minmax(0,1fr)_84px_142px_34px] gap-x-[10px] px-3">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<p class="font-semibold text-[#0E1A35] whitespace-nowrap">Mohammed Faizan</p>
+<div class="shrink-0 min-[1200px]:order-4">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Interview Scheduled
+                  </span>
+</div>
+</div>
+<p class="mt-1 text-[#0E1A35]/75 min-[1200px]:order-2 min-[1200px]:mt-0 line-clamp-2">Credit Underwriter</p>
+<div class="mt-2 flex items-center justify-between gap-3 min-[1200px]:contents">
+<span class="text-[#0E1A35]/60 min-[1200px]:order-3 whitespace-nowrap"><span class="font-semibold min-[1200px]:hidden">Date: </span>21 Dec 2026</span>
+<a class="font-semibold text-[#1D63EB] hover:underline min-[1200px]:order-5" href="#">View</a>
+</div>
+</div>
+<!-- App 5 -->
+<div class="py-3.5 min-[1200px]:grid min-[1200px]:min-h-[60px] min-[1200px]:items-center min-[1200px]:py-2.5 min-[1200px]:grid-cols-[112px_minmax(0,1fr)_84px_142px_34px] gap-x-[10px] px-3">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<p class="font-semibold text-[#0E1A35] whitespace-nowrap">Kavya Iyer</p>
+<div class="shrink-0 min-[1200px]:order-4">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#0E1A35]/15 bg-white px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#0E1A35]/40"></span>Rejected
+                  </span>
+</div>
+</div>
+<p class="mt-1 text-[#0E1A35]/75 min-[1200px]:order-2 min-[1200px]:mt-0 line-clamp-2">Equity Dealer, NISM Certified</p>
+<div class="mt-2 flex items-center justify-between gap-3 min-[1200px]:contents">
+<span class="text-[#0E1A35]/60 min-[1200px]:order-3 whitespace-nowrap"><span class="font-semibold min-[1200px]:hidden">Date: </span>20 Dec 2026</span>
+<a class="font-semibold text-[#1D63EB] hover:underline min-[1200px]:order-5" href="#">View</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Recent User Registrations (~40% -> 5 cols) -->
+<div class="">
+<div class="mb-4 flex items-center justify-between gap-4">
+<h3 class="font-fraunces text-[22px] leading-tight text-[#0E1A35]">Recent User Registrations</h3>
+<a class="text-[13px] font-semibold text-[#1D63EB] hover:underline" href="#">Manage Users</a>
+</div>
+<div class="divide-y divide-[#0E1A35]/10 rounded-[20px] border border-[#0E1A35]/10 bg-white">
+<!-- User 1 -->
+<div class="flex items-center justify-between gap-3 py-3.5 px-3">
+<div class="flex min-w-0 items-center gap-3">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF3FF] text-[12px] font-semibold text-[#123FA8]">AD</span>
+<div class="min-w-0">
+<p class="truncate text-[13px] font-semibold text-[#0E1A35]">Ananya Deshmukh</p>
+<p class="text-[12px] text-[#0E1A35]/60">Registered 22 Dec 2026</p>
+</div>
+</div>
+<span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Complete
+              </span>
+</div>
+<!-- User 2 -->
+<div class="flex items-center justify-between gap-3 py-3.5 px-3">
+<div class="flex min-w-0 items-center gap-3">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF3FF] text-[12px] font-semibold text-[#123FA8]">RC</span>
+<div class="min-w-0">
+<p class="truncate text-[13px] font-semibold text-[#0E1A35]">Rohit Choudhary</p>
+<p class="text-[12px] text-[#0E1A35]/60">Registered 22 Dec 2026</p>
+</div>
+</div>
+<span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#F3ECDF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#D99A2B]"></span>Resume missing
+              </span>
+</div>
+<!-- User 3 -->
+<div class="flex items-center justify-between gap-3 py-3.5 px-3">
+<div class="flex min-w-0 items-center gap-3">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF3FF] text-[12px] font-semibold text-[#123FA8]">FS</span>
+<div class="min-w-0">
+<p class="truncate text-[13px] font-semibold text-[#0E1A35]">Fatima Sheikh</p>
+<p class="text-[12px] text-[#0E1A35]/60">Registered 21 Dec 2026</p>
+</div>
+</div>
+<span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Complete
+              </span>
+</div>
+<!-- User 4 -->
+<div class="flex items-center justify-between gap-3 py-3.5 px-3">
+<div class="flex min-w-0 items-center gap-3">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF3FF] text-[12px] font-semibold text-[#123FA8]">VS</span>
+<div class="min-w-0">
+<p class="truncate text-[13px] font-semibold text-[#0E1A35]">Vikram Solanki</p>
+<p class="text-[12px] text-[#0E1A35]/60">Registered 21 Dec 2026</p>
+</div>
+</div>
+<span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#F3ECDF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#D99A2B]"></span>Email not verified
+              </span>
+</div>
+<!-- User 5 -->
+<div class="flex items-center justify-between gap-3 py-3.5 px-3">
+<div class="flex min-w-0 items-center gap-3">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF3FF] text-[12px] font-semibold text-[#123FA8]">IB</span>
+<div class="min-w-0">
+<p class="truncate text-[13px] font-semibold text-[#0E1A35]">Ishita Banerjee</p>
+<p class="text-[12px] text-[#0E1A35]/60">Registered 20 Dec 2026</p>
+</div>
+</div>
+<span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Complete
+              </span>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="mt-auto border-t border-[#0E1A35]/10 pt-5 text-[13px] text-[#0E1A35]/60">
+<p>© 2026 Sodhani Academy of Fintech Enablers Ltd.</p>
+</footer>
+</main>
+</div>
+<script>
+    (function () {
+      const profileBtn = document.getElementById('profile-menu-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      const sidebar = document.getElementById('sidebar');
+      const sidebarOpen = document.getElementById('sidebar-open');
+      const sidebarClose = document.getElementById('sidebar-close');
+      const backdrop = document.getElementById('sidebar-backdrop');
+
+      if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = !profileDropdown.classList.contains('hidden');
+          profileDropdown.classList.toggle('hidden', isOpen);
+          profileBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!profileDropdown.contains(e.target) && !profileBtn.contains(e.target)) {
+            profileDropdown.classList.add('hidden');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      function openDrawer() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+
+      function closeDrawer() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      if (sidebarOpen) sidebarOpen.addEventListener('click', openDrawer);
+      if (sidebarClose) sidebarClose.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+    })();
+  </script>
+</body></html>

@@ -1,0 +1,70 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..500&family=Plus+Jakarta+Sans:wght@300..800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SAFE "Ice & Midnight" theme. See DESIGN.md; named palette colours live in tailwind.config.ts. */
+@layer base {
+  :root {
+    --background: 0 0% 100%; /* White */
+    --foreground: 221.5 58.2% 13.1%; /* Ink */
+    --card: 222.4 100% 96.7%; /* Ice */
+    --card-foreground: 221.5 58.2% 13.1%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 221.5 58.2% 13.1%;
+    --primary: 219.6 83.7% 51.8%; /* Brand Blue */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222.4 100% 96.7%; /* Ice */
+    --secondary-foreground: 221.5 58.2% 13.1%;
+    --muted: 222.4 100% 96.7%; /* Ice */
+    --muted-foreground: 221.5 11.7% 43.5%; /* Ink at 65% on white */
+    --accent: 222.4 100% 96.7%; /* Ice */
+    --accent-foreground: 221.5 58.2% 13.1%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 62.8% 91.6%; /* Ice Line */
+    --input: 221.5 14% 80%; /* Ink at ~22% on white */
+    --ring: 219.6 83.7% 51.8%; /* Brand Blue */
+    --radius: 0.75rem;
+  }
+
+  /* DESIGN.md defines no dark theme; this one is built from its navy surfaces. */
+  .dark {
+    --background: 222.2 62.7% 11.6%; /* Midnight */
+    --foreground: 0 0% 100%;
+    --card: 222 45% 17%; /* White at ~6% on Midnight (glass card) */
+    --card-foreground: 0 0% 100%;
+    --popover: 222 45% 17%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 219.6 83.7% 51.8%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 36% 24%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 222 36% 24%;
+    --muted-foreground: 222 20% 78%; /* White at ~75% on Midnight */
+    --accent: 222 36% 24%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 222 30% 26%;
+    --input: 222 25% 38%;
+    --ring: 38 78.6% 78%; /* Gold Light */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .container {
+    @apply mx-auto w-full max-w-[1320px] px-5 lg:px-10;
+  }
+}

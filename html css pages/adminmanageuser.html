@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeJobs360 - Manage Users</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    :root {
+      --ink: #0E1A35;
+      --brand-blue: #1D63EB;
+      --royal: #123FA8;
+      --icon-blue: #1E60D5;
+      --ice: #EEF3FF;
+      --ice-line: #DCE5F7;
+      --gold: #D99A2B;
+      --sand: #F3ECDF;
+      --white: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background-color: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-fraunces {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-[#0E1A35] relative overflow-x-hidden"><div aria-hidden="true" class="hidden lg:block absolute left-0 top-0 bottom-0 w-[232px] bg-[#EEF3FF] border-r border-[#DCE5F7] pointer-events-none z-0"></div>
+<!-- Mobile Backdrop -->
+<div aria-hidden="true" class="fixed inset-0 z-40 hidden bg-[#0E1A35]/40 lg:hidden" id="sidebar-backdrop"></div>
+<!-- Left Sidebar (Light) -->
+<aside class="fixed inset-y-0 left-0 z-50 flex w-[232px] -translate-x-full flex-col justify-between border-r border-[#DCE5F7] bg-[#EEF3FF] px-4 py-6 transition-transform duration-200 lg:translate-x-0" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="flex items-start justify-between px-1">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-2.5 focus:outline-none" href="#">
+<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white">
+<svg aria-label="SAFE" class="h-[27px] w-auto" role="img" viewbox="0 0 582 628" xmlns="http://www.w3.org/2000/svg">
+<path d="M2 315 L536 2 L504 182 L291 308 C225 284 120 280 2 315 Z" fill="#3A86AD"></path>
+<path d="M52 475 L298 332 C395 350 436 430 431 525 C335 442 190 440 52 475 Z" fill="#3A86AD"></path>
+<path d="M320 316 L500 208 L446 461 C430 385 392 338 320 316 Z" fill="#155892"></path>
+<path d="M523 200 L580 167 L493 627 C485 598 470 570 449 547 Z" fill="#3A86AD"></path>
+<text fill="#155892" font-family="Plus Jakarta Sans, sans-serif" font-size="108" font-style="italic" font-weight="600" textlength="290" x="92" y="601">SAFE</text>
+</svg>
+</div>
+<span aria-hidden="true" class="h-6 w-px bg-[#DCE5F7]"></span>
+<span class="font-fraunces text-[21px] leading-none text-[#0E1A35]">Jobs<span class="text-[#123FA8]">360</span></span>
+</a>
+<span class="inline-flex w-fit items-center rounded-full bg-[#0E1A35] px-2.5 py-0.5 text-[11px] font-semibold text-white">Admin</span>
+</div>
+<button aria-label="Close menu" class="flex h-9 w-9 items-center justify-center rounded-full text-[#0E1A35]/75 hover:bg-white lg:hidden" id="sidebar-close" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Navigation -->
+<nav aria-label="Admin Navigation" class="mt-8 flex flex-col gap-1">
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+<span>Overview</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">work</span>
+<span>Manage Jobs</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Add New Job</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span>Manage Applications</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] bg-[#0E1A35] px-3.5 text-[14px] font-semibold text-white whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Manage Users</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Logout -->
+<div class="border-t border-[#DCE5F7] pt-3">
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Right Content Shell -->
+<div class="flex min-h-screen flex-col lg:ml-[232px]">
+<!-- Top Bar -->
+<header class="border-b border-[#0E1A35]/10 bg-white px-5 py-3.5 sm:px-8">
+<div class="flex min-h-[44px] items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<button aria-label="Open menu" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0E1A35] text-white lg:hidden" id="sidebar-open" type="button">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+</button>
+<h1 class="font-fraunces leading-tight text-[#0E1A35] text-[20px] sm:text-[24px] whitespace-nowrap">Admin Dashboard</h1>
+</div>
+<div class="flex items-center gap-3">
+<!-- Desktop Search -->
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-[#0E1A35]/60">search</span>
+<input class="h-[44px] rounded-full border border-[#0E1A35]/20 bg-white pl-10 pr-4 text-[13px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none md:w-[220px] min-[1200px]:w-[310px] text-ellipsis" placeholder="Search jobs, candidates, companies" type="text"/>
+</div>
+<!-- Bell Button -->
+<button aria-label="Notifications" class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span aria-hidden="true" class="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-[#D99A2B]"></span>
+</button>
+<!-- Profile Dropdown -->
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="true" class="flex items-center gap-2.5 rounded-full border border-[#0E1A35]/15 bg-white p-1 lg:pr-3.5" id="profile-menu-btn" type="button">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0E1A35] text-[13px] font-semibold text-white">NS</span>
+<span class="hidden text-[14px] font-semibold text-[#0E1A35] whitespace-nowrap lg:inline">Neha Sharma</span>
+<span class="material-symbols-outlined hidden text-[18px] text-[#0E1A35]/60 lg:inline">keyboard_arrow_down</span>
+</button>
+<div class="absolute right-0 z-30 mt-2 hidden w-44 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" id="profile-dropdown" role="menu">
+<a class="block px-4 py-2 text-[14px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" href="#" role="menuitem">My Account</a>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<a class="block px-4 py-2 text-[14px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" href="#" role="menuitem">Logout</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Mobile Search Row (<768px) -->
+<div class="relative mt-3 md:hidden">
+<span class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-[#0E1A35]/60">search</span>
+<input class="h-[44px] w-full rounded-full border border-[#0E1A35]/20 bg-white pl-10 pr-4 text-[13px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none" placeholder="Search jobs, candidates, companies" type="text"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex flex-1 flex-col gap-[28px] bg-white p-5 sm:p-8"><section aria-label="Page Header" class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"><div><h2 class="font-fraunces text-[30px] leading-tight text-[#0E1A35]">Manage Users</h2><p class="mt-1 text-[15px] text-[#0E1A35]/65">Manage registered candidates and monitor their account activity.</p></div></section><section aria-label="User Summary" class="overflow-hidden rounded-[20px] border border-[#0E1A35]/10 bg-white"><div class="grid grid-cols-1 divide-y divide-[#0E1A35]/10 sm:grid-cols-2 sm:divide-y-0 min-[1200px]:grid-cols-4 min-[1200px]:divide-x"><div class="p-[22px] sm:border-b sm:border-r sm:border-[#0E1A35]/10 min-[1200px]:border-b-0 min-[1200px]:border-r-0"><div class="flex items-center gap-2 text-[13px] font-medium text-[#0E1A35]/75"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">group</span><span>Total Registered Users</span></div><p class="font-fraunces mt-2.5 text-[34px] leading-none text-[#0E1A35]">12,450</p><p class="mt-2.5 text-[12px] text-[#0E1A35]/60">All candidate accounts</p></div><div class="p-[22px] sm:border-b sm:border-[#0E1A35]/10 min-[1200px]:border-b-0"><div class="flex items-center gap-2 text-[13px] font-medium text-[#0E1A35]/75"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">check_circle</span><span>Active Users</span></div><p class="font-fraunces mt-2.5 text-[34px] leading-none text-[#0E1A35]">11,820</p><p class="mt-2.5 text-[12px] text-[#0E1A35]/60">Can sign in and apply</p></div><div class="p-[22px] sm:border-r sm:border-[#0E1A35]/10 min-[1200px]:border-r-0"><div class="flex items-center gap-2 text-[13px] font-medium text-[#0E1A35]/75"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">person_off</span><span>Inactive Users</span></div><p class="font-fraunces mt-2.5 text-[34px] leading-none text-[#0E1A35]">480</p><p class="mt-2.5 text-[12px] text-[#0E1A35]/60">Account switched off</p></div><div class="p-[22px]"><div class="flex items-center gap-2 text-[13px] font-medium text-[#0E1A35]/75"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">person_add</span><span>New Registrations</span></div><p class="font-fraunces mt-2.5 text-[34px] leading-none text-[#0E1A35]">150</p><p class="mt-2.5 text-[12px] text-[#0E1A35]/60">Joined this week</p></div></div></section><section aria-label="Filters and Search" class="flex flex-col gap-4"><div class="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[#0E1A35]/10"><button class="relative pb-3 text-[14px] font-semibold text-[#0E1A35] border-b-2 border-[#1D63EB] -mb-px whitespace-nowrap" type="button">All <span class="ml-1 text-[#0E1A35]/60">12,450</span></button><button class="pb-3 text-[14px] font-semibold text-[#0E1A35]/60 hover:text-[#0E1A35] whitespace-nowrap" type="button">Active <span class="ml-1">11,820</span></button><button class="pb-3 text-[14px] font-semibold text-[#0E1A35]/60 hover:text-[#0E1A35] whitespace-nowrap" type="button">Inactive <span class="ml-1">480</span></button><button class="pb-3 text-[14px] font-semibold text-[#0E1A35]/60 hover:text-[#0E1A35] whitespace-nowrap" type="button">Suspended <span class="ml-1">150</span></button></div><div class="flex flex-col gap-3 min-[1200px]:flex-row min-[1200px]:items-center"><div class="relative flex-1"><span class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-[#0E1A35]/60">search</span><input class="h-[44px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white pl-10 pr-4 text-[13px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none" id="user-search-input" placeholder="Search by name, email or phone" type="text"/></div><div class="grid grid-cols-1 gap-3 sm:grid-cols-3 min-[1200px]:flex min-[1200px]:shrink-0 min-[1200px]:items-center"><select aria-label="Filter by status" class="h-[44px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3 pr-8 text-[13px] font-medium text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none min-[1200px]:w-[130px]" id="filter-status"><option value="all">All statuses</option><option value="Active">Active</option><option value="Inactive">Inactive</option><option value="Suspended">Suspended</option></select><select aria-label="Filter by registration date" class="h-[44px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3 pr-8 text-[13px] font-medium text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none min-[1200px]:w-[186px]" id="filter-date"><option value="all">Any registration date</option><option value="today">Today</option><option value="7days">Last 7 days</option><option value="30days">Last 30 days</option><option value="6months">Last 6 months</option></select><select aria-label="Filter by location" class="h-[44px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3 pr-8 text-[13px] font-medium text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none min-[1200px]:w-[140px]" id="filter-location"><option value="all">All locations</option><option value="Jaipur">Jaipur</option><option value="Pune">Pune</option><option value="Mumbai">Mumbai</option><option value="Ahmedabad">Ahmedabad</option><option value="Kolkata">Kolkata</option><option value="Lucknow">Lucknow</option><option value="Jodhpur">Jodhpur</option><option value="Indore">Indore</option></select></div><button class="inline-flex h-[44px] shrink-0 items-center gap-1.5 text-[13px] font-semibold text-[#1D63EB] hover:text-[#123FA8] whitespace-nowrap w-fit" id="reset-filters-btn" type="button"><span class="material-symbols-outlined text-[18px]">restart_alt</span><span>Reset Filters</span></button></div></section><section aria-label="Users List" class="w-full"><div class="hidden rounded-t-[12px] bg-[#EEF3FF] px-3 py-3 font-semibold leading-snug text-[#0E1A35] min-[1200px]:grid min-[1200px]:items-end min-[1200px]:gap-x-2 text-[11px] tracking-normal min-[1200px]:grid-cols-[minmax(0,1fr)_164px_106px_76px_78px_108px_100px_59px]"><span>Candidate</span><span>Email</span><span>Phone</span><span>Location</span><span>Registration Date</span><span>Profile Completion</span><span>Account Status</span><span>Actions</span></div><div class="divide-y divide-[#0E1A35]/10 border-b border-[#0E1A35]/10 text-[13px]" id="users-table-body"><div class="user-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_164px_106px_76px_78px_108px_100px_59px]" data-completion="100" data-date="22 Dec 2026" data-email="a.deshmukh@example.com" data-initials="AD" data-location="Pune" data-name="Ananya Deshmukh" data-phone="+91 90000 00201" data-status="Active"><div class="flex items-center justify-between gap-3 min-[1200px]:contents"><div class="flex min-w-0 items-center gap-2.5"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF3FF] text-[12px] font-semibold text-[#1E60D5]">AD</span><span class="font-semibold text-[#0E1A35] whitespace-nowrap">Ananya Deshmukh</span></div><div class="shrink-0 min-[1200px]:order-7"><span class="status-pill inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]"><span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Active</span></div></div><div class="mt-2.5 grid grid-cols-1 gap-x-4 gap-y-1.5 text-[12px] text-[#0E1A35]/80 sm:grid-cols-2 min-[1200px]:contents"><span class="min-[1200px]:order-2 text-[12px] break-all min-[1200px]:break-normal min-[1200px]:whitespace-nowrap min-[1200px]:truncate"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Email: </span>a.deshmukh@example.com</span><span class="min-[1200px]:order-3 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Phone: </span>+91 90000 00201</span><span class="min-[1200px]:order-4 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Pune</span><span class="min-[1200px]:order-5 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Registration Date: </span>22 Dec 2026</span><div class="min-[1200px]:order-6 flex items-center gap-2"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Profile Completion: </span><div class="h-1.5 w-[56px] shrink-0 overflow-hidden rounded-full bg-[#DCE5F7]"><div class="h-full rounded-full bg-[#1D63EB]" style="width: 100%"></div></div><span class="text-[12px] font-semibold text-[#0E1A35]">100%</span></div></div><div class="mt-3 flex items-center min-[1200px]:order-8 min-[1200px]:mt-0 gap-[3px]"><button aria-label="View Profile" class="action-view-profile flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Profile" type="button"><span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span></button><div class="relative"><button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button"><span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span></button><div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-48 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu"><button class="action-view-resume flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>View Resume</button><div class="my-1 border-t border-[#0E1A35]/10"></div><button class="action-toggle-status flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">person_off</span><span>Deactivate Account</span></button><div class="my-1 border-t border-[#0E1A35]/10"></div><button class="action-delete-account flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>Delete Account</button></div></div></div></div><div class="user-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_164px_106px_76px_78px_108px_100px_59px]" data-completion="70" data-date="22 Dec 2026" data-email="r.choudhary@example.com" data-initials="RC" data-location="Jaipur" data-name="Rohit Choudhary" data-phone="+91 90000 00202" data-status="Active"><div class="flex items-center justify-between gap-3 min-[1200px]:contents"><div class="flex min-w-0 items-center gap-2.5"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF3FF] text-[12px] font-semibold text-[#1E60D5]">RC</span><span class="font-semibold text-[#0E1A35] whitespace-nowrap">Rohit Choudhary</span></div><div class="shrink-0 min-[1200px]:order-7"><span class="status-pill inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]"><span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Active</span></div></div><div class="mt-2.5 grid grid-cols-1 gap-x-4 gap-y-1.5 text-[12px] text-[#0E1A35]/80 sm:grid-cols-2 min-[1200px]:contents"><span class="min-[1200px]:order-2 text-[12px] break-all min-[1200px]:break-normal min-[1200px]:whitespace-nowrap min-[1200px]:truncate"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Email: </span>r.choudhary@example.com</span><span class="min-[1200px]:order-3 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Phone: </span>+91 90000 00202</span><span class="min-[1200px]:order-4 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Jaipur</span><span class="min-[1200px]:order-5 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Registration Date: </span>22 Dec 2026</span><div class="min-[1200px]:order-6 flex items-center gap-2"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Profile Completion: </span><div class="h-1.5 w-[56px] shrink-0 overflow-hidden rounded-full bg-[#DCE5F7]"><div class="h-full rounded-full bg-[#1D63EB]" style="width: 70%"></div></div><span class="text-[12px] font-semibold text-[#0E1A35]">70%</span></div></div><div class="mt-3 flex items-center min-[1200px]:order-8 min-[1200px]:mt-0 gap-[3px]"><button aria-label="View Profile" class="action-view-profile flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Profile" type="button"><span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span></button><div class="relative"><button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button"><span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span></button><div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-48 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu"><button class="action-view-resume flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>View Resume</button><div class="my-1 border-t border-[#0E1A35]/10"></div><button class="action-toggle-status flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">person_off</span><span>Deactivate Account</span></button><div class="my-1 border-t border-[#0E1A35]/10"></div><button class="action-delete-account flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>Delete Account</button></div></div></div></div><div class="user-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_164px_106px_76px_78px_108px_100px_59px]" data-completion="100" data-date="21 Dec 2026" data-email="fatima.sheikh@example.com" data-initials="FS" data-location="Mumbai" data-name="Fatima Sheikh" data-phone="+91 90000 00203" data-status="Active"><div class="flex items-center justify-between gap-3 min-[1200px]:contents"><div class="flex min-w-0 items-center gap-2.5"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF3FF] text-[12px] font-semibold text-[#1E60D5]">FS</span><span class="font-semibold text-[#0E1A35] whitespace-nowrap">Fatima Sheikh</span></div><div class="shrink-0 min-[1200px]:order-7"><span class="status-pill inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]"><span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Active</span></div></div><div class="mt-2.5 grid grid-cols-1 gap-x-4 gap-y-1.5 text-[12px] text-[#0E1A35]/80 sm:grid-cols-2 min-[1200px]:contents"><span class="min-[1200px]:order-2 text-[12px] break-all min-[1200px]:break-normal min-[1200px]:whitespace-nowrap min-[1200px]:truncate"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Email: </span>fatima.sheikh@example.com</span><span class="min-[1200px]:order-3 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Phone: </span>+91 90000 00203</span><span class="min-[1200px]:order-4 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Mumbai</span><span class="min-[1200px]:order-5 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Registration Date: </span>21 Dec 2026</span><div class="min-[1200px]:order-6 flex items-center gap-2"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Profile Completion: </span><div class="h-1.5 w-[56px] shrink-0 overflow-hidden rounded-full bg-[#DCE5F7]"><div class="h-full rounded-full bg-[#1D63EB]" style="width: 100%"></div></div><span class="text-[12px] font-semibold text-[#0E1A35]">100%</span></div></div><div class="mt-3 flex items-center min-[1200px]:order-8 min-[1200px]:mt-0 gap-[3px]"><button aria-label="View Profile" class="action-view-profile flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Profile" type="button"><span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span></button><div class="relative"><button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button"><span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span></button><div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-48 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu"><button class="action-view-resume flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>View Resume</button><div class="my-1 border-t border-[#0E1A35]/10"></div><button class="action-toggle-status flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">person_off</span><span>Deactivate Account</span></button><div class="my-1 border-t border-[#0E1A35]/10"></div><button class="action-delete-account flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>Delete Account</button></div></div></div></div><div class="user-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_164px_106px_76px_78px_108px_100px_59px]" data-completion="55" data-date="21 Dec 2026" data-email="v.solanki@example.com" data-initials="VS" data-location="Ahmedabad" data-name="Vikram Solanki" data-phone="+91 90000 00204" data-status="Inactive"><div class="flex items-center justify-between gap-3 min-[1200px]:contents"><div class="flex min-w-0 items-center gap-2.5"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF3FF] text-[12px] font-semibold text-[#1E60D5]">VS</span><span class="font-semibold text-[#0E1A35] whitespace-nowrap">Vikram Solanki</span></div><div class="shrink-0 min-[1200px]:order-7"><span class="status-pill inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#0E1A35]/15 bg-white px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]"><span class="h-1.5 w-1.5 rounded-full border-[1.5px] border-[#0E1A35]/60"></span>Inactive</span></div></div><div class="mt-2.5 grid grid-cols-1 gap-x-4 gap-y-1.5 text-[12px] text-[#0E1A35]/80 sm:grid-cols-2 min-[1200px]:contents"><span class="min-[1200px]:order-2 text-[12px] break-all min-[1200px]:break-normal min-[1200px]:whitespace-nowrap min-[1200px]:truncate"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Email: </span>v.solanki@example.com</span><span class="min-[1200px]:order-3 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Phone: </span>+91 90000 00204</span><span class="min-[1200px]:order-4 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Ahmedabad</span><span class="min-[1200px]:order-5 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Registration Date: </span>21 Dec 2026</span><div class="min-[1200px]:order-6 flex items-center gap-2"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Profile Completion: </span><div class="h-1.5 w-[56px] shrink-0 overflow-hidden rounded-full bg-[#DCE5F7]"><div class="h-full rounded-full bg-[#1D63EB]" style="width: 55%"></div></div><span class="text-[12px] font-semibold text-[#0E1A35]">55%</span></div></div><div class="mt-3 flex items-center min-[1200px]:order-8 min-[1200px]:mt-0 gap-[3px]"><button aria-label="View Profile" class="action-view-profile flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Profile" type="button"><span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span></button><div class="relative"><button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button"><span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span></button><div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-48 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu"><button class="action-view-resume flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>View Resume</button><div class="my-1 border-t border-[#0E1A35]/10"></div><button class="action-toggle-status flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">check_circle</span><span>Activate Account</span></button><div class="my-1 border-t border-[#0E1A35]/10"></div><button class="action-delete-account flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>Delete Account</button></div></div></div></div><div class="user-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_164px_106px_76px_78px_108px_100px_59px]" data-completion="100" data-date="20 Dec 2026" data-email="i.banerjee@example.com" data-initials="IB" data-location="Kolkata" data-name="Ishita Banerjee" data-phone="+91 90000 00205" data-status="Active"><div class="flex items-center justify-between gap-3 min-[1200px]:contents"><div class="flex min-w-0 items-center gap-2.5"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF3FF] text-[12px] font-semibold text-[#1E60D5]">IB</span><span class="font-semibold text-[#0E1A35] whitespace-nowrap">Ishita Banerjee</span></div><div class="shrink-0 min-[1200px]:order-7"><span class="status-pill inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]"><span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Active</span></div></div><div class="mt-2.5 grid grid-cols-1 gap-x-4 gap-y-1.5 text-[12px] text-[#0E1A35]/80 sm:grid-cols-2 min-[1200px]:contents"><span class="min-[1200px]:order-2 text-[12px] break-all min-[1200px]:break-normal min-[1200px]:whitespace-nowrap min-[1200px]:truncate"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Email: </span>i.banerjee@example.com</span><span class="min-[1200px]:order-3 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Phone: </span>+91 90000 00205</span><span class="min-[1200px]:order-4 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Kolkata</span><span class="min-[1200px]:order-5 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Registration Date: </span>20 Dec 2026</span><div class="min-[1200px]:order-6 flex items-center gap-2"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Profile Completion: </span><div class="h-1.5 w-[56px] shrink-0 overflow-hidden rounded-full bg-[#DCE5F7]"><div class="h-full rounded-full bg-[#1D63EB]" style="width: 100%"></div></div><span class="text-[12px] font-semibold text-[#0E1A35]">100%</span></div></div><div class="mt-3 flex items-center min-[1200px]:order-8 min-[1200px]:mt-0 gap-[3px]"><button aria-label="View Profile" class="action-view-profile flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Profile" type="button"><span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span></button><div class="relative"><button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button"><span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span></button><div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-48 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu"><button class="action-view-resume flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>View Resume</button><div class="my-1 border-t border-[#0E1A35]/10"></div><button class="action-toggle-status flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">person_off</span><span>Deactivate Account</span></button><div class="my-1 border-t border-[#0E1A35]/10"></div><button class="action-delete-account flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>Delete Account</button></div></div></div></div><div class="user-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_164px_106px_76px_78px_108px_100px_59px]" data-completion="90" data-date="14 Dec 2026" data-email="a.rathore@example.com" data-initials="AR" data-location="Jaipur" data-name="Arjun Rathore" data-phone="+91 90000 00102" data-status="Active"><div class="flex items-center justify-between gap-3 min-[1200px]:contents"><div class="flex min-w-0 items-center gap-2.5"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF3FF] text-[12px] font-semibold text-[#1E60D5]">AR</span><span class="font-semibold text-[#0E1A35] whitespace-nowrap">Arjun Rathore</span></div><div class="shrink-0 min-[1200px]:order-7"><span class="status-pill inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]"><span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Active</span></div></div><div class="mt-2.5 grid grid-cols-1 gap-x-4 gap-y-1.5 text-[12px] text-[#0E1A35]/80 sm:grid-cols-2 min-[1200px]:contents"><span class="min-[1200px]:order-2 text-[12px] break-all min-[1200px]:break-normal min-[1200px]:whitespace-nowrap min-[1200px]:truncate"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Email: </span>a.rathore@example.com</span><span class="min-[1200px]:order-3 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Phone: </span>+91 90000 00102</span><span class="min-[1200px]:order-4 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Jaipur</span><span class="min-[1200px]:order-5 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Registration Date: </span>14 Dec 2026</span><div class="min-[1200px]:order-6 flex items-center gap-2"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Profile Completion: </span><div class="h-1.5 w-[56px] shrink-0 overflow-hidden rounded-full bg-[#DCE5F7]"><div class="h-full rounded-full bg-[#1D63EB]" style="width: 90%"></div></div><span class="text-[12px] font-semibold text-[#0E1A35]">90%</span></div></div><div class="mt-3 flex items-center min-[1200px]:order-8 min-[1200px]:mt-0 gap-[3px]"><button aria-label="View Profile" class="action-view-profile flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Profile" type="button"><span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span></button><div class="relative"><button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button"><span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span></button><div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-48 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu"><button class="action-view-resume flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>View Resume</button><div class="my-1 border-t border-[#0E1A35]/10"></div><button class="action-toggle-status flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">person_off</span><span>Deactivate Account</span></button><div class="my-1 border-t border-[#0E1A35]/10"></div><button class="action-delete-account flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>Delete Account</button></div></div></div></div><div class="user-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_164px_106px_76px_78px_108px_100px_59px]" data-completion="40" data-date="9 Nov 2026" data-email="d.yadav@example.com" data-initials="DY" data-location="Lucknow" data-name="Deepak Yadav" data-phone="+91 90000 00207" data-status="Suspended"><div class="flex items-center justify-between gap-3 min-[1200px]:contents"><div class="flex min-w-0 items-center gap-2.5"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF3FF] text-[12px] font-semibold text-[#1E60D5]">DY</span><span class="font-semibold text-[#0E1A35] whitespace-nowrap">Deepak Yadav</span></div><div class="shrink-0 min-[1200px]:order-7"><span class="status-pill inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#F3ECDF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]"><span class="h-1.5 w-1.5 rounded-full bg-[#D99A2B]"></span>Suspended</span></div></div><div class="mt-2.5 grid grid-cols-1 gap-x-4 gap-y-1.5 text-[12px] text-[#0E1A35]/80 sm:grid-cols-2 min-[1200px]:contents"><span class="min-[1200px]:order-2 text-[12px] break-all min-[1200px]:break-normal min-[1200px]:whitespace-nowrap min-[1200px]:truncate"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Email: </span>d.yadav@example.com</span><span class="min-[1200px]:order-3 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Phone: </span>+91 90000 00207</span><span class="min-[1200px]:order-4 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Lucknow</span><span class="min-[1200px]:order-5 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Registration Date: </span>9 Nov 2026</span><div class="min-[1200px]:order-6 flex items-center gap-2"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Profile Completion: </span><div class="h-1.5 w-[56px] shrink-0 overflow-hidden rounded-full bg-[#DCE5F7]"><div class="h-full rounded-full bg-[#1D63EB]" style="width: 40%"></div></div><span class="text-[12px] font-semibold text-[#0E1A35]">40%</span></div></div><div class="mt-3 flex items-center min-[1200px]:order-8 min-[1200px]:mt-0 gap-[3px]"><button aria-label="View Profile" class="action-view-profile flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Profile" type="button"><span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span></button><div class="relative"><button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button"><span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span></button><div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-48 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu"><button class="action-view-resume flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>View Resume</button><div class="my-1 border-t border-[#0E1A35]/10"></div><button class="action-toggle-status flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">check_circle</span><span>Activate Account</span></button><div class="my-1 border-t border-[#0E1A35]/10"></div><button class="action-delete-account flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>Delete Account</button></div></div></div></div><div class="user-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_164px_106px_76px_78px_108px_100px_59px]" data-completion="80" data-date="10 Aug 2026" data-email="rahul.mehta@example.com" data-initials="RM" data-location="Jaipur" data-name="Rahul Mehta" data-phone="+91 98765 43210" data-photo="https://lh3.googleusercontent.com/aida-public/AB6AXuBB_HMCViUyw1Vo2UUgvI4sY09MoxEVhmICPuNOkwV3z74xoAIA79-f2AZ9LjR9HwvOv8yvE9RZaZje10G5UGeb-fKISzLCRCOGbInBUpNVdr2AAlqap1lJYdxkL6nyaSlHw_aFuOx7t99PwhQU7IwX5HVxPqOgAkadwd1BaKaWoJGrHoANgzw6tMTgI2_Om3HRLtg8-iHLkEeZAjHppSvPKPDj9ob5vw6gZNszBCHgPGVcc9m--JCiGZ-S4B6SLHE" data-status="Active"><div class="flex items-center justify-between gap-3 min-[1200px]:contents"><div class="flex min-w-0 items-center gap-2.5"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF3FF] text-[12px] font-semibold text-[#1E60D5]">RM</span><span class="font-semibold text-[#0E1A35] whitespace-nowrap">Rahul Mehta</span></div><div class="shrink-0 min-[1200px]:order-7"><span class="status-pill inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]"><span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Active</span></div></div><div class="mt-2.5 grid grid-cols-1 gap-x-4 gap-y-1.5 text-[12px] text-[#0E1A35]/80 sm:grid-cols-2 min-[1200px]:contents"><span class="min-[1200px]:order-2 text-[12px] break-all min-[1200px]:break-normal min-[1200px]:whitespace-nowrap min-[1200px]:truncate"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Email: </span>rahul.mehta@example.com</span><span class="min-[1200px]:order-3 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Phone: </span>+91 98765 43210</span><span class="min-[1200px]:order-4 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Jaipur</span><span class="min-[1200px]:order-5 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Registration Date: </span>10 Aug 2026</span><div class="min-[1200px]:order-6 flex items-center gap-2"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Profile Completion: </span><div class="h-1.5 w-[56px] shrink-0 overflow-hidden rounded-full bg-[#DCE5F7]"><div class="h-full rounded-full bg-[#1D63EB]" style="width: 80%"></div></div><span class="text-[12px] font-semibold text-[#0E1A35]">80%</span></div></div><div class="mt-3 flex items-center min-[1200px]:order-8 min-[1200px]:mt-0 gap-[3px]"><button aria-label="View Profile" class="action-view-profile flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Profile" type="button"><span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span></button><div class="relative"><button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button"><span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span></button><div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-48 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu"><button class="action-view-resume flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>View Resume</button><div class="my-1 border-t border-[#0E1A35]/10"></div><button class="action-toggle-status flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">person_off</span><span>Deactivate Account</span></button><div class="my-1 border-t border-[#0E1A35]/10"></div><button class="action-delete-account flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>Delete Account</button></div></div></div></div><div class="user-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_164px_106px_76px_78px_108px_100px_59px]" data-completion="95" data-date="28 Jul 2026" data-email="m.faizan@example.com" data-initials="MF" data-location="Jodhpur" data-name="Mohammed Faizan" data-phone="+91 90000 00104" data-status="Active"><div class="flex items-center justify-between gap-3 min-[1200px]:contents"><div class="flex min-w-0 items-center gap-2.5"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF3FF] text-[12px] font-semibold text-[#1E60D5]">MF</span><span class="font-semibold text-[#0E1A35] whitespace-nowrap">Mohammed Faizan</span></div><div class="shrink-0 min-[1200px]:order-7"><span class="status-pill inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]"><span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Active</span></div></div><div class="mt-2.5 grid grid-cols-1 gap-x-4 gap-y-1.5 text-[12px] text-[#0E1A35]/80 sm:grid-cols-2 min-[1200px]:contents"><span class="min-[1200px]:order-2 text-[12px] break-all min-[1200px]:break-normal min-[1200px]:whitespace-nowrap min-[1200px]:truncate"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Email: </span>m.faizan@example.com</span><span class="min-[1200px]:order-3 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Phone: </span>+91 90000 00104</span><span class="min-[1200px]:order-4 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Jodhpur</span><span class="min-[1200px]:order-5 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Registration Date: </span>28 Jul 2026</span><div class="min-[1200px]:order-6 flex items-center gap-2"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Profile Completion: </span><div class="h-1.5 w-[56px] shrink-0 overflow-hidden rounded-full bg-[#DCE5F7]"><div class="h-full rounded-full bg-[#1D63EB]" style="width: 95%"></div></div><span class="text-[12px] font-semibold text-[#0E1A35]">95%</span></div></div><div class="mt-3 flex items-center min-[1200px]:order-8 min-[1200px]:mt-0 gap-[3px]"><button aria-label="View Profile" class="action-view-profile flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Profile" type="button"><span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span></button><div class="relative"><button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button"><span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span></button><div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-48 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu"><button class="action-view-resume flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>View Resume</button><div class="my-1 border-t border-[#0E1A35]/10"></div><button class="action-toggle-status flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">person_off</span><span>Deactivate Account</span></button><div class="my-1 border-t border-[#0E1A35]/10"></div><button class="action-delete-account flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>Delete Account</button></div></div></div></div><div class="user-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_164px_106px_76px_78px_108px_100px_59px]" data-completion="60" data-date="15 Jun 2026" data-email="tanvi.kapoor@example.com" data-initials="TK" data-location="Indore" data-name="Tanvi Kapoor" data-phone="+91 90000 00210" data-status="Inactive"><div class="flex items-center justify-between gap-3 min-[1200px]:contents"><div class="flex min-w-0 items-center gap-2.5"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF3FF] text-[12px] font-semibold text-[#1E60D5]">TK</span><span class="font-semibold text-[#0E1A35] whitespace-nowrap">Tanvi Kapoor</span></div><div class="shrink-0 min-[1200px]:order-7"><span class="status-pill inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#0E1A35]/15 bg-white px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]"><span class="h-1.5 w-1.5 rounded-full border-[1.5px] border-[#0E1A35]/60"></span>Inactive</span></div></div><div class="mt-2.5 grid grid-cols-1 gap-x-4 gap-y-1.5 text-[12px] text-[#0E1A35]/80 sm:grid-cols-2 min-[1200px]:contents"><span class="min-[1200px]:order-2 text-[12px] break-all min-[1200px]:break-normal min-[1200px]:whitespace-nowrap min-[1200px]:truncate"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Email: </span>tanvi.kapoor@example.com</span><span class="min-[1200px]:order-3 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Phone: </span>+91 90000 00210</span><span class="min-[1200px]:order-4 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Indore</span><span class="min-[1200px]:order-5 text-[12px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Registration Date: </span>15 Jun 2026</span><div class="min-[1200px]:order-6 flex items-center gap-2"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Profile Completion: </span><div class="h-1.5 w-[56px] shrink-0 overflow-hidden rounded-full bg-[#DCE5F7]"><div class="h-full rounded-full bg-[#1D63EB]" style="width: 60%"></div></div><span class="text-[12px] font-semibold text-[#0E1A35]">60%</span></div></div><div class="mt-3 flex items-center min-[1200px]:order-8 min-[1200px]:mt-0 gap-[3px]"><button aria-label="View Profile" class="action-view-profile flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Profile" type="button"><span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span></button><div class="relative"><button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button"><span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span></button><div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-48 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu"><button class="action-view-resume flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>View Resume</button><div class="my-1 border-t border-[#0E1A35]/10"></div><button class="action-toggle-status flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">check_circle</span><span>Activate Account</span></button><div class="my-1 border-t border-[#0E1A35]/10"></div><button class="action-delete-account flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>Delete Account</button></div></div></div></div></div></section><section aria-label="Pagination" class="flex flex-wrap items-center justify-between gap-4 text-[13px] text-[#0E1A35]/75"><p>Showing 1–10 of 12,450 users</p><div class="flex flex-wrap items-center gap-4"><div class="flex items-center gap-2"><label class="text-[#0E1A35]/65" for="rows-per-page">Rows per page</label><select class="h-9 rounded-[10px] border border-[#0E1A35]/20 bg-white px-2.5 pr-7 text-[13px] font-semibold text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none py-0 leading-[34px]" id="rows-per-page"><option selected="" value="10">10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></div><nav aria-label="Page navigation" class="flex flex-wrap items-center gap-1.5"><button class="h-9 rounded-full border border-[#0E1A35]/15 px-3.5 text-[13px] font-semibold text-[#0E1A35]/40 cursor-not-allowed" disabled="" type="button">Previous</button><button aria-current="page" class="flex h-9 w-9 items-center justify-center rounded-full bg-[#0E1A35] text-[13px] font-semibold text-white" type="button">1</button><button class="flex h-9 w-9 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">2</button><button class="flex h-9 w-9 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">3</button><span class="px-1.5 text-[#0E1A35]/50">…</span><button class="flex h-9 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white px-3 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">1,245</button><button class="h-9 rounded-full border border-[#0E1A35]/15 bg-white px-3.5 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">Next</button></nav></div></section><div class="border-t border-dashed border-[#0E1A35]/20 pt-6"><p class="mb-3 text-[12px] font-semibold text-[#0E1A35]/60">User details, row menu and dialogs: open over the page when an admin uses the actions</p><div class="rounded-[28px] bg-[#0E1A35] p-4 min-[1200px]:p-7"><div class="grid grid-cols-1 items-start gap-5 min-[1200px]:grid-cols-[minmax(0,1fr)_290px]"><div class="rounded-[24px] bg-white p-5 sm:p-7"><div class="flex flex-col gap-4 sm:flex-row sm:items-center"><img alt="Rahul Mehta" class="h-[88px] w-[88px] shrink-0 rounded-full object-cover border border-[#0E1A35]/10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB_HMCViUyw1Vo2UUgvI4sY09MoxEVhmICPuNOkwV3z74xoAIA79-f2AZ9LjR9HwvOv8yvE9RZaZje10G5UGeb-fKISzLCRCOGbInBUpNVdr2AAlqap1lJYdxkL6nyaSlHw_aFuOx7t99PwhQU7IwX5HVxPqOgAkadwd1BaKaWoJGrHoANgzw6tMTgI2_Om3HRLtg8-iHLkEeZAjHppSvPKPDj9ob5vw6gZNszBCHgPGVcc9m--JCiGZ-S4B6SLHE"/><div><div class="flex flex-wrap items-center gap-2.5"><h3 class="font-fraunces text-[24px] leading-tight text-[#0E1A35]">Rahul Mehta</h3><span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]"><span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Active</span></div><p class="mt-1 text-[13px] text-[#0E1A35]/70">Relationship Executive, Retail Banking</p></div></div><div class="mt-5 grid grid-cols-1 gap-4 rounded-[16px] bg-[#EEF3FF] p-4 sm:grid-cols-3"><div><p class="text-[11px] font-semibold text-[#0E1A35]/60">Registered</p><p class="mt-1 text-[13px] font-semibold text-[#0E1A35]">10 Aug 2026</p></div><div><p class="text-[11px] font-semibold text-[#0E1A35]/60">Account status</p><p class="mt-1 text-[13px] font-semibold text-[#0E1A35]">Active</p></div><div><p class="text-[11px] font-semibold text-[#0E1A35]/60">Profile completion</p><div class="mt-1.5 flex items-center gap-2"><div class="h-1.5 flex-1 overflow-hidden rounded-full bg-white"><div class="h-full rounded-full bg-[#1D63EB]" style="width: 80%"></div></div><span class="text-[13px] font-semibold text-[#0E1A35]">80%</span></div></div></div><div class="mt-6 divide-y divide-[#0E1A35]/10"><div class="pb-5"><h4 class="font-fraunces text-[16px] text-[#0E1A35]">Personal information</h4><div class="mt-3 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2"><div><p class="text-[11px] text-[#0E1A35]/60">Full name</p><p class="mt-0.5 text-[13px] font-semibold text-[#0E1A35]">Rahul Mehta</p></div><div><p class="text-[11px] text-[#0E1A35]/60">Date of birth</p><p class="mt-0.5 text-[13px] font-semibold text-[#0E1A35]">14 March 2000</p></div><div><p class="text-[11px] text-[#0E1A35]/60">Location</p><p class="mt-0.5 text-[13px] font-semibold text-[#0E1A35]">Jaipur, Rajasthan</p></div><div><p class="text-[11px] text-[#0E1A35]/60">Experience</p><p class="mt-0.5 text-[13px] font-semibold text-[#0E1A35]">3 years 5 months</p></div></div></div><div class="py-5"><h4 class="font-fraunces text-[16px] text-[#0E1A35]">Contact details</h4><div class="mt-3 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2"><div><p class="text-[11px] text-[#0E1A35]/60">Email</p><p class="mt-0.5 text-[13px] font-semibold text-[#0E1A35] break-all">rahul.mehta@example.com</p></div><div><p class="text-[11px] text-[#0E1A35]/60">Phone</p><p class="mt-0.5 text-[13px] font-semibold text-[#0E1A35]">+91 98765 43210</p></div></div></div><div class="py-5"><h4 class="font-fraunces text-[16px] text-[#0E1A35]">Education</h4><div class="mt-3 space-y-2.5"><div><p class="text-[13px] font-semibold text-[#0E1A35]">MBA, Finance</p><p class="text-[12px] text-[#0E1A35]/65">University of Rajasthan, 2023</p></div><div><p class="text-[13px] font-semibold text-[#0E1A35]">B.Com, Accounting</p><p class="text-[12px] text-[#0E1A35]/65">St. Wilfred's College, 2021</p></div></div></div><div class="py-5"><h4 class="font-fraunces text-[16px] text-[#0E1A35]">Work experience</h4><div class="mt-3 space-y-2.5"><div><p class="text-[13px] font-semibold text-[#0E1A35]">Relationship Executive</p><p class="text-[12px] text-[#0E1A35]/65">Navkiran Small Finance Bank · Jul 2023 – Present</p></div><div><p class="text-[13px] font-semibold text-[#0E1A35]">Accounts Intern</p><p class="text-[12px] text-[#0E1A35]/65">Marudhara Capital Finance · Jan 2023 – Jun 2023</p></div></div></div><div class="py-5"><h4 class="font-fraunces text-[16px] text-[#0E1A35]">Skills</h4><div class="mt-3 flex flex-wrap gap-2"><span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-semibold text-[#0E1A35]">Retail banking</span><span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-semibold text-[#0E1A35]">Mutual funds</span><span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-semibold text-[#0E1A35]">NISM V-A</span><span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-semibold text-[#0E1A35]">KYC</span><span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-semibold text-[#0E1A35]">Cross-selling</span><span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-semibold text-[#0E1A35]">Tally</span><span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-semibold text-[#0E1A35]">MS Excel</span></div></div><div class="pt-5"><h4 class="font-fraunces text-[16px] text-[#0E1A35]">Resume</h4><div class="mt-3 flex flex-col gap-4 sm:flex-row sm:items-center"><div class="flex h-[124px] w-[96px] shrink-0 flex-col justify-between rounded-[12px] border border-[#0E1A35]/15 bg-white p-2.5"><p class="text-[8px] font-semibold text-[#0E1A35]">Rahul Mehta</p><div class="space-y-1.5"><div class="h-1 w-full rounded-full bg-[#0E1A35]/15"></div><div class="h-1 w-4/5 rounded-full bg-[#0E1A35]/15"></div><div class="h-1 w-full rounded-full bg-[#0E1A35]/15"></div><div class="h-1 w-3/4 rounded-full bg-[#0E1A35]/15"></div><div class="h-1 w-5/6 rounded-full bg-[#0E1A35]/15"></div></div><div class="h-1 w-1/2 rounded-full bg-[#0E1A35]/15"></div></div><div><p class="text-[13px] font-semibold text-[#0E1A35]">Rahul_Mehta_Resume.pdf</p><p class="mt-0.5 text-[12px] text-[#0E1A35]/65">248 KB, uploaded 12 Aug 2026</p><span class="mt-3 inline-flex h-9 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-4 text-[12px] font-semibold text-[#0E1A35]">View Resume</span></div></div></div></div><div class="mt-6 flex flex-col gap-2.5 border-t border-[#0E1A35]/10 pt-5 sm:flex-row sm:justify-end"><span class="inline-flex h-10 w-full items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] sm:w-auto">Deactivate Account</span><span class="inline-flex h-10 w-full items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] sm:w-auto">Delete Account</span></div></div><div class="flex flex-col gap-5"><div class="rounded-[20px] bg-white py-2"><div class="flex h-[44px] items-center gap-3 px-4 text-[13px] font-medium text-[#0E1A35]"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">visibility</span><span>View Profile</span></div><div class="flex h-[44px] items-center gap-3 px-4 text-[13px] font-medium text-[#0E1A35]"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span><span>View Resume</span></div><div class="my-1 border-t border-[#0E1A35]/10"></div><div class="flex h-[44px] items-center gap-3 px-4 text-[13px] font-medium text-[#0E1A35]"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">check_circle</span><span>Activate Account</span></div><div class="flex h-[44px] items-center gap-3 px-4 text-[13px] font-medium text-[#0E1A35]"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">person_off</span><span>Deactivate Account</span></div><div class="my-1 border-t border-[#0E1A35]/10"></div><div class="flex h-[44px] items-center gap-3 px-4 text-[13px] font-medium text-[#0E1A35]"><span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span><span>Delete Account</span></div></div><div class="rounded-[20px] bg-white p-5"><div class="flex h-10 w-10 items-center justify-center rounded-full bg-[#EEF3FF] text-[#1E60D5]"><span class="material-symbols-outlined text-[20px]">person_off</span></div><h3 class="font-fraunces mt-3.5 text-[20px] leading-tight text-[#0E1A35]">Deactivate this account?</h3><p class="mt-2 text-[13px] leading-relaxed text-[#0E1A35]/70">Rahul Mehta will not be able to sign in or apply, and recruiters will not see the profile. You can activate it again.</p><div class="mt-5 flex flex-col gap-2"><span class="inline-flex h-10 w-full items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-4 text-[13px] font-semibold text-[#0E1A35] whitespace-nowrap">Cancel</span><span class="inline-flex h-10 w-full items-center justify-center rounded-full bg-[#1D63EB] px-4 text-[13px] font-semibold text-white whitespace-nowrap">Deactivate Account</span></div></div><div class="rounded-[20px] bg-white p-5"><div class="flex h-10 w-10 items-center justify-center rounded-full bg-[#F3ECDF] text-[#0E1A35]"><span class="material-symbols-outlined text-[20px]">delete</span></div><h3 class="font-fraunces mt-3.5 text-[20px] leading-tight text-[#0E1A35]">Delete this account?</h3><p class="mt-2 text-[13px] leading-relaxed text-[#0E1A35]/70">The profile, resume and all applications of Rahul Mehta will be permanently removed. This cannot be undone.</p><div class="mt-4"><label class="block text-[12px] font-semibold text-[#0E1A35]" for="preview-delete-confirm">Type DELETE to confirm</label><input class="mt-1.5 h-10 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3 text-[13px] text-[#0E1A35]" id="preview-delete-confirm" readonly="" type="text" value=""/></div><div class="mt-4 flex flex-col gap-2"><span class="inline-flex h-10 w-full items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-4 text-[13px] font-semibold text-[#0E1A35] whitespace-nowrap">Cancel</span><span class="inline-flex h-10 w-full items-center justify-center rounded-full bg-[#0E1A35]/40 px-4 text-[13px] font-semibold text-white whitespace-nowrap">Delete Account</span></div></div></div></div></div></div><footer class="mt-auto border-t border-[#0E1A35]/10 pt-5 text-[13px] text-[#0E1A35]/60"><p>© 2026 Sodhani Academy of Fintech Enablers Ltd.</p></footer></main>
+</div>
+<!-- 5. Working Confirmation Dialogs Overlay -->
+<div class="fixed inset-0 z-[60] hidden bg-[#0E1A35]/55" id="user-drawer-overlay"><div aria-labelledby="drawer-user-name" aria-modal="true" class="ml-auto flex h-full w-full max-w-[600px] flex-col overflow-y-auto bg-white p-5 sm:p-7" id="user-details-drawer" role="dialog"><div class="flex items-center justify-between border-b border-[#0E1A35]/10 pb-4"><h3 class="font-fraunces text-[20px] text-[#0E1A35]">Candidate Profile</h3><button aria-label="Close profile" class="drawer-close flex h-9 w-9 items-center justify-center rounded-full border border-[#0E1A35]/15 text-[#0E1A35] hover:bg-[#EEF3FF]" type="button"><span class="material-symbols-outlined text-[20px]">close</span></button></div><div class="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center"><div class="shrink-0" id="drawer-avatar-wrap"></div><div><div class="flex flex-wrap items-center gap-2.5"><h4 class="font-fraunces text-[24px] leading-tight text-[#0E1A35]" id="drawer-user-name">Rahul Mehta</h4><span id="drawer-status-pill"></span></div><p class="mt-1 text-[13px] text-[#0E1A35]/70">Relationship Executive, Retail Banking</p></div></div><div class="mt-5 grid grid-cols-1 gap-4 rounded-[16px] bg-[#EEF3FF] p-4 sm:grid-cols-3"><div><p class="text-[11px] font-semibold text-[#0E1A35]/60">Registered</p><p class="mt-1 text-[13px] font-semibold text-[#0E1A35]" id="drawer-reg-date">10 Aug 2026</p></div><div><p class="text-[11px] font-semibold text-[#0E1A35]/60">Account status</p><p class="mt-1 text-[13px] font-semibold text-[#0E1A35]" id="drawer-status-text">Active</p></div><div><p class="text-[11px] font-semibold text-[#0E1A35]/60">Profile completion</p><div class="mt-1.5 flex items-center gap-2"><div class="h-1.5 flex-1 overflow-hidden rounded-full bg-white"><div class="h-full rounded-full bg-[#1D63EB]" id="drawer-completion-bar" style="width: 80%"></div></div><span class="text-[13px] font-semibold text-[#0E1A35]" id="drawer-completion-text">80%</span></div></div></div><div class="mt-6 divide-y divide-[#0E1A35]/10"><div class="pb-5"><h4 class="font-fraunces text-[16px] text-[#0E1A35]">Personal information</h4><div class="mt-3 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2"><div><p class="text-[11px] text-[#0E1A35]/60">Full name</p><p class="mt-0.5 text-[13px] font-semibold text-[#0E1A35]" id="drawer-full-name">Rahul Mehta</p></div><div><p class="text-[11px] text-[#0E1A35]/60">Date of birth</p><p class="mt-0.5 text-[13px] font-semibold text-[#0E1A35]">14 March 2000</p></div><div><p class="text-[11px] text-[#0E1A35]/60">Location</p><p class="mt-0.5 text-[13px] font-semibold text-[#0E1A35]" id="drawer-location">Jaipur</p></div><div><p class="text-[11px] text-[#0E1A35]/60">Experience</p><p class="mt-0.5 text-[13px] font-semibold text-[#0E1A35]">3 years 5 months</p></div></div></div><div class="py-5"><h4 class="font-fraunces text-[16px] text-[#0E1A35]">Contact details</h4><div class="mt-3 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2"><div><p class="text-[11px] text-[#0E1A35]/60">Email</p><p class="mt-0.5 text-[13px] font-semibold text-[#0E1A35] break-all" id="drawer-email">rahul.mehta@example.com</p></div><div><p class="text-[11px] text-[#0E1A35]/60">Phone</p><p class="mt-0.5 text-[13px] font-semibold text-[#0E1A35]" id="drawer-phone">+91 98765 43210</p></div></div></div><div class="py-5"><h4 class="font-fraunces text-[16px] text-[#0E1A35]">Education</h4><div class="mt-3 space-y-2.5"><div><p class="text-[13px] font-semibold text-[#0E1A35]">MBA, Finance</p><p class="text-[12px] text-[#0E1A35]/65">University of Rajasthan, 2023</p></div><div><p class="text-[13px] font-semibold text-[#0E1A35]">B.Com, Accounting</p><p class="text-[12px] text-[#0E1A35]/65">St. Wilfred's College, 2021</p></div></div></div><div class="py-5"><h4 class="font-fraunces text-[16px] text-[#0E1A35]">Work experience</h4><div class="mt-3 space-y-2.5"><div><p class="text-[13px] font-semibold text-[#0E1A35]">Relationship Executive</p><p class="text-[12px] text-[#0E1A35]/65">Navkiran Small Finance Bank · Jul 2023 – Present</p></div><div><p class="text-[13px] font-semibold text-[#0E1A35]">Accounts Intern</p><p class="text-[12px] text-[#0E1A35]/65">Marudhara Capital Finance · Jan 2023 – Jun 2023</p></div></div></div><div class="py-5"><h4 class="font-fraunces text-[16px] text-[#0E1A35]">Skills</h4><div class="mt-3 flex flex-wrap gap-2"><span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-semibold text-[#0E1A35]">Retail banking</span><span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-semibold text-[#0E1A35]">Mutual funds</span><span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-semibold text-[#0E1A35]">NISM V-A</span><span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-semibold text-[#0E1A35]">KYC</span><span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-semibold text-[#0E1A35]">Cross-selling</span><span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-semibold text-[#0E1A35]">Tally</span><span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-semibold text-[#0E1A35]">MS Excel</span></div></div><div class="pt-5" id="drawer-resume-section"><h4 class="font-fraunces text-[16px] text-[#0E1A35]">Resume</h4><div class="mt-3 flex flex-col gap-4 sm:flex-row sm:items-center"><div class="flex h-[124px] w-[96px] shrink-0 flex-col justify-between rounded-[12px] border border-[#0E1A35]/15 bg-white p-2.5"><p class="text-[8px] font-semibold text-[#0E1A35]" id="drawer-resume-thumb-name">Rahul Mehta</p><div class="space-y-1.5"><div class="h-1 w-full rounded-full bg-[#0E1A35]/15"></div><div class="h-1 w-4/5 rounded-full bg-[#0E1A35]/15"></div><div class="h-1 w-full rounded-full bg-[#0E1A35]/15"></div><div class="h-1 w-3/4 rounded-full bg-[#0E1A35]/15"></div><div class="h-1 w-5/6 rounded-full bg-[#0E1A35]/15"></div></div><div class="h-1 w-1/2 rounded-full bg-[#0E1A35]/15"></div></div><div><p class="text-[13px] font-semibold text-[#0E1A35]" id="drawer-resume-filename">Rahul_Mehta_Resume.pdf</p><p class="mt-0.5 text-[12px] text-[#0E1A35]/65">248 KB, uploaded 12 Aug 2026</p><button class="mt-3 inline-flex h-9 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-4 text-[12px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">View Resume</button></div></div></div></div><div class="mt-6 flex flex-col gap-2.5 border-t border-[#0E1A35]/10 pt-5 sm:flex-row sm:justify-end"><button class="inline-flex h-10 w-full items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF] sm:w-auto" id="drawer-deactivate-btn" type="button">Deactivate Account</button><button class="inline-flex h-10 w-full items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF] sm:w-auto" id="drawer-delete-btn" type="button">Delete Account</button></div></div></div><div class="fixed inset-0 z-[70] hidden items-center justify-center bg-[#0E1A35]/55 p-4" id="dialog-overlay"><div aria-labelledby="deactivate-dialog-title" aria-modal="true" class="hidden w-full max-w-[440px] rounded-[24px] bg-white p-6" id="deactivate-dialog" role="dialog"><div class="flex h-11 w-11 items-center justify-center rounded-full bg-[#EEF3FF] text-[#1E60D5]"><span class="material-symbols-outlined text-[22px]">person_off</span></div><h3 class="font-fraunces mt-4 text-[22px] leading-tight text-[#0E1A35]" id="deactivate-dialog-title">Deactivate this account?</h3><p class="mt-2 text-[14px] leading-relaxed text-[#0E1A35]/70" id="deactivate-dialog-desc"></p><div class="mt-6 flex flex-wrap items-center justify-end gap-2.5"><button class="dialog-cancel inline-flex h-10 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">Cancel</button><button class="inline-flex h-10 items-center justify-center rounded-full bg-[#1D63EB] px-5 text-[13px] font-semibold text-white hover:bg-[#123FA8]" id="confirm-deactivate-btn" type="button">Deactivate Account</button></div></div><div aria-labelledby="delete-dialog-title" aria-modal="true" class="hidden w-full max-w-[440px] rounded-[24px] bg-white p-6" id="delete-dialog" role="dialog"><div class="flex h-11 w-11 items-center justify-center rounded-full bg-[#F3ECDF] text-[#0E1A35]"><span class="material-symbols-outlined text-[22px]">delete</span></div><h3 class="font-fraunces mt-4 text-[22px] leading-tight text-[#0E1A35]" id="delete-dialog-title">Delete this account?</h3><p class="mt-2 text-[14px] leading-relaxed text-[#0E1A35]/70" id="delete-dialog-desc"></p><div class="mt-4"><label class="block text-[12px] font-semibold text-[#0E1A35]" for="delete-confirm-input">Type DELETE to confirm</label><input class="mt-1.5 h-10 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3 text-[13px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="delete-confirm-input" placeholder="DELETE" type="text"/></div><div class="mt-6 flex flex-wrap items-center justify-end gap-2.5"><button class="dialog-cancel inline-flex h-10 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">Cancel</button><button class="inline-flex h-10 items-center justify-center rounded-full bg-[#0E1A35] px-5 text-[13px] font-semibold text-white opacity-40 cursor-not-allowed" disabled="" id="confirm-delete-btn" type="button">Delete Account</button></div></div></div>
+<script>
+    (function () {
+      const profileBtn = document.getElementById('profile-menu-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      const sidebar = document.getElementById('sidebar');
+      const sidebarOpen = document.getElementById('sidebar-open');
+      const sidebarClose = document.getElementById('sidebar-close');
+      const backdrop = document.getElementById('sidebar-backdrop');
+
+      if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = !profileDropdown.classList.contains('hidden');
+          profileDropdown.classList.toggle('hidden', isOpen);
+          profileBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!profileDropdown.contains(e.target) && !profileBtn.contains(e.target)) {
+            profileDropdown.classList.add('hidden');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      if (sidebarOpen) sidebarOpen.addEventListener('click', openSidebar);
+      if (sidebarClose) sidebarClose.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      // Row action menus
+      function closeAllRowMenus() {
+        document.querySelectorAll('.row-menu').forEach(function (menu) {
+          menu.classList.add('hidden');
+        });
+        document.querySelectorAll('.row-more-btn').forEach(function (btn) {
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      document.querySelectorAll('.row-more-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const menu = btn.nextElementSibling;
+          const isOpen = !menu.classList.contains('hidden');
+          closeAllRowMenus();
+          if (!isOpen) {
+            menu.classList.remove('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.row-menu') && !e.target.closest('.row-more-btn')) {
+          closeAllRowMenus();
+        }
+      });
+
+      // Status pill helper
+      function buildStatusPillHTML(status) {
+        if (status === 'Active') {
+          return '<span class="status-pill inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]"><span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Active</span>';
+        }
+        if (status === 'Suspended') {
+          return '<span class="status-pill inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#F3ECDF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]"><span class="h-1.5 w-1.5 rounded-full bg-[#D99A2B]"></span>Suspended</span>';
+        }
+        return '<span class="status-pill inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#0E1A35]/15 bg-white px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]"><span class="h-1.5 w-1.5 rounded-full border-[1.5px] border-[#0E1A35]/60"></span>Inactive</span>';
+      }
+
+      function setRowStatus(row, newStatus) {
+        row.dataset.status = newStatus;
+        const pill = row.querySelector('.status-pill');
+        if (pill) {
+          pill.outerHTML = buildStatusPillHTML(newStatus);
+        }
+        const toggleBtn = row.querySelector('.action-toggle-status');
+        if (toggleBtn) {
+          const icon = toggleBtn.querySelector('.material-symbols-outlined');
+          const label = toggleBtn.querySelector('span:last-child');
+          if (newStatus === 'Active') {
+            if (icon) icon.textContent = 'person_off';
+            if (label) label.textContent = 'Deactivate Account';
+          } else {
+            if (icon) icon.textContent = 'check_circle';
+            if (label) label.textContent = 'Activate Account';
+          }
+        }
+        if (activeDrawerRow === row && !userDrawerOverlay.classList.contains('hidden')) {
+          const drawerStatusPill = document.getElementById('drawer-status-pill');
+          const drawerStatusText = document.getElementById('drawer-status-text');
+          if (drawerStatusPill) drawerStatusPill.innerHTML = buildStatusPillHTML(newStatus);
+          if (drawerStatusText) drawerStatusText.textContent = newStatus;
+        }
+      }
+
+      // User details drawer
+      const userDrawerOverlay = document.getElementById('user-drawer-overlay');
+      const userDetailsDrawer = document.getElementById('user-details-drawer');
+      const drawerAvatarWrap = document.getElementById('drawer-avatar-wrap');
+      const drawerUserName = document.getElementById('drawer-user-name');
+      const drawerStatusPill = document.getElementById('drawer-status-pill');
+      const drawerRegDate = document.getElementById('drawer-reg-date');
+      const drawerStatusText = document.getElementById('drawer-status-text');
+      const drawerCompletionBar = document.getElementById('drawer-completion-bar');
+      const drawerCompletionText = document.getElementById('drawer-completion-text');
+      const drawerFullName = document.getElementById('drawer-full-name');
+      const drawerLocation = document.getElementById('drawer-location');
+      const drawerEmail = document.getElementById('drawer-email');
+      const drawerPhone = document.getElementById('drawer-phone');
+      const drawerResumeSection = document.getElementById('drawer-resume-section');
+      const drawerResumeThumbName = document.getElementById('drawer-resume-thumb-name');
+      const drawerResumeFilename = document.getElementById('drawer-resume-filename');
+      const drawerDeactivateBtn = document.getElementById('drawer-deactivate-btn');
+      const drawerDeleteBtn = document.getElementById('drawer-delete-btn');
+
+      let activeDrawerRow = null;
+
+      function openUserDrawer(row, scrollToResume) {
+        closeAllRowMenus();
+        activeDrawerRow = row;
+
+        const name = row.dataset.name || '';
+        const initials = row.dataset.initials || '';
+        const photo = row.dataset.photo || '';
+        const status = row.dataset.status || 'Active';
+        const regDate = row.dataset.date || '';
+        const completion = row.dataset.completion || '0';
+        const location = row.dataset.location || '';
+        const email = row.dataset.email || '';
+        const phone = row.dataset.phone || '';
+
+        if (photo) {
+          drawerAvatarWrap.innerHTML = '<img alt="' + name + '" class="h-[88px] w-[88px] shrink-0 rounded-full object-cover border border-[#0E1A35]/10" src="' + photo + '"/>';
+        } else {
+          drawerAvatarWrap.innerHTML = '<span class="flex h-[88px] w-[88px] shrink-0 items-center justify-center rounded-full bg-[#EEF3FF] text-[24px] font-semibold text-[#1E60D5]">' + initials + '</span>';
+        }
+
+        drawerUserName.textContent = name;
+        drawerStatusPill.innerHTML = buildStatusPillHTML(status);
+        drawerRegDate.textContent = regDate;
+        drawerStatusText.textContent = status;
+        drawerCompletionBar.style.width = completion + '%';
+        drawerCompletionText.textContent = completion + '%';
+        drawerFullName.textContent = name;
+        drawerLocation.textContent = location;
+        drawerEmail.textContent = email;
+        drawerPhone.textContent = phone;
+        drawerResumeThumbName.textContent = name;
+        drawerResumeFilename.textContent = name.trim().replace(/\s+/g, '_') + '_Resume.pdf';
+
+        userDrawerOverlay.classList.remove('hidden');
+        if (scrollToResume && drawerResumeSection) {
+          setTimeout(function () {
+            drawerResumeSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 50);
+        } else {
+          userDetailsDrawer.scrollTop = 0;
+        }
+      }
+
+      function closeUserDrawer() {
+        userDrawerOverlay.classList.add('hidden');
+        activeDrawerRow = null;
+      }
+
+      document.querySelectorAll('.action-view-profile').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const row = btn.closest('.user-row');
+          if (row) openUserDrawer(row, false);
+        });
+      });
+
+      document.querySelectorAll('.action-view-resume').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const row = btn.closest('.user-row');
+          if (row) openUserDrawer(row, true);
+        });
+      });
+
+      document.querySelectorAll('.drawer-close').forEach(function (btn) {
+        btn.addEventListener('click', closeUserDrawer);
+      });
+
+      userDrawerOverlay.addEventListener('click', function (e) {
+        if (e.target === userDrawerOverlay) {
+          closeUserDrawer();
+        }
+      });
+
+      // Confirmation dialogs
+      const dialogOverlay = document.getElementById('dialog-overlay');
+      const deactivateDialog = document.getElementById('deactivate-dialog');
+      const deleteDialog = document.getElementById('delete-dialog');
+      const deactivateDesc = document.getElementById('deactivate-dialog-desc');
+      const deleteDesc = document.getElementById('delete-dialog-desc');
+      const confirmDeactivateBtn = document.getElementById('confirm-deactivate-btn');
+      const deleteConfirmInput = document.getElementById('delete-confirm-input');
+      const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+
+      let activeDialogRow = null;
+
+      function openDeactivateDialog(row) {
+        closeAllRowMenus();
+        activeDialogRow = row;
+        const name = row.dataset.name || 'This user';
+        deactivateDesc.textContent = name + ' will not be able to sign in or apply, and recruiters will not see the profile. You can activate it again.';
+        dialogOverlay.classList.remove('hidden');
+        dialogOverlay.classList.add('flex');
+        deactivateDialog.classList.remove('hidden');
+        deleteDialog.classList.add('hidden');
+      }
+
+      function openDeleteDialog(row) {
+        closeAllRowMenus();
+        activeDialogRow = row;
+        const name = row.dataset.name || 'this user';
+        deleteDesc.textContent = 'The profile, resume and all applications of ' + name + ' will be permanently removed. This cannot be undone.';
+        deleteConfirmInput.value = '';
+        confirmDeleteBtn.disabled = true;
+        confirmDeleteBtn.classList.add('opacity-40', 'cursor-not-allowed');
+        dialogOverlay.classList.remove('hidden');
+        dialogOverlay.classList.add('flex');
+        deleteDialog.classList.remove('hidden');
+        deactivateDialog.classList.add('hidden');
+      }
+
+      function closeDialogs() {
+        dialogOverlay.classList.add('hidden');
+        dialogOverlay.classList.remove('flex');
+        deactivateDialog.classList.add('hidden');
+        deleteDialog.classList.add('hidden');
+        activeDialogRow = null;
+      }
+
+      document.querySelectorAll('.action-toggle-status').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const row = btn.closest('.user-row');
+          if (!row) return;
+          if (row.dataset.status === 'Active') {
+            openDeactivateDialog(row);
+          } else {
+            closeAllRowMenus();
+            setRowStatus(row, 'Active');
+          }
+        });
+      });
+
+      document.querySelectorAll('.action-delete-account').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const row = btn.closest('.user-row');
+          if (row) openDeleteDialog(row);
+        });
+      });
+
+      if (drawerDeactivateBtn) {
+        drawerDeactivateBtn.addEventListener('click', function () {
+          if (activeDrawerRow) openDeactivateDialog(activeDrawerRow);
+        });
+      }
+
+      if (drawerDeleteBtn) {
+        drawerDeleteBtn.addEventListener('click', function () {
+          if (activeDrawerRow) openDeleteDialog(activeDrawerRow);
+        });
+      }
+
+      confirmDeactivateBtn.addEventListener('click', function () {
+        if (activeDialogRow) {
+          setRowStatus(activeDialogRow, 'Inactive');
+        }
+        closeDialogs();
+      });
+
+      deleteConfirmInput.addEventListener('input', function () {
+        const isValid = deleteConfirmInput.value === 'DELETE';
+        confirmDeleteBtn.disabled = !isValid;
+        confirmDeleteBtn.classList.toggle('opacity-40', !isValid);
+        confirmDeleteBtn.classList.toggle('cursor-not-allowed', !isValid);
+      });
+
+      confirmDeleteBtn.addEventListener('click', function () {
+        if (deleteConfirmInput.value !== 'DELETE' || !activeDialogRow) return;
+        const rowToRemove = activeDialogRow;
+        if (activeDrawerRow === rowToRemove) {
+          closeUserDrawer();
+        }
+        rowToRemove.remove();
+        closeDialogs();
+      });
+
+      document.querySelectorAll('.dialog-cancel').forEach(function (btn) {
+        btn.addEventListener('click', closeDialogs);
+      });
+
+      dialogOverlay.addEventListener('click', function (e) {
+        if (e.target === dialogOverlay) {
+          closeDialogs();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeAllRowMenus();
+          if (!dialogOverlay.classList.contains('hidden')) {
+            closeDialogs();
+          } else if (!userDrawerOverlay.classList.contains('hidden')) {
+            closeUserDrawer();
+          }
+        }
+      });
+
+      // Reset Filters
+      const resetFiltersBtn = document.getElementById('reset-filters-btn');
+      const userSearchInput = document.getElementById('user-search-input');
+      const filterStatus = document.getElementById('filter-status');
+      const filterDate = document.getElementById('filter-date');
+      const filterLocation = document.getElementById('filter-location');
+
+      if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener('click', function () {
+          if (userSearchInput) userSearchInput.value = '';
+          if (filterStatus) filterStatus.selectedIndex = 0;
+          if (filterDate) filterDate.selectedIndex = 0;
+          if (filterLocation) filterLocation.selectedIndex = 0;
+        });
+      }
+    })();
+  </script>
+</body></html>

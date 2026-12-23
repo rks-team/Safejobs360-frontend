@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeJobs360 - Add New Job</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    :root {
+      --ink: #0E1A35;
+      --brand-blue: #1D63EB;
+      --royal: #123FA8;
+      --icon-blue: #1E60D5;
+      --ice: #EEF3FF;
+      --ice-line: #DCE5F7;
+      --gold: #D99A2B;
+      --gold-dark: #9A6A12;
+      --sage: #2F7D62;
+      --white: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background-color: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-fraunces {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-[#0E1A35] relative"><div aria-hidden="true" class="hidden lg:block absolute left-0 top-0 bottom-0 w-[232px] bg-[#EEF3FF] border-r border-[#DCE5F7] pointer-events-none z-0"></div>
+<!-- Mobile Backdrop -->
+<div aria-hidden="true" class="fixed inset-0 z-40 hidden bg-[#0E1A35]/40 lg:hidden" id="sidebar-backdrop"></div>
+<!-- Left Sidebar (Light) -->
+<aside class="fixed inset-y-0 left-0 z-50 flex w-[232px] -translate-x-full flex-col justify-between border-r border-[#DCE5F7] bg-[#EEF3FF] px-4 py-6 transition-transform duration-200 lg:translate-x-0" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="flex items-start justify-between px-1">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-2.5 focus:outline-none" href="#">
+<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white">
+<svg aria-label="SAFE" class="h-[27px] w-auto" role="img" viewbox="0 0 582 628" xmlns="http://www.w3.org/2000/svg">
+<path d="M2 315 L536 2 L504 182 L291 308 C225 284 120 280 2 315 Z" fill="#3A86AD"></path>
+<path d="M52 475 L298 332 C395 350 436 430 431 525 C335 442 190 440 52 475 Z" fill="#3A86AD"></path>
+<path d="M320 316 L500 208 L446 461 C430 385 392 338 320 316 Z" fill="#155892"></path>
+<path d="M523 200 L580 167 L493 627 C485 598 470 570 449 547 Z" fill="#3A86AD"></path>
+<text fill="#155892" font-family="Plus Jakarta Sans, sans-serif" font-size="108" font-style="italic" font-weight="600" textlength="290" x="92" y="601">SAFE</text>
+</svg>
+</div>
+<span aria-hidden="true" class="h-6 w-px bg-[#DCE5F7]"></span>
+<span class="font-fraunces text-[21px] leading-none text-[#0E1A35]">Jobs<span class="text-[#123FA8]">360</span></span>
+</a>
+<span class="inline-flex w-fit items-center rounded-full bg-[#0E1A35] px-2.5 py-0.5 text-[11px] font-semibold text-white">Admin</span>
+</div>
+<button aria-label="Close menu" class="flex h-9 w-9 items-center justify-center rounded-full text-[#0E1A35]/75 hover:bg-white lg:hidden" id="sidebar-close" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Navigation -->
+<nav aria-label="Admin Navigation" class="mt-8 flex flex-col gap-1">
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+<span>Overview</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">work</span>
+<span>Manage Jobs</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] bg-[#0E1A35] px-3.5 text-[14px] font-semibold text-white whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Add New Job</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span>Manage Applications</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Manage Users</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Logout -->
+<div class="border-t border-[#DCE5F7] pt-3">
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Right Content Shell -->
+<div class="flex min-h-screen flex-col lg:ml-[232px]">
+<!-- Top Bar -->
+<header class="border-b border-[#0E1A35]/10 bg-white px-5 py-3.5 sm:px-8">
+<div class="flex min-h-[44px] items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<button aria-label="Open menu" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0E1A35] text-white lg:hidden" id="sidebar-open" type="button">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+</button>
+<h1 class="font-fraunces leading-tight text-[#0E1A35] text-[20px] sm:text-[24px] whitespace-nowrap">Admin Dashboard</h1>
+</div>
+<div class="flex items-center gap-3">
+<!-- Desktop Search -->
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-[#0E1A35]/60">search</span>
+<input class="h-[44px] rounded-full border border-[#0E1A35]/20 bg-white pl-10 pr-4 text-[13px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none md:w-[220px] min-[1200px]:w-[310px] text-ellipsis" placeholder="Search jobs, candidates, companies" type="text"/>
+</div>
+<!-- Bell Button -->
+<button aria-label="Notifications" class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span aria-hidden="true" class="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-[#D99A2B]"></span>
+</button>
+<!-- Profile Dropdown -->
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="true" class="flex items-center gap-2.5 rounded-full border border-[#0E1A35]/15 bg-white p-1 lg:pr-3.5" id="profile-menu-btn" type="button">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0E1A35] text-[13px] font-semibold text-white">NS</span>
+<span class="hidden text-[14px] font-semibold text-[#0E1A35] whitespace-nowrap lg:inline">Neha Sharma</span>
+<span class="material-symbols-outlined hidden text-[18px] text-[#0E1A35]/60 lg:inline">keyboard_arrow_down</span>
+</button>
+<div class="absolute right-0 z-30 mt-2 hidden w-44 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" id="profile-dropdown" role="menu">
+<a class="block px-4 py-2 text-[14px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" href="#" role="menuitem">My Account</a>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<a class="block px-4 py-2 text-[14px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" href="#" role="menuitem">Logout</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Mobile Search Row (<768px) -->
+<div class="relative mt-3 md:hidden">
+<span class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-[#0E1A35]/60">search</span>
+<input class="h-[44px] w-full rounded-full border border-[#0E1A35]/20 bg-white pl-10 pr-4 text-[13px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none" placeholder="Search jobs, candidates, companies" type="text"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex flex-1 flex-col bg-white p-5 sm:p-8">
+<!-- Heading Row -->
+<div class="flex flex-col justify-between gap-2 pb-[28px] sm:flex-row sm:items-end">
+<div>
+<h2 class="font-fraunces text-[30px] leading-tight text-[#0E1A35]">Add New Job</h2>
+<p class="mt-1 text-[15px] text-[#0E1A35]/65">Create a new job opportunity for candidates.</p>
+</div>
+<p class="text-[13px] text-[#0E1A35]/60"><span class="text-[#9A6A12]">*</span> Required field</p>
+</div>
+<form class="flex flex-col" id="add-job-form" novalidate="">
+<!-- SECTION 1: Basic Job Information -->
+<section aria-labelledby="sec-basic-title" class="border-t border-[#0E1A35]/10 py-[36px]">
+<div class="flex flex-col gap-6 min-[1200px]:flex-row min-[1200px]:gap-10">
+<div class="min-[1200px]:w-[232px] min-[1200px]:shrink-0">
+<h3 class="font-fraunces text-[20px] leading-snug text-[#0E1A35]" id="sec-basic-title">Basic Job Information</h3>
+<p class="mt-1.5 text-[13px] leading-relaxed text-[#0E1A35]/60">What the role is and who is hiring.</p>
+</div>
+<div class="grid flex-1 grid-cols-1 gap-x-[20px] gap-y-[22px] sm:grid-cols-2">
+<!-- Job Title -->
+<div>
+<label class="mb-2 block text-[14px] font-semibold text-[#0E1A35]" for="job-title">Job Title <span class="text-[#9A6A12]">*</span></label>
+<div class="relative">
+<input aria-describedby="job-title-error" class="h-[48px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white pl-3.5 pr-10 text-[14px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none focus:ring-0" data-required="true" id="job-title" name="jobTitle" type="text" value="Relationship Manager"/>
+<span aria-hidden="true" class="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[20px] text-[#2F7D62]" id="job-title-valid">check_circle</span>
+</div>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="job-title-error"><span class="material-symbols-outlined text-[15px]">error</span><span></span></p>
+</div>
+<!-- Company / Department -->
+<div>
+<label class="mb-2 block text-[14px] font-semibold text-[#0E1A35]" for="company-dept">Company / Department <span class="text-[#9A6A12]">*</span></label>
+<div class="relative">
+<input aria-describedby="company-dept-error" class="h-[48px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white pl-3.5 pr-10 text-[14px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none focus:ring-0" data-required="true" id="company-dept" name="companyDept" type="text" value="Aravali Wealth Partners / Private Clients"/>
+<span aria-hidden="true" class="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[20px] text-[#2F7D62]" id="company-dept-valid">check_circle</span>
+</div>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="company-dept-error"><span class="material-symbols-outlined text-[15px]">error</span><span></span></p>
+</div>
+<!-- Job Category -->
+<div>
+<label class="mb-2 block text-[14px] font-semibold text-[#0E1A35]" for="job-category">Job Category <span class="text-[#9A6A12]">*</span></label>
+<select aria-describedby="job-category-error" class="h-[48px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[14px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none focus:ring-0" data-required="true" id="job-category" name="jobCategory">
+<option value="">Select a category</option>
+<option value="Wealth Management">Wealth Management</option>
+<option value="Credit &amp; Risk">Credit &amp; Risk</option>
+<option value="Operations">Operations</option>
+<option value="Trading">Trading</option>
+<option value="Finance">Finance</option>
+<option value="Sales">Sales</option>
+<option value="Research">Research</option>
+<option value="Customer Support">Customer Support</option>
+<option value="Insurance">Insurance</option>
+</select>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="job-category-error"><span class="material-symbols-outlined text-[15px]">error</span><span></span></p>
+</div>
+<!-- Employment Type -->
+<div>
+<label class="mb-2 block text-[14px] font-semibold text-[#0E1A35]" for="employment-type">Employment Type <span class="text-[#9A6A12]">*</span></label>
+<select aria-describedby="employment-type-error" class="h-[48px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[14px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none focus:ring-0" data-required="true" id="employment-type" name="employmentType">
+<option selected="" value="Full-time">Full-time</option>
+<option value="Part-time">Part-time</option>
+<option value="Contract">Contract</option>
+<option value="Internship">Internship</option>
+</select>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="employment-type-error"><span class="material-symbols-outlined text-[15px]">error</span><span></span></p>
+</div>
+<!-- Number of Openings -->
+<div>
+<label class="mb-2 block text-[14px] font-semibold text-[#0E1A35]" for="openings">Number of Openings <span class="text-[#9A6A12]">*</span></label>
+<div class="relative">
+<input aria-describedby="openings-error" class="h-[48px] w-full rounded-[12px] border-[1.5px] border-[#9A6A12] bg-white pl-3.5 pr-10 text-[14px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none focus:ring-0" data-required="true" id="openings" min="0" name="openings" type="number" value="0"/>
+<span aria-hidden="true" class="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 text-[20px] text-[#2F7D62]" id="openings-valid">check_circle</span>
+</div>
+<p class="mt-1.5 flex items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="openings-error"><span class="material-symbols-outlined text-[15px]">error</span><span>Enter at least 1 opening.</span></p>
+</div>
+<!-- Job Description -->
+<div class="sm:col-span-2">
+<label class="mb-2 block text-[14px] font-semibold text-[#0E1A35]" for="job-description">Job Description <span class="text-[#9A6A12]">*</span></label>
+<textarea aria-describedby="job-description-helper job-description-error" class="w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 py-3 text-[14px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none focus:ring-0" data-required="true" id="job-description" maxlength="3000" name="jobDescription" placeholder="Describe the role, the team and what a normal day looks like." rows="5"></textarea>
+<div class="mt-1.5 flex items-center justify-between gap-4 text-[12px] text-[#0E1A35]/60" id="job-description-helper">
+<span>At least 100 characters</span>
+<span id="job-description-counter">0 / 3,000</span>
+</div>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="job-description-error"><span class="material-symbols-outlined text-[15px]">error</span><span></span></p>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: Job Requirements -->
+<section aria-labelledby="sec-req-title" class="border-t border-[#0E1A35]/10 py-[36px]">
+<div class="flex flex-col gap-6 min-[1200px]:flex-row min-[1200px]:gap-10">
+<div class="min-[1200px]:w-[232px] min-[1200px]:shrink-0">
+<h3 class="font-fraunces text-[20px] leading-snug text-[#0E1A35]" id="sec-req-title">Job Requirements</h3>
+<p class="mt-1.5 text-[13px] leading-relaxed text-[#0E1A35]/60">Who should apply.</p>
+</div>
+<div class="grid flex-1 grid-cols-1 gap-x-[20px] gap-y-[22px] sm:grid-cols-2">
+<!-- Required Qualifications -->
+<div class="sm:col-span-2">
+<label class="mb-2 block text-[14px] font-semibold text-[#0E1A35]" for="qualifications">Required Qualifications <span class="text-[#9A6A12]">*</span></label>
+<input aria-describedby="qualifications-error" class="h-[48px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[14px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none focus:ring-0" data-required="true" id="qualifications" name="qualifications" placeholder="For example: MBA Finance, B.Com, NISM Series V-A" type="text"/>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="qualifications-error"><span class="material-symbols-outlined text-[15px]">error</span><span></span></p>
+</div>
+<!-- Required Skills -->
+<div class="sm:col-span-2">
+<label class="mb-2 block text-[14px] font-semibold text-[#0E1A35]" for="skills-input">Required Skills <span class="text-[#9A6A12]">*</span></label>
+<div class="flex min-h-[48px] flex-wrap items-center gap-2 rounded-[12px] border border-[#0E1A35]/20 bg-white px-3 py-2 focus-within:border-[#1D63EB]" id="skills-box">
+<span class="skill-chip inline-flex items-center gap-1.5 rounded-full bg-[#EEF3FF] px-3 py-1 text-[13px] font-semibold text-[#0E1A35]">
+<span>Mutual Funds</span>
+<button aria-label="Remove Mutual Funds" class="flex h-4 w-4 items-center justify-center rounded-full text-[#0E1A35]/60 hover:bg-white hover:text-[#0E1A35]" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</span>
+<span class="skill-chip inline-flex items-center gap-1.5 rounded-full bg-[#EEF3FF] px-3 py-1 text-[13px] font-semibold text-[#0E1A35]">
+<span>Client Relations</span>
+<button aria-label="Remove Client Relations" class="flex h-4 w-4 items-center justify-center rounded-full text-[#0E1A35]/60 hover:bg-white hover:text-[#0E1A35]" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</span>
+<span class="skill-chip inline-flex items-center gap-1.5 rounded-full bg-[#EEF3FF] px-3 py-1 text-[13px] font-semibold text-[#0E1A35]">
+<span>Portfolio Review</span>
+<button aria-label="Remove Portfolio Review" class="flex h-4 w-4 items-center justify-center rounded-full text-[#0E1A35]/60 hover:bg-white hover:text-[#0E1A35]" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</span>
+<input aria-describedby="skills-error" class="min-w-[180px] flex-1 border-0 bg-transparent p-0 text-[14px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:outline-none focus:ring-0" id="skills-input" placeholder="Type a skill and press Enter" type="text"/>
+</div>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="skills-error"><span class="material-symbols-outlined text-[15px]">error</span><span></span></p>
+</div>
+<!-- Minimum Experience -->
+<div>
+<label class="mb-2 block text-[14px] font-semibold text-[#0E1A35]" for="min-exp">Minimum Experience <span class="text-[#9A6A12]">*</span></label>
+<select aria-describedby="min-exp-error" class="h-[48px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[14px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none focus:ring-0" data-required="true" id="min-exp" name="minExp">
+<option value="">Select years</option>
+<option value="Fresher">Fresher</option>
+<option value="1 year">1 year</option>
+<option value="2 years">2 years</option>
+<option value="3 years">3 years</option>
+<option value="5 years">5 years</option>
+<option value="8 years">8 years</option>
+<option value="10 years">10 years</option>
+</select>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="min-exp-error"><span class="material-symbols-outlined text-[15px]">error</span><span></span></p>
+</div>
+<!-- Maximum Experience -->
+<div>
+<label class="mb-2 block text-[14px] font-semibold text-[#0E1A35]" for="max-exp">Maximum Experience <span class="text-[#9A6A12]">*</span></label>
+<select aria-describedby="max-exp-error" class="h-[48px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[14px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none focus:ring-0" data-required="true" id="max-exp" name="maxExp">
+<option value="">Select years</option>
+<option value="1 year">1 year</option>
+<option value="2 years">2 years</option>
+<option value="3 years">3 years</option>
+<option value="5 years">5 years</option>
+<option value="8 years">8 years</option>
+<option value="10 years">10 years</option>
+<option value="15 years">15 years</option>
+</select>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="max-exp-error"><span class="material-symbols-outlined text-[15px]">error</span><span></span></p>
+</div>
+<!-- Job Responsibilities -->
+<div class="sm:col-span-2">
+<label class="mb-2 block text-[14px] font-semibold text-[#0E1A35]" for="responsibilities">Job Responsibilities <span class="text-[#9A6A12]">*</span></label>
+<textarea aria-describedby="responsibilities-error" class="w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 py-3 text-[14px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none focus:ring-0" data-required="true" id="responsibilities" name="responsibilities" placeholder="List the main responsibilities, one on each line." rows="5"></textarea>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="responsibilities-error"><span class="material-symbols-outlined text-[15px]">error</span><span></span></p>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: Location and Work Details -->
+<section aria-labelledby="sec-loc-title" class="border-t border-[#0E1A35]/10 py-[36px]">
+<div class="flex flex-col gap-6 min-[1200px]:flex-row min-[1200px]:gap-10">
+<div class="min-[1200px]:w-[232px] min-[1200px]:shrink-0">
+<h3 class="font-fraunces text-[20px] leading-snug text-[#0E1A35]" id="sec-loc-title">Location and Work Details</h3>
+<p class="mt-1.5 text-[13px] leading-relaxed text-[#0E1A35]/60">Where the person will work.</p>
+</div>
+<div class="grid flex-1 grid-cols-1 gap-x-[20px] gap-y-[22px] sm:grid-cols-2">
+<!-- Job Location -->
+<div class="sm:col-span-2">
+<label class="mb-2 block text-[14px] font-semibold text-[#0E1A35]" for="job-location">Job Location <span class="text-[#9A6A12]">*</span></label>
+<div class="relative">
+<span aria-hidden="true" class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] text-[#1E60D5]">location_on</span>
+<input aria-describedby="job-location-error" class="h-[48px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white pl-10 pr-3.5 text-[14px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none focus:ring-0" data-required="true" id="job-location" name="jobLocation" placeholder="City and state, for example: Jaipur, Rajasthan" type="text"/>
+</div>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="job-location-error"><span class="material-symbols-outlined text-[15px]">error</span><span></span></p>
+</div>
+<!-- Work Mode -->
+<div class="sm:col-span-2">
+<span class="mb-2 block text-[14px] font-semibold text-[#0E1A35]" id="work-mode-label">Work Mode <span class="text-[#9A6A12]">*</span></span>
+<div aria-labelledby="work-mode-label" class="grid grid-cols-1 gap-3 sm:grid-cols-3" id="work-mode-group" role="radiogroup">
+<label class="work-mode-card flex cursor-pointer items-start gap-3 rounded-[12px] border-[1.5px] border-[#1D63EB] bg-[#EEF3FF] p-4 transition-colors" for="work-onsite">
+<input checked="" class="sr-only" id="work-onsite" name="workMode" type="radio" value="On-site"/>
+<span class="material-symbols-outlined mt-0.5 text-[20px] text-[#1E60D5]">apartment</span>
+<span>
+<span class="block text-[14px] font-semibold text-[#0E1A35]">On-site</span>
+<span class="mt-0.5 block text-[12px] text-[#0E1A35]/60">At the office every day</span>
+</span>
+</label>
+<label class="work-mode-card flex cursor-pointer items-start gap-3 rounded-[12px] border border-[#0E1A35]/20 bg-white p-4 transition-colors" for="work-remote">
+<input class="sr-only" id="work-remote" name="workMode" type="radio" value="Remote"/>
+<span class="material-symbols-outlined mt-0.5 text-[20px] text-[#1E60D5]">home_work</span>
+<span>
+<span class="block text-[14px] font-semibold text-[#0E1A35]">Remote</span>
+<span class="mt-0.5 block text-[12px] text-[#0E1A35]/60">Work from home</span>
+</span>
+</label>
+<label class="work-mode-card flex cursor-pointer items-start gap-3 rounded-[12px] border border-[#0E1A35]/20 bg-white p-4 transition-colors" for="work-hybrid">
+<input class="sr-only" id="work-hybrid" name="workMode" type="radio" value="Hybrid"/>
+<span class="material-symbols-outlined mt-0.5 text-[20px] text-[#1E60D5]">domain</span>
+<span>
+<span class="block text-[14px] font-semibold text-[#0E1A35]">Hybrid</span>
+<span class="mt-0.5 block text-[12px] text-[#0E1A35]/60">Office and home</span>
+</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: Salary Details -->
+<section aria-labelledby="sec-salary-title" class="border-t border-[#0E1A35]/10 py-[36px]">
+<div class="flex flex-col gap-6 min-[1200px]:flex-row min-[1200px]:gap-10">
+<div class="min-[1200px]:w-[232px] min-[1200px]:shrink-0">
+<h3 class="font-fraunces text-[20px] leading-snug text-[#0E1A35]" id="sec-salary-title">Salary Details</h3>
+<p class="mt-1.5 text-[13px] leading-relaxed text-[#0E1A35]/60">Enter amounts in Indian Rupees.</p>
+</div>
+<div class="grid flex-1 grid-cols-1 gap-x-[20px] gap-y-[22px] sm:grid-cols-2">
+<!-- Minimum CTC -->
+<div>
+<label class="mb-2 block text-[14px] font-semibold text-[#0E1A35]" for="min-ctc">Minimum CTC <span class="text-[#9A6A12]">*</span></label>
+<div class="relative">
+<span aria-hidden="true" class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[14px] font-semibold text-[#0E1A35]/70">₹</span>
+<input aria-describedby="min-ctc-error" class="h-[48px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white pl-8 pr-10 text-[14px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none focus:ring-0" data-required="true" id="min-ctc" inputmode="numeric" name="minCtc" type="text" value="6,00,000"/>
+<span aria-hidden="true" class="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[20px] text-[#2F7D62]" id="min-ctc-valid">check_circle</span>
+</div>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="min-ctc-error"><span class="material-symbols-outlined text-[15px]">error</span><span></span></p>
+</div>
+<!-- Maximum CTC -->
+<div>
+<label class="mb-2 block text-[14px] font-semibold text-[#0E1A35]" for="max-ctc">Maximum CTC <span class="text-[#9A6A12]">*</span></label>
+<div class="relative">
+<span aria-hidden="true" class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[14px] font-semibold text-[#0E1A35]/70">₹</span>
+<input aria-describedby="max-ctc-error" class="h-[48px] w-full rounded-[12px] border-[1.5px] border-[#9A6A12] bg-white pl-8 pr-10 text-[14px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none focus:ring-0" data-required="true" id="max-ctc" inputmode="numeric" name="maxCtc" type="text" value="5,00,000"/>
+<span aria-hidden="true" class="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 text-[20px] text-[#2F7D62]" id="max-ctc-valid">check_circle</span>
+</div>
+<p class="mt-1.5 flex items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="max-ctc-error"><span class="material-symbols-outlined text-[15px]">error</span><span>Maximum CTC must be more than the minimum.</span></p>
+</div>
+<!-- Salary Period -->
+<div>
+<label class="mb-2 block text-[14px] font-semibold text-[#0E1A35]" for="salary-period">Salary Period <span class="text-[#9A6A12]">*</span></label>
+<select aria-describedby="salary-period-error" class="h-[48px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[14px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none focus:ring-0" data-required="true" id="salary-period" name="salaryPeriod">
+<option selected="" value="Per year">Per year</option>
+<option value="Per month">Per month</option>
+</select>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="salary-period-error"><span class="material-symbols-outlined text-[15px]">error</span><span></span></p>
+</div>
+<!-- Show salary publicly -->
+<div class="flex items-center justify-between gap-4 sm:pt-6">
+<div>
+<p class="text-[14px] font-semibold text-[#0E1A35]" id="show-salary-label">Show salary publicly</p>
+<p class="text-[12px] text-[#0E1A35]/60">Candidates see the range on the job page</p>
+</div>
+<button aria-checked="true" aria-labelledby="show-salary-label" class="relative inline-flex h-[24px] w-[44px] shrink-0 cursor-pointer items-center rounded-full bg-[#1D63EB] transition-colors focus:outline-none" id="show-salary-switch" role="switch" type="button">
+<span class="inline-block h-[18px] w-[18px] translate-x-[23px] rounded-full bg-white transition-transform" id="show-salary-knob"></span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 5: Application Details -->
+<section aria-labelledby="sec-app-title" class="border-t border-[#0E1A35]/10 py-[36px]">
+<div class="flex flex-col gap-6 min-[1200px]:flex-row min-[1200px]:gap-10">
+<div class="min-[1200px]:w-[232px] min-[1200px]:shrink-0">
+<h3 class="font-fraunces text-[20px] leading-snug text-[#0E1A35]" id="sec-app-title">Application Details</h3>
+<p class="mt-1.5 text-[13px] leading-relaxed text-[#0E1A35]/60">How and until when people can apply.</p>
+</div>
+<div class="grid flex-1 grid-cols-1 gap-x-[20px] gap-y-[22px] sm:grid-cols-2">
+<!-- Application Deadline -->
+<div>
+<label class="mb-2 block text-[14px] font-semibold text-[#0E1A35]" for="deadline">Application Deadline <span class="text-[#9A6A12]">*</span></label>
+<div class="relative">
+<input aria-describedby="deadline-error" class="h-[48px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white pl-3.5 pr-10 text-[14px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none focus:ring-0" data-required="true" id="deadline" name="deadline" placeholder="DD/MM/YYYY" type="text"/>
+<span aria-hidden="true" class="material-symbols-outlined pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[20px] text-[#0E1A35]/60">calendar_today</span>
+</div>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="deadline-error"><span class="material-symbols-outlined text-[15px]">error</span><span></span></p>
+</div>
+<!-- Job Status -->
+<div>
+<span class="mb-2 block text-[14px] font-semibold text-[#0E1A35]" id="job-status-label">Job Status <span class="text-[#9A6A12]">*</span></span>
+<div aria-labelledby="job-status-label" class="grid h-[48px] grid-cols-2 rounded-[12px] border border-[#0E1A35]/20 bg-white p-1" id="job-status-group" role="radiogroup">
+<label class="status-option flex cursor-pointer items-center justify-center rounded-[9px] bg-[#0E1A35] text-[14px] font-semibold text-white transition-colors" for="status-draft">
+<input checked="" class="sr-only" id="status-draft" name="jobStatus" type="radio" value="Draft"/>
+<span>Draft</span>
+</label>
+<label class="status-option flex cursor-pointer items-center justify-center rounded-[9px] text-[14px] font-semibold text-[#0E1A35]/75 transition-colors" for="status-published">
+<input class="sr-only" id="status-published" name="jobStatus" type="radio" value="Published"/>
+<span>Published</span>
+</label>
+</div>
+<p class="mt-1.5 text-[12px] text-[#0E1A35]/60">Drafts are visible only to admins.</p>
+</div>
+<!-- Application Instructions -->
+<div class="sm:col-span-2">
+<label class="mb-2 block text-[14px] font-semibold text-[#0E1A35]" for="instructions">Application Instructions</label>
+<textarea aria-describedby="instructions-helper" class="w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 py-3 text-[14px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none focus:ring-0" id="instructions" name="instructions" placeholder="Tell candidates which documents to attach or what happens next." rows="3"></textarea>
+<p class="mt-1.5 text-[12px] text-[#0E1A35]/60" id="instructions-helper">Optional</p>
+</div>
+</div>
+</div>
+</section>
+<!-- FORM ACTIONS -->
+<div class="mt-2 flex flex-col-reverse gap-3 rounded-[20px] bg-[#EEF3FF] px-6 py-[18px] sm:flex-row sm:items-center sm:justify-between">
+<button class="h-[44px] whitespace-nowrap rounded-full px-4 text-center text-[14px] font-semibold text-[#0E1A35] hover:bg-white/60 sm:px-2 sm:text-left" type="button">Cancel</button>
+<div class="flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center">
+<button class="h-[44px] whitespace-nowrap rounded-full border border-[#0E1A35]/15 bg-white px-5 text-[14px] font-semibold text-[#0E1A35] hover:bg-white/80" type="button">Save as Draft</button>
+<button class="h-[44px] whitespace-nowrap rounded-full border border-[#0E1A35]/15 bg-white px-5 text-[14px] font-semibold text-[#0E1A35] hover:bg-white/80" type="button">Preview Job</button>
+<button class="h-[44px] whitespace-nowrap rounded-full bg-[#1D63EB] px-6 text-[14px] font-semibold text-white hover:bg-[#123FA8]" id="publish-btn" type="submit">Publish Job</button>
+</div>
+</div>
+</form>
+<!-- Footer -->
+<footer class="mt-8 border-t border-[#0E1A35]/10 pt-5 text-[13px] text-[#0E1A35]/60">
+<p>© 2026 Sodhani Academy of Fintech Enablers Ltd.</p>
+</footer>
+</main>
+</div>
+<script>
+    (function () {
+      // Sidebar & Profile Dropdown
+      const profileBtn = document.getElementById('profile-menu-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      const sidebar = document.getElementById('sidebar');
+      const sidebarOpen = document.getElementById('sidebar-open');
+      const sidebarClose = document.getElementById('sidebar-close');
+      const backdrop = document.getElementById('sidebar-backdrop');
+
+      if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = !profileDropdown.classList.contains('hidden');
+          profileDropdown.classList.toggle('hidden', isOpen);
+          profileBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!profileDropdown.contains(e.target) && !profileBtn.contains(e.target)) {
+            profileDropdown.classList.add('hidden');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      function openDrawer() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+
+      function closeDrawer() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      if (sidebarOpen) sidebarOpen.addEventListener('click', openDrawer);
+      if (sidebarClose) sidebarClose.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+      // Job Description Live Counter
+      const descInput = document.getElementById('job-description');
+      const descCounter = document.getElementById('job-description-counter');
+      if (descInput && descCounter) {
+        descInput.addEventListener('input', function () {
+          descCounter.textContent = descInput.value.length.toLocaleString('en-IN') + ' / 3,000';
+        });
+      }
+
+      // Required Skills Chips
+      const skillsBox = document.getElementById('skills-box');
+      const skillsInput = document.getElementById('skills-input');
+      const skillsError = document.getElementById('skills-error');
+
+      function attachChipRemove(btn) {
+        btn.addEventListener('click', function () {
+          const chip = btn.closest('.skill-chip');
+          if (chip) chip.remove();
+        });
+      }
+
+      document.querySelectorAll('.skill-chip button').forEach(attachChipRemove);
+
+      if (skillsInput && skillsBox) {
+        skillsInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            const val = skillsInput.value.trim();
+            if (!val) return;
+            const chip = document.createElement('span');
+            chip.className = 'skill-chip inline-flex items-center gap-1.5 rounded-full bg-[#EEF3FF] px-3 py-1 text-[13px] font-semibold text-[#0E1A35]';
+            const label = document.createElement('span');
+            label.textContent = val;
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.setAttribute('aria-label', 'Remove ' + val);
+            removeBtn.className = 'flex h-4 w-4 items-center justify-center rounded-full text-[#0E1A35]/60 hover:bg-white hover:text-[#0E1A35]';
+            removeBtn.innerHTML = '<span class="material-symbols-outlined text-[14px]">close</span>';
+            attachChipRemove(removeBtn);
+            chip.appendChild(label);
+            chip.appendChild(removeBtn);
+            skillsBox.insertBefore(chip, skillsInput);
+            skillsInput.value = '';
+            clearSkillsError();
+          }
+        });
+      }
+
+      // Work Mode Selection
+      const workCards = document.querySelectorAll('.work-mode-card');
+      workCards.forEach(function (card) {
+        const radio = card.querySelector('input[type="radio"]');
+        radio.addEventListener('change', function () {
+          workCards.forEach(function (c) {
+            c.classList.remove('border-[1.5px]', 'border-[#1D63EB]', 'bg-[#EEF3FF]');
+            c.classList.add('border', 'border-[#0E1A35]/20', 'bg-white');
+          });
+          if (radio.checked) {
+            card.classList.remove('border', 'border-[#0E1A35]/20', 'bg-white');
+            card.classList.add('border-[1.5px]', 'border-[#1D63EB]', 'bg-[#EEF3FF]');
+          }
+        });
+      });
+
+      // Job Status Segmented Control
+      const statusOptions = document.querySelectorAll('.status-option');
+      statusOptions.forEach(function (opt) {
+        const radio = opt.querySelector('input[type="radio"]');
+        radio.addEventListener('change', function () {
+          statusOptions.forEach(function (o) {
+            o.classList.remove('bg-[#0E1A35]', 'text-white');
+            o.classList.add('text-[#0E1A35]/75');
+          });
+          if (radio.checked) {
+            opt.classList.remove('text-[#0E1A35]/75');
+            opt.classList.add('bg-[#0E1A35]', 'text-white');
+          }
+        });
+      });
+
+      // Show Salary Publicly Switch
+      const salarySwitch = document.getElementById('show-salary-switch');
+      const salaryKnob = document.getElementById('show-salary-knob');
+      if (salarySwitch && salaryKnob) {
+        salarySwitch.addEventListener('click', function () {
+          const isChecked = salarySwitch.getAttribute('aria-checked') === 'true';
+          const next = !isChecked;
+          salarySwitch.setAttribute('aria-checked', String(next));
+          salarySwitch.classList.toggle('bg-[#1D63EB]', next);
+          salarySwitch.classList.toggle('bg-[#0E1A35]/20', !next);
+          salaryKnob.classList.toggle('translate-x-[23px]', next);
+          salaryKnob.classList.toggle('translate-x-[3px]', !next);
+        });
+      }
+
+      // Indian Digit Grouping for CTC
+      function formatIndianDigits(raw) {
+        const digits = raw.replace(/\D/g, '');
+        if (!digits) return '';
+        if (digits.length <= 3) return digits;
+        const lastThree = digits.slice(-3);
+        const rest = digits.slice(0, -3);
+        return rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + lastThree;
+      }
+
+      function parseDigits(val) {
+        const d = val.replace(/\D/g, '');
+        return d ? parseInt(d, 10) : 0;
+      }
+
+      const minCtc = document.getElementById('min-ctc');
+      const maxCtc = document.getElementById('max-ctc');
+      const openings = document.getElementById('openings');
+
+      function setFieldError(el, errorEl, validEl, msg) {
+        el.classList.remove('border', 'border-[#0E1A35]/20');
+        el.classList.add('border-[1.5px]', 'border-[#9A6A12]');
+        if (validEl) validEl.classList.add('hidden');
+        if (errorEl) {
+          errorEl.querySelector('span:last-child').textContent = msg;
+          errorEl.classList.remove('hidden');
+          errorEl.classList.add('flex');
+        }
+      }
+
+      function setFieldValid(el, errorEl, validEl) {
+        el.classList.remove('border-[1.5px]', 'border-[#9A6A12]');
+        el.classList.add('border', 'border-[#0E1A35]/20');
+        if (validEl) validEl.classList.remove('hidden');
+        if (errorEl) {
+          errorEl.classList.add('hidden');
+          errorEl.classList.remove('flex');
+        }
+      }
+
+      function clearFieldError(el, errorEl) {
+        el.classList.remove('border-[1.5px]', 'border-[#9A6A12]');
+        el.classList.add('border', 'border-[#0E1A35]/20');
+        if (errorEl) {
+          errorEl.classList.add('hidden');
+          errorEl.classList.remove('flex');
+        }
+      }
+
+      function clearSkillsError() {
+        skillsBox.classList.remove('border-[1.5px]', 'border-[#9A6A12]');
+        skillsBox.classList.add('border', 'border-[#0E1A35]/20');
+        skillsError.classList.add('hidden');
+        skillsError.classList.remove('flex');
+      }
+
+      function validateCtcPair() {
+        const minVal = parseDigits(minCtc.value);
+        const maxVal = parseDigits(maxCtc.value);
+        const minErr = document.getElementById('min-ctc-error');
+        const minValid = document.getElementById('min-ctc-valid');
+        const maxErr = document.getElementById('max-ctc-error');
+        const maxValid = document.getElementById('max-ctc-valid');
+
+        if (minVal > 0) {
+          setFieldValid(minCtc, minErr, minValid);
+        }
+        if (maxVal > 0 && maxVal > minVal) {
+          setFieldValid(maxCtc, maxErr, maxValid);
+        } else if (maxCtc.value.trim() !== '') {
+          setFieldError(maxCtc, maxErr, maxValid, 'Maximum CTC must be more than the minimum.');
+        }
+      }
+
+      [minCtc, maxCtc].forEach(function (input) {
+        if (!input) return;
+        input.addEventListener('input', function () {
+          input.value = formatIndianDigits(input.value);
+          validateCtcPair();
+        });
+      });
+
+      if (openings) {
+        openings.addEventListener('input', function () {
+          const val = parseInt(openings.value, 10);
+          const errEl = document.getElementById('openings-error');
+          const validEl = document.getElementById('openings-valid');
+          if (!isNaN(val) && val >= 1) {
+            setFieldValid(openings, errEl, validEl);
+          } else {
+            setFieldError(openings, errEl, validEl, 'Enter at least 1 opening.');
+          }
+        });
+      }
+
+      // Clear errors on input/change for other required fields
+      document.querySelectorAll('[data-required="true"]').forEach(function (el) {
+        if (el === openings || el === minCtc || el === maxCtc) return;
+        const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+        el.addEventListener(evt, function () {
+          const errEl = document.getElementById(el.id + '-error');
+          const validEl = document.getElementById(el.id + '-valid');
+          if (el.value.trim() !== '') {
+            if (validEl) {
+              setFieldValid(el, errEl, validEl);
+            } else {
+              clearFieldError(el, errEl);
+            }
+          }
+        });
+      });
+
+      // Form Submit Validation
+      const form = document.getElementById('add-job-form');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          let firstErrorEl = null;
+
+          document.querySelectorAll('[data-required="true"]').forEach(function (el) {
+            const errEl = document.getElementById(el.id + '-error');
+            const validEl = document.getElementById(el.id + '-valid');
+
+            if (el === openings) {
+              const val = parseInt(el.value, 10);
+              if (isNaN(val) || val < 1) {
+                setFieldError(el, errEl, validEl, 'Enter at least 1 opening.');
+                if (!firstErrorEl) firstErrorEl = el;
+              }
+              return;
+            }
+
+            if (el === maxCtc) {
+              const minVal = parseDigits(minCtc.value);
+              const maxVal = parseDigits(maxCtc.value);
+              if (!el.value.trim()) {
+                setFieldError(el, errEl, validEl, 'This field is required.');
+                if (!firstErrorEl) firstErrorEl = el;
+              } else if (maxVal <= minVal) {
+                setFieldError(el, errEl, validEl, 'Maximum CTC must be more than the minimum.');
+                if (!firstErrorEl) firstErrorEl = el;
+              }
+              return;
+            }
+
+            if (!el.value.trim()) {
+              setFieldError(el, errEl, validEl, 'This field is required.');
+              if (!firstErrorEl) firstErrorEl = el;
+            }
+          });
+
+          if (document.querySelectorAll('.skill-chip').length === 0) {
+            skillsBox.classList.remove('border', 'border-[#0E1A35]/20');
+            skillsBox.classList.add('border-[1.5px]', 'border-[#9A6A12]');
+            skillsError.querySelector('span:last-child').textContent = 'This field is required.';
+            skillsError.classList.remove('hidden');
+            skillsError.classList.add('flex');
+            if (!firstErrorEl) firstErrorEl = skillsBox;
+          }
+
+          if (firstErrorEl) {
+            firstErrorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (typeof firstErrorEl.focus === 'function') {
+              firstErrorEl.focus({ preventScroll: true });
+            }
+          }
+        });
+      }
+    })();
+  </script>
+</body></html>

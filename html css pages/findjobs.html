@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeJobs360 - Find Jobs</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1D63EB",
+            "background-light": "#f6f6f8",
+            "background-dark": "#101622",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>:root {
+    --ink: #0E1A35;
+    --midnight: #0B1630;
+    --brand-blue: #1D63EB;
+    --royal: #123FA8;
+    --ice: #EEF3FF;
+    --ice-line: #DCE5F7;
+    --gold: #D99A2B;
+    --gold-light: #F2D49A;
+    --gold-dark: #9A6A12;
+    --ivory: #FBF7EF;
+    --icon-blue: #1E60D5
+    }
+body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    color: var(--ink);
+    background-color: #FFF;
+    -webkit-font-smoothing: antialiased
+    }
+.font-fraunces {
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    letter-spacing: -0.02em
+    }
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
+    user-select: none
+    }
+.custom-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 1px solid rgba(14, 26, 53, 0.22);
+    border-radius: 5px;
+    background-color: #FFF;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s ease
+    }
+.custom-checkbox:checked {
+    background-color: var(--brand-blue);
+    border-color: var(--brand-blue);
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDPyZpVe6Oy31P0MY_TxHrf3i3cgjOHxjzsyQ2veDiksX-JexDLHIBPbgO_CAzWzpV-3SYZ0-DbZIdg3nLq2vBySbKYGA1B2uEdNCdy8t4D66s9F7bsV_79nns5KZU3GIOrA6zrhE2fAsgSuDMlhUgzIzurOHypdY5OQ9ybwkkqP3-4yQoAH8QJLu590N4AcERTJIcVLhZfTsB7QfFGKqDSyTV2jU7DS7RjBO8s4_OU6HtLQtOTop_rtc5CZj5tNkI);
+    background-size: 12px 12px;
+    background-position: center;
+    background-repeat: no-repeat
+    }
+.custom-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: none
+    }</style>
+</head>
+<body class="min-w-[1440px] bg-white relative">
+<!-- 1. HEADER -->
+<header class="w-full h-[64px] bg-[#EEF3FF] border-b border-[#DCE5F7] sticky top-0 z-40">
+<div class="w-[1240px] h-full mx-auto flex items-center justify-between">
+<!-- Left: Logo + Wordmark -->
+<a class="flex items-center gap-3.5" href="#">
+<svg aria-label="SAFE" class="h-[40px] w-auto" role="img" viewbox="0 0 582 628" xmlns="http://www.w3.org/2000/svg">
+<path d="M2 315 L536 2 L504 182 L291 308 C225 284 120 280 2 315 Z" fill="#3A86AD"></path>
+<path d="M52 475 L298 332 C395 350 436 430 431 525 C335 442 190 440 52 475 Z" fill="#3A86AD"></path>
+<path d="M320 316 L500 208 L446 461 C430 385 392 338 320 316 Z" fill="#155892"></path>
+<path d="M523 200 L580 167 L493 627 C485 598 470 570 449 547 Z" fill="#3A86AD"></path>
+<text fill="#155892" font-family="Plus Jakarta Sans, sans-serif" font-size="108" font-style="italic" font-weight="600" textlength="290" x="92" y="601">SAFE</text>
+</svg>
+<span class="h-6 w-[1px] bg-[#0E1A35]/15"></span>
+<span class="font-fraunces text-[22px] leading-none">
+<span class="text-[#0E1A35]">Jobs</span><span class="text-[#123FA8]">360</span>
+</span>
+</a>
+<!-- Centre: White pill nav -->
+<nav aria-label="Main navigation" class="bg-white rounded-full p-1 shadow-[0_2px_10px_rgba(14,26,53,0.06)] flex items-center gap-1 text-[14px] font-semibold">
+<a class="px-5 py-2 rounded-full text-[#0E1A35]/70 hover:text-[#0E1A35] transition-colors" href="#">Home</a>
+<a class="px-5 py-2 rounded-full bg-[#EEF3FF] text-[#0E1A35]" href="#">Find Jobs</a>
+<a class="px-5 py-2 rounded-full text-[#0E1A35]/70 hover:text-[#0E1A35] transition-colors" href="#">About Us</a>
+<a class="px-5 py-2 rounded-full text-[#0E1A35]/70 hover:text-[#0E1A35] transition-colors" href="#">Contact</a>
+</nav>
+<!-- Right: Login + Register -->
+<div class="flex items-center gap-5">
+<a class="text-[14px] font-semibold text-[#0E1A35] hover:text-[#1D63EB] transition-colors" href="#">Login</a>
+<a class="px-6 py-2.5 rounded-full bg-primary text-white text-[14px] font-semibold hover:opacity-95 transition-opacity" href="#">Register</a>
+</div>
+</div>
+</header>
+<!-- 2. TITLE BAND -->
+<section class="w-full h-[352px] bg-[#0B1630] pt-[80px]">
+<div class="w-[1240px] mx-auto">
+<div class="flex items-start justify-between">
+<!-- Left -->
+<div>
+<div class="w-[56px] h-[3px] bg-[#D99A2B] mb-5"></div>
+<h1 class="font-fraunces text-[56px] leading-[1.1] text-white whitespace-nowrap">Find Your Next Opportunity</h1>
+</div>
+<!-- Right column starting from 60% of the width -->
+<div class="w-[40%] pl-4 pt-5">
+<p class="w-[470px] text-[18px] leading-[1.55] text-white/75">
+            Browse openings in banking, broking, insurance and accounts. Narrow them down by pay, experience, work mode and qualification.
+          </p>
+</div>
+</div>
+<!-- Search Bar -->
+<div class="w-[1240px] h-[88px] bg-white rounded-[28px] mt-[44px] shadow-[0_8px_30px_rgba(11,22,48,0.18)] flex items-center pl-8 pr-4">
+<!-- Field 1 -->
+<div class="flex-1 flex items-center gap-3.5 pr-6 border-r border-[#0E1A35]/10">
+<span class="material-symbols-outlined text-[#1E60D5] text-[22px]">work</span>
+<div class="flex flex-col w-full">
+<label class="text-[12px] font-medium text-[#0E1A35]/45 leading-tight mb-0.5" for="search-title">Job title or keywords</label>
+<input class="w-full border-0 p-0 text-[15px] font-medium text-[#0E1A35] placeholder:text-[#0E1A35]/45 focus:ring-0 bg-transparent" id="search-title" placeholder="e.g. Credit officer, audit" type="text"/>
+</div>
+</div>
+<!-- Field 2 -->
+<div class="flex-1 flex items-center gap-3.5 px-6 border-r border-[#0E1A35]/10">
+<span class="material-symbols-outlined text-[#1E60D5] text-[22px]">auto_awesome</span>
+<div class="flex flex-col w-full">
+<label class="text-[12px] font-medium text-[#0E1A35]/45 leading-tight mb-0.5" for="search-skills">Skills</label>
+<input class="w-full border-0 p-0 text-[15px] font-medium text-[#0E1A35] placeholder:text-[#0E1A35]/45 focus:ring-0 bg-transparent" id="search-skills" placeholder="e.g. Tally, NISM, Excel" type="text"/>
+</div>
+</div>
+<!-- Field 3 -->
+<div class="flex-1 flex items-center gap-3.5 px-6">
+<span class="material-symbols-outlined text-[#1E60D5] text-[22px]">location_on</span>
+<div class="flex flex-col w-full">
+<label class="text-[12px] font-medium text-[#0E1A35]/45 leading-tight mb-0.5" for="search-location">Location</label>
+<input class="w-full border-0 p-0 text-[15px] font-medium text-[#0E1A35] placeholder:text-[#0E1A35]/45 focus:ring-0 bg-transparent" id="search-location" placeholder="City or town" type="text"/>
+</div>
+</div>
+<!-- Search Jobs Button -->
+<button class="h-[56px] pl-7 pr-2 rounded-full bg-primary text-white text-[15px] font-semibold flex items-center gap-4 hover:opacity-95 transition-opacity shrink-0" type="button">
+<span>Search Jobs</span>
+<span class="w-[40px] h-[40px] rounded-full bg-white flex items-center justify-center">
+<span class="material-symbols-outlined text-[#0E1A35] text-[20px]">search</span>
+</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 3. MAIN -->
+<main class="w-full bg-white pt-[56px]">
+<div class="w-[1240px] mx-auto flex items-start gap-[40px]">
+<!-- SIDEBAR (280px) -->
+<aside class="w-[280px] shrink-0 bg-[#EEF3FF] rounded-[28px] p-[28px]">
+<!-- Top row -->
+<div class="flex items-baseline justify-between pb-5">
+<h2 class="font-fraunces text-[20px] text-[#0E1A35]">Filters</h2>
+<button class="text-[13px] font-medium text-[#0E1A35]/45 hover:text-[#0E1A35] transition-colors" id="clear-filters" type="button">Clear all filters</button>
+</div>
+<!-- Job category -->
+<div class="py-5 border-b border-[#0E1A35]/10">
+<h3 class="text-[15px] font-semibold text-[#0E1A35] mb-3.5">Job category</h3>
+<div class="space-y-2.5">
+<label class="flex items-center gap-2.5 text-[14px] text-[#0E1A35]/75 cursor-pointer">
+<input class="custom-checkbox w-[18px] h-[18px] bg-white rounded-[5px] border border-[#0E1A35]/25" type="checkbox"/>
+<span>Banking &amp; lending</span>
+</label>
+<label class="flex items-center gap-2.5 text-[14px] text-[#0E1A35]/75 cursor-pointer">
+<input class="custom-checkbox w-[18px] h-[18px] bg-white rounded-[5px] border border-[#0E1A35]/25" type="checkbox"/>
+<span>Stock broking &amp; wealth</span>
+</label>
+<label class="flex items-center gap-2.5 text-[14px] text-[#0E1A35]/75 cursor-pointer">
+<input class="custom-checkbox w-[18px] h-[18px] bg-white rounded-[5px] border border-[#0E1A35]/25" type="checkbox"/>
+<span>Insurance</span>
+</label>
+<label class="flex items-center gap-2.5 text-[14px] text-[#0E1A35]/75 cursor-pointer">
+<input class="custom-checkbox w-[18px] h-[18px] bg-white rounded-[5px] border border-[#0E1A35]/25" type="checkbox"/>
+<span>Accounts &amp; taxation</span>
+</label>
+<label class="flex items-center gap-2.5 text-[14px] text-[#0E1A35]/75 cursor-pointer">
+<input class="custom-checkbox w-[18px] h-[18px] bg-white rounded-[5px] border border-[#0E1A35]/25" type="checkbox"/>
+<span>Sales &amp; business development</span>
+</label>
+</div>
+<button class="mt-3 text-[13px] font-semibold text-primary hover:underline" type="button">Show all 8</button>
+</div>
+<!-- Location -->
+<div class="py-5 border-b border-[#0E1A35]/10">
+<h3 class="text-[15px] font-semibold text-[#0E1A35] mb-3.5">Location</h3>
+<div class="space-y-2.5">
+<label class="flex items-center gap-2.5 text-[14px] text-[#0E1A35]/75 cursor-pointer">
+<input class="custom-checkbox w-[18px] h-[18px] bg-white rounded-[5px] border border-[#0E1A35]/25" type="checkbox"/>
+<span>Ahmedabad</span>
+</label>
+<label class="flex items-center gap-2.5 text-[14px] text-[#0E1A35]/75 cursor-pointer">
+<input class="custom-checkbox w-[18px] h-[18px] bg-white rounded-[5px] border border-[#0E1A35]/25" type="checkbox"/>
+<span>Ajmer</span>
+</label>
+<label class="flex items-center gap-2.5 text-[14px] text-[#0E1A35]/75 cursor-pointer">
+<input class="custom-checkbox w-[18px] h-[18px] bg-white rounded-[5px] border border-[#0E1A35]/25" type="checkbox"/>
+<span>Bengaluru</span>
+</label>
+<label class="flex items-center gap-2.5 text-[14px] text-[#0E1A35]/75 cursor-pointer">
+<input class="custom-checkbox w-[18px] h-[18px] bg-white rounded-[5px] border border-[#0E1A35]/25" type="checkbox"/>
+<span>Bhilwara</span>
+</label>
+<label class="flex items-center gap-2.5 text-[14px] text-[#0E1A35]/75 cursor-pointer">
+<input class="custom-checkbox w-[18px] h-[18px] bg-white rounded-[5px] border border-[#0E1A35]/25" type="checkbox"/>
+<span>Delhi</span>
+</label>
+</div>
+<button class="mt-3 text-[13px] font-semibold text-primary hover:underline" type="button">Show all 11</button>
+</div>
+<!-- CTC per year -->
+<div class="py-5 border-b border-[#0E1A35]/10">
+<h3 class="text-[15px] font-semibold text-[#0E1A35] mb-3.5">CTC per year</h3>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-[12px] text-[#0E1A35]/45 mb-1.5">Minimum</label>
+<div class="relative">
+<select class="custom-select w-full h-[40px] bg-white border border-[#0E1A35]/15 rounded-[12px] pl-3 pr-8 text-[14px] text-[#0E1A35] focus:ring-1 focus:ring-primary focus:border-primary">
+<option>Any</option>
+<option>₹2 LPA</option>
+<option>₹4 LPA</option>
+<option>₹6 LPA</option>
+</select>
+<span class="material-symbols-outlined text-[#0E1A35]/60 text-[18px] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2">expand_more</span>
+</div>
+</div>
+<div>
+<label class="block text-[12px] text-[#0E1A35]/45 mb-1.5">Maximum</label>
+<div class="relative">
+<select class="custom-select w-full h-[40px] bg-white border border-[#0E1A35]/15 rounded-[12px] pl-3 pr-8 text-[14px] text-[#0E1A35] focus:ring-1 focus:ring-primary focus:border-primary">
+<option>Any</option>
+<option>₹5 LPA</option>
+<option>₹8 LPA</option>
+<option>₹12 LPA</option>
+</select>
+<span class="material-symbols-outlined text-[#0E1A35]/60 text-[18px] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Experience -->
+<div class="py-5 border-b border-[#0E1A35]/10">
+<h3 class="text-[15px] font-semibold text-[#0E1A35] mb-3.5">Experience</h3>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-[12px] text-[#0E1A35]/45 mb-1.5">Minimum</label>
+<div class="relative">
+<select class="custom-select w-full h-[40px] bg-white border border-[#0E1A35]/15 rounded-[12px] pl-3 pr-8 text-[14px] text-[#0E1A35] focus:ring-1 focus:ring-primary focus:border-primary">
+<option>Any</option>
+<option>0 years</option>
+<option>1 year</option>
+<option>2 years</option>
+</select>
+<span class="material-symbols-outlined text-[#0E1A35]/60 text-[18px] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2">expand_more</span>
+</div>
+</div>
+<div>
+<label class="block text-[12px] text-[#0E1A35]/45 mb-1.5">Maximum</label>
+<div class="relative">
+<select class="custom-select w-full h-[40px] bg-white border border-[#0E1A35]/15 rounded-[12px] pl-3 pr-8 text-[14px] text-[#0E1A35] focus:ring-1 focus:ring-primary focus:border-primary">
+<option>Any</option>
+<option>2 years</option>
+<option>5 years</option>
+<option>10 years</option>
+</select>
+<span class="material-symbols-outlined text-[#0E1A35]/60 text-[18px] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Employment type -->
+<div class="py-5 border-b border-[#0E1A35]/10">
+<h3 class="text-[15px] font-semibold text-[#0E1A35] mb-3.5">Employment type</h3>
+<div class="space-y-2.5">
+<label class="flex items-center gap-2.5 text-[14px] text-[#0E1A35]/75 cursor-pointer">
+<input class="custom-checkbox w-[18px] h-[18px] bg-white rounded-[5px] border border-[#0E1A35]/25" type="checkbox"/>
+<span>Full-time</span>
+</label>
+<label class="flex items-center gap-2.5 text-[14px] text-[#0E1A35]/75 cursor-pointer">
+<input class="custom-checkbox w-[18px] h-[18px] bg-white rounded-[5px] border border-[#0E1A35]/25" type="checkbox"/>
+<span>Part-time</span>
+</label>
+<label class="flex items-center gap-2.5 text-[14px] text-[#0E1A35]/75 cursor-pointer">
+<input class="custom-checkbox w-[18px] h-[18px] bg-white rounded-[5px] border border-[#0E1A35]/25" type="checkbox"/>
+<span>Contract</span>
+</label>
+<label class="flex items-center gap-2.5 text-[14px] text-[#0E1A35]/75 cursor-pointer">
+<input class="custom-checkbox w-[18px] h-[18px] bg-white rounded-[5px] border border-[#0E1A35]/25" type="checkbox"/>
+<span>Internship</span>
+</label>
+</div>
+</div>
+<!-- Work mode -->
+<div class="py-5 border-b border-[#0E1A35]/10">
+<h3 class="text-[15px] font-semibold text-[#0E1A35] mb-3.5">Work mode</h3>
+<div class="flex flex-wrap gap-2">
+<button class="work-mode-chip px-3.5 py-1.5 rounded-full bg-white border border-[#0E1A35]/15 text-[13px] font-medium text-[#0E1A35] hover:border-primary transition-colors" type="button">On-site</button>
+<button class="work-mode-chip px-3.5 py-1.5 rounded-full bg-white border border-[#0E1A35]/15 text-[13px] font-medium text-[#0E1A35] hover:border-primary transition-colors" type="button">Remote</button>
+<button class="work-mode-chip px-3.5 py-1.5 rounded-full bg-white border border-[#0E1A35]/15 text-[13px] font-medium text-[#0E1A35] hover:border-primary transition-colors" type="button">Hybrid</button>
+</div>
+</div>
+<!-- Education -->
+<div class="pt-5">
+<h3 class="text-[15px] font-semibold text-[#0E1A35] mb-3.5">Education</h3>
+<div class="space-y-2.5">
+<label class="flex items-center gap-2.5 text-[14px] text-[#0E1A35]/75 cursor-pointer">
+<input class="custom-checkbox w-[18px] h-[18px] bg-white rounded-[5px] border border-[#0E1A35]/25" type="checkbox"/>
+<span>12th pass</span>
+</label>
+<label class="flex items-center gap-2.5 text-[14px] text-[#0E1A35]/75 cursor-pointer">
+<input class="custom-checkbox w-[18px] h-[18px] bg-white rounded-[5px] border border-[#0E1A35]/25" type="checkbox"/>
+<span>Diploma</span>
+</label>
+<label class="flex items-center gap-2.5 text-[14px] text-[#0E1A35]/75 cursor-pointer">
+<input class="custom-checkbox w-[18px] h-[18px] bg-white rounded-[5px] border border-[#0E1A35]/25" type="checkbox"/>
+<span>Graduate</span>
+</label>
+<label class="flex items-center gap-2.5 text-[14px] text-[#0E1A35]/75 cursor-pointer">
+<input class="custom-checkbox w-[18px] h-[18px] bg-white rounded-[5px] border border-[#0E1A35]/25" type="checkbox"/>
+<span>Postgraduate</span>
+</label>
+<label class="flex items-center gap-2.5 text-[14px] text-[#0E1A35]/75 cursor-pointer">
+<input class="custom-checkbox w-[18px] h-[18px] bg-white rounded-[5px] border border-[#0E1A35]/25" type="checkbox"/>
+<span>CA / CS / CMA</span>
+</label>
+</div>
+</div>
+</aside>
+<!-- RESULTS COLUMN -->
+<section class="flex-1 min-w-0">
+<!-- Ivory notice box -->
+<div class="bg-[#FBF7EF] border border-[#0E1A35]/10 rounded-[16px] px-5 py-4 flex items-start gap-3">
+<span class="material-symbols-outlined text-[#9A6A12] text-[20px] mt-0.5 shrink-0">info</span>
+<p class="text-[14px] leading-[1.55] text-[#0E1A35]/75">
+<strong class="font-semibold text-[#0E1A35]">Preview listings.</strong> These sample openings show how the page will look. Companies are described, not named, and the CTC figures are examples. Live jobs will replace them.
+          </p>
+</div>
+<!-- Count + Sort row -->
+<div class="flex items-center justify-between mt-7 pb-5 border-b border-[#0E1A35]/10">
+<p class="text-[15px] text-[#0E1A35]/65">
+            Showing <strong class="font-semibold text-[#0E1A35]">1–5</strong> of <strong class="font-semibold text-[#0E1A35]">14</strong> preview listings
+          </p>
+<div class="relative">
+<select class="custom-select h-[40px] bg-white border border-[#0E1A35]/15 rounded-full pl-5 pr-10 text-[14px] font-medium text-[#0E1A35] focus:ring-1 focus:ring-primary focus:border-primary cursor-pointer">
+<option>Sort: Most relevant</option>
+<option>Sort: Latest</option>
+<option>Sort: Highest CTC</option>
+</select>
+<span class="material-symbols-outlined text-[#0E1A35]/65 text-[18px] pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2">expand_more</span>
+</div>
+</div>
+<!-- Five flat rows separated by 1px lines -->
+<div class="divide-y divide-[#0E1A35]/10 border-b border-[#0E1A35]/10">
+<!-- Row 1 -->
+<article class="min-h-[258px] px-[20px] py-[28px] flex justify-between gap-8">
+<div class="flex-1">
+<h2 class="font-fraunces text-[23px] leading-snug text-[#0E1A35]">Relationship Manager, Wealth</h2>
+<p class="text-[14px] text-[#0E1A35]/60 mt-1">Wealth management firm • Posted 19 Dec 2026</p>
+<div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-4 text-[14px] text-[#0E1A35]/75">
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#1E60D5] text-[18px]">location_on</span>
+<span>Jaipur</span>
+</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#1E60D5] text-[18px]">work</span>
+<span>2–4 years</span>
+</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#1E60D5] text-[18px]">schedule</span>
+<span>Full-time</span>
+</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#1E60D5] text-[18px]">laptop_mac</span>
+<span>On-site</span>
+</span>
+</div>
+<p class="text-[15px] leading-[1.6] text-[#0E1A35]/65 max-w-[660px] mt-4">
+                Look after a book of individual investors, review their portfolios each quarter and suggest mutual fund and bond options that match their goals.
+              </p>
+<div class="flex flex-wrap items-center gap-2 mt-4">
+<span class="px-3 py-1 rounded-full border border-[#0E1A35]/15 text-[12px] font-medium text-[#0E1A35]/75">Mutual funds</span>
+<span class="px-3 py-1 rounded-full border border-[#0E1A35]/15 text-[12px] font-medium text-[#0E1A35]/75">NISM V-A</span>
+<span class="px-3 py-1 rounded-full border border-[#0E1A35]/15 text-[12px] font-medium text-[#0E1A35]/75">Client servicing</span>
+</div>
+</div>
+<div class="flex flex-col items-end justify-between shrink-0">
+<div class="text-right">
+<span class="block text-[12px] font-medium text-[#0E1A35]/45">CTC</span>
+<span class="font-fraunces text-[21px] text-[#0E1A35] mt-0.5 block">₹4.5–6.5 LPA</span>
+</div>
+<div class="flex items-center gap-2.5">
+<button aria-label="Bookmark job" class="bookmark-btn w-[40px] h-[40px] rounded-full border border-[#0E1A35]/15 flex items-center justify-center text-[#0E1A35]/65 hover:border-primary hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+<a class="px-5 py-2.5 rounded-full bg-primary text-white text-[14px] font-semibold hover:opacity-95 transition-opacity" href="#">View details</a>
+</div>
+</div>
+</article>
+<!-- Row 2 -->
+<article class="min-h-[258px] px-[20px] py-[28px] flex justify-between gap-8">
+<div class="flex-1">
+<h2 class="font-fraunces text-[23px] leading-snug text-[#0E1A35]">Junior Equity Research Analyst</h2>
+<p class="text-[14px] text-[#0E1A35]/60 mt-1">Stockbroking firm • Posted 18 Dec 2026</p>
+<div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-4 text-[14px] text-[#0E1A35]/75">
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#1E60D5] text-[18px]">location_on</span>
+<span>Mumbai</span>
+</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#1E60D5] text-[18px]">work</span>
+<span>0–2 years</span>
+</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#1E60D5] text-[18px]">schedule</span>
+<span>Full-time</span>
+</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#1E60D5] text-[18px]">laptop_mac</span>
+<span>Hybrid</span>
+</span>
+</div>
+<p class="text-[15px] leading-[1.6] text-[#0E1A35]/65 max-w-[660px] mt-4">
+                Track listed companies in one sector, build earnings models in Excel and help senior analysts write results notes for clients.
+              </p>
+<div class="flex flex-wrap items-center gap-2 mt-4">
+<span class="px-3 py-1 rounded-full border border-[#0E1A35]/15 text-[12px] font-medium text-[#0E1A35]/75">Financial modelling</span>
+<span class="px-3 py-1 rounded-full border border-[#0E1A35]/15 text-[12px] font-medium text-[#0E1A35]/75">Excel</span>
+<span class="px-3 py-1 rounded-full border border-[#0E1A35]/15 text-[12px] font-medium text-[#0E1A35]/75">Valuation</span>
+</div>
+</div>
+<div class="flex flex-col items-end justify-between shrink-0">
+<div class="text-right">
+<span class="block text-[12px] font-medium text-[#0E1A35]/45">CTC</span>
+<span class="font-fraunces text-[21px] text-[#0E1A35] mt-0.5 block">₹3.6–5 LPA</span>
+</div>
+<div class="flex items-center gap-2.5">
+<button aria-label="Bookmark job" class="bookmark-btn w-[40px] h-[40px] rounded-full border border-[#0E1A35]/15 flex items-center justify-center text-[#0E1A35]/65 hover:border-primary hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+<a class="px-5 py-2.5 rounded-full bg-primary text-white text-[14px] font-semibold hover:opacity-95 transition-opacity" href="#">View details</a>
+</div>
+</div>
+</article>
+<!-- Row 3 -->
+<article class="min-h-[258px] px-[20px] py-[28px] flex justify-between gap-8">
+<div class="flex-1">
+<h2 class="font-fraunces text-[23px] leading-snug text-[#0E1A35]">Credit Officer, MSME Loans</h2>
+<p class="text-[14px] text-[#0E1A35]/60 mt-1">Non-banking finance company • Posted 17 Dec 2026</p>
+<div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-4 text-[14px] text-[#0E1A35]/75">
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#1E60D5] text-[18px]">location_on</span>
+<span>Bhilwara</span>
+</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#1E60D5] text-[18px]">work</span>
+<span>1–3 years</span>
+</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#1E60D5] text-[18px]">schedule</span>
+<span>Full-time</span>
+</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#1E60D5] text-[18px]">laptop_mac</span>
+<span>On-site</span>
+</span>
+</div>
+<p class="text-[15px] leading-[1.6] text-[#0E1A35]/65 max-w-[660px] mt-4">
+                Visit small business borrowers, check documents and cash flows, and prepare credit appraisal notes for loans up to ₹25 lakh.
+              </p>
+<div class="flex flex-wrap items-center gap-2 mt-4">
+<span class="px-3 py-1 rounded-full border border-[#0E1A35]/15 text-[12px] font-medium text-[#0E1A35]/75">Credit appraisal</span>
+<span class="px-3 py-1 rounded-full border border-[#0E1A35]/15 text-[12px] font-medium text-[#0E1A35]/75">KYC</span>
+<span class="px-3 py-1 rounded-full border border-[#0E1A35]/15 text-[12px] font-medium text-[#0E1A35]/75">Hindi</span>
+</div>
+</div>
+<div class="flex flex-col items-end justify-between shrink-0">
+<div class="text-right">
+<span class="block text-[12px] font-medium text-[#0E1A35]/45">CTC</span>
+<span class="font-fraunces text-[21px] text-[#0E1A35] mt-0.5 block">₹3–4.2 LPA</span>
+</div>
+<div class="flex items-center gap-2.5">
+<button aria-label="Bookmark job" class="bookmark-btn w-[40px] h-[40px] rounded-full border border-[#0E1A35]/15 flex items-center justify-center text-[#0E1A35]/65 hover:border-primary hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+<a class="px-5 py-2.5 rounded-full bg-primary text-white text-[14px] font-semibold hover:opacity-95 transition-opacity" href="#">View details</a>
+</div>
+</div>
+</article>
+<!-- Row 4 -->
+<article class="min-h-[258px] px-[20px] py-[28px] flex justify-between gap-8">
+<div class="flex-1">
+<h2 class="font-fraunces text-[23px] leading-snug text-[#0E1A35]">Branch Sales Executive</h2>
+<p class="text-[14px] text-[#0E1A35]/60 mt-1">Private sector bank • Posted 20 Dec 2026</p>
+<div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-4 text-[14px] text-[#0E1A35]/75">
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#1E60D5] text-[18px]">location_on</span>
+<span>Udaipur</span>
+</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#1E60D5] text-[18px]">work</span>
+<span>0–1 years</span>
+</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#1E60D5] text-[18px]">schedule</span>
+<span>Full-time</span>
+</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#1E60D5] text-[18px]">laptop_mac</span>
+<span>On-site</span>
+</span>
+</div>
+<p class="text-[15px] leading-[1.6] text-[#0E1A35]/65 max-w-[660px] mt-4">
+                Open savings and current accounts for walk-in and referred customers, and introduce them to the branch's deposit and loan products.
+              </p>
+<div class="flex flex-wrap items-center gap-2 mt-4">
+<span class="px-3 py-1 rounded-full border border-[#0E1A35]/15 text-[12px] font-medium text-[#0E1A35]/75">Sales</span>
+<span class="px-3 py-1 rounded-full border border-[#0E1A35]/15 text-[12px] font-medium text-[#0E1A35]/75">Communication</span>
+<span class="px-3 py-1 rounded-full border border-[#0E1A35]/15 text-[12px] font-medium text-[#0E1A35]/75">CASA</span>
+</div>
+</div>
+<div class="flex flex-col items-end justify-between shrink-0">
+<div class="text-right">
+<span class="block text-[12px] font-medium text-[#0E1A35]/45">CTC</span>
+<span class="font-fraunces text-[21px] text-[#0E1A35] mt-0.5 block">₹2.4–3.2 LPA</span>
+</div>
+<div class="flex items-center gap-2.5">
+<button aria-label="Bookmark job" class="bookmark-btn w-[40px] h-[40px] rounded-full border border-[#0E1A35]/15 flex items-center justify-center text-[#0E1A35]/65 hover:border-primary hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+<a class="px-5 py-2.5 rounded-full bg-primary text-white text-[14px] font-semibold hover:opacity-95 transition-opacity" href="#">View details</a>
+</div>
+</div>
+</article>
+<!-- Row 5 -->
+<article class="min-h-[258px] px-[20px] py-[28px] flex justify-between gap-8">
+<div class="flex-1">
+<h2 class="font-fraunces text-[23px] leading-snug text-[#0E1A35]">Insurance Advisor, Health &amp; Life</h2>
+<p class="text-[14px] text-[#0E1A35]/60 mt-1">General insurance company • Posted 16 Dec 2026</p>
+<div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-4 text-[14px] text-[#0E1A35]/75">
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#1E60D5] text-[18px]">location_on</span>
+<span>Kota</span>
+</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#1E60D5] text-[18px]">work</span>
+<span>0–2 years</span>
+</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#1E60D5] text-[18px]">schedule</span>
+<span>Full-time</span>
+</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#1E60D5] text-[18px]">laptop_mac</span>
+<span>Hybrid</span>
+</span>
+</div>
+<p class="text-[15px] leading-[1.6] text-[#0E1A35]/65 max-w-[660px] mt-4">
+                Explain health and term plans to families, help them compare cover, and support them through the proposal and renewal process.
+              </p>
+<div class="flex flex-wrap items-center gap-2 mt-4">
+<span class="px-3 py-1 rounded-full border border-[#0E1A35]/15 text-[12px] font-medium text-[#0E1A35]/75">IRDAI licence</span>
+<span class="px-3 py-1 rounded-full border border-[#0E1A35]/15 text-[12px] font-medium text-[#0E1A35]/75">Sales</span>
+<span class="px-3 py-1 rounded-full border border-[#0E1A35]/15 text-[12px] font-medium text-[#0E1A35]/75">Customer handling</span>
+</div>
+</div>
+<div class="flex flex-col items-end justify-between shrink-0">
+<div class="text-right">
+<span class="block text-[12px] font-medium text-[#0E1A35]/45">CTC</span>
+<span class="font-fraunces text-[21px] text-[#0E1A35] mt-0.5 block">₹2.6–3.8 LPA</span>
+</div>
+<div class="flex items-center gap-2.5">
+<button aria-label="Bookmark job" class="bookmark-btn w-[40px] h-[40px] rounded-full border border-[#0E1A35]/15 flex items-center justify-center text-[#0E1A35]/65 hover:border-primary hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+<a class="px-5 py-2.5 rounded-full bg-primary text-white text-[14px] font-semibold hover:opacity-95 transition-opacity" href="#">View details</a>
+</div>
+</div>
+</article>
+</div>
+<!-- Centred pagination -->
+<nav aria-label="Pagination" class="flex items-center justify-center gap-2 mt-10">
+<button class="px-3 py-2 text-[14px] font-medium text-[#0E1A35]/35 cursor-not-allowed" disabled="" type="button">‹ Previous</button>
+<button class="w-[36px] h-[36px] rounded-full bg-[#0E1A35] text-white text-[14px] font-semibold flex items-center justify-center" type="button">1</button>
+<button class="w-[36px] h-[36px] rounded-full text-[#0E1A35]/70 hover:bg-[#EEF3FF] text-[14px] font-medium flex items-center justify-center transition-colors" type="button">2</button>
+<button class="w-[36px] h-[36px] rounded-full text-[#0E1A35]/70 hover:bg-[#EEF3FF] text-[14px] font-medium flex items-center justify-center transition-colors" type="button">3</button>
+<button class="px-3 py-2 text-[14px] font-medium text-[#0E1A35] hover:text-primary transition-colors" type="button">Next ›</button>
+</nav>
+</section>
+</div>
+</main>
+<!-- 112px of white space -->
+<div class="h-[112px] bg-white"></div>
+<!-- 4. FOOTER -->
+<footer class="w-full bg-[#0E1A35] pt-[80px] pb-10 text-white">
+<div class="w-[1240px] mx-auto">
+<div class="grid grid-cols-12 gap-12 pb-16">
+<!-- Column 1 -->
+<div class="col-span-5">
+<div class="flex items-center gap-3.5 mb-5">
+<div class="w-[48px] h-[48px] rounded-full bg-white flex items-center justify-center shrink-0">
+<svg aria-label="SAFE" class="h-[30px] w-auto" role="img" viewbox="0 0 582 628" xmlns="http://www.w3.org/2000/svg">
+<path d="M2 315 L536 2 L504 182 L291 308 C225 284 120 280 2 315 Z" fill="#3A86AD"></path>
+<path d="M52 475 L298 332 C395 350 436 430 431 525 C335 442 190 440 52 475 Z" fill="#3A86AD"></path>
+<path d="M320 316 L500 208 L446 461 C430 385 392 338 320 316 Z" fill="#155892"></path>
+<path d="M523 200 L580 167 L493 627 C485 598 470 570 449 547 Z" fill="#3A86AD"></path>
+<text fill="#155892" font-family="Plus Jakarta Sans, sans-serif" font-size="108" font-style="italic" font-weight="600" textlength="290" x="92" y="601">SAFE</text>
+</svg>
+</div>
+<span class="h-6 w-[1px] bg-white/20"></span>
+<span class="font-fraunces text-[22px] leading-none">
+<span class="text-white">Jobs</span><span class="text-[#F2D49A]">360</span>
+</span>
+</div>
+<p class="text-[14px] leading-[1.65] text-white/70 max-w-[360px]">
+            SafeJobs360 is the careers platform of Sodhani Academy of Fintech Enablers Ltd., connecting job seekers with roles in banking, broking, insurance and accounts.
+          </p>
+</div>
+<!-- Column 2: Explore -->
+<div class="col-span-2">
+<h3 class="font-fraunces text-[16px] text-[#F2D49A] mb-4">Explore</h3>
+<ul class="space-y-2.5 text-[14px] text-white/70">
+<li><a class="hover:text-white transition-colors" href="#">Home</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Find Jobs</a></li>
+<li><a class="hover:text-white transition-colors" href="#">About Us</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+<!-- Column 3: Job seekers -->
+<div class="col-span-2">
+<h3 class="font-fraunces text-[16px] text-[#F2D49A] mb-4">Job seekers</h3>
+<ul class="space-y-2.5 text-[14px] text-white/70">
+<li><a class="hover:text-white transition-colors" href="#">Search jobs</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Filter openings</a></li>
+<li><a class="hover:text-white transition-colors" href="#">SafeJobs360 home</a></li>
+</ul>
+</div>
+<!-- Column 4: Contact -->
+<div class="col-span-3">
+<h3 class="font-fraunces text-[16px] text-[#F2D49A] mb-4">Contact</h3>
+<ul class="space-y-3 text-[14px] text-white/70">
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-white/50 text-[18px]">mail</span>
+<a class="hover:text-white transition-colors" href="mailto:info@safefintech.in">info@safefintech.in</a>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-white/50 text-[18px]">call</span>
+<a class="hover:text-white transition-colors" href="tel:+919251667818">+91 92516 67818</a>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-white/50 text-[18px]">call</span>
+<a class="hover:text-white transition-colors" href="tel:+919057090999">+91 90570 90999</a>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-white/50 text-[18px]">language</span>
+<a class="hover:text-white transition-colors" href="https://safefintech.in" rel="noopener noreferrer" target="_blank">safefintech.in</a>
+</li>
+</ul>
+</div>
+</div>
+<!-- Bottom bar -->
+<div class="pt-7 border-t border-white/10 flex items-center justify-between text-[13px] text-white/55">
+<p>© 2026 Sodhani Academy of Fintech Enablers Ltd.</p>
+<div class="flex items-center gap-6">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Terms &amp; Conditions</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Fixed 56px round navy chat button -->
+<button aria-label="Open chat" class="absolute rounded-full bg-[#0E1A35] border border-white/15 text-white shadow-[0_8px_24px_rgba(14,26,53,0.28)] flex items-center justify-center hover:bg-[#123FA8] transition-colors z-50" style="left: 1362px; top: 820px; width: 56px; height: 56px;" type="button"><span class="material-symbols-outlined text-[24px]">chat_bubble_outline</span></button>
+<script>
+    document.querySelectorAll('.work-mode-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        chip.classList.toggle('bg-primary');
+        chip.classList.toggle('text-white');
+        chip.classList.toggle('border-primary');
+        chip.classList.toggle('bg-white');
+        chip.classList.toggle('text-[#0E1A35]');
+        chip.classList.toggle('border-[#0E1A35]/15');
+      });
+    });
+
+    document.querySelectorAll('.bookmark-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+        icon.style.fontVariationSettings = isFilled
+          ? "'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24"
+          : "'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24";
+        btn.classList.toggle('text-primary', !isFilled);
+        btn.classList.toggle('border-primary', !isFilled);
+      });
+    });
+
+    document.getElementById('clear-filters')?.addEventListener('click', () => {
+      document.querySelectorAll('aside input[type="checkbox"]').forEach(cb => cb.checked = false);
+      document.querySelectorAll('aside select').forEach(sel => sel.selectedIndex = 0);
+      document.querySelectorAll('.work-mode-chip').forEach(chip => {
+        chip.classList.remove('bg-primary', 'text-white', 'border-primary');
+        chip.classList.add('bg-white', 'text-[#0E1A35]', 'border-[#0E1A35]/15');
+      });
+    });
+  </script>
+</body></html>

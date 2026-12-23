@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Profile — SafeJobs360</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1D63EB",
+            "background-light": "#f6f6f8",
+            "background-dark": "#101622",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --ink: #0E1A35;
+      --brand-blue: #1D63EB;
+      --royal: #123FA8;
+      --icon-blue: #1E60D5;
+      --ice: #EEF3FF;
+      --ice-line: #DCE5F7;
+      --gold: #D99A2B;
+      --gold-light: #F2D49A;
+      --ivory: #FBF7EF;
+      --sand: #F3ECDF;
+      --white: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background-color: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-fraunces {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+
+    .material-symbols-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+
+    .text-ink { color: var(--ink); }
+    .text-ink-65 { color: rgba(14, 26, 53, 0.65); }
+    .text-ink-60 { color: rgba(14, 26, 53, 0.60); }
+    .bg-ink { background-color: var(--ink); }
+    .bg-ice { background-color: var(--ice); }
+    .bg-ivory { background-color: var(--ivory); }
+    .bg-sand { background-color: var(--sand); }
+    .bg-brand-blue { background-color: var(--brand-blue); }
+    .text-brand-blue { color: var(--brand-blue); }
+    .text-icon-blue { color: var(--icon-blue); }
+    .text-royal { color: var(--royal); }
+    .bg-royal { background-color: var(--royal); }
+    .bg-gold { background-color: var(--gold); }
+    .text-gold-light { color: var(--gold-light); }
+    .border-ice-line { border-color: var(--ice-line); }
+    .border-ink-10 { border-color: rgba(14, 26, 53, 0.10); }
+    .border-ink-15 { border-color: rgba(14, 26, 53, 0.15); }
+    .divide-ink-10 > :not([hidden]) ~ :not([hidden]) {
+      border-color: rgba(14, 26, 53, 0.10);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-ink">
+<div class="flex min-h-screen w-full lg:bg-[linear-gradient(to_right,#0E1A35_248px,#FFFFFF_248px)]">
+<!-- Mobile Backdrop -->
+<div aria-hidden="true" class="fixed inset-0 z-40 hidden bg-black/40 lg:hidden" id="sidebar-backdrop"></div>
+<!-- Left Sidebar -->
+<aside class="fixed inset-y-0 left-0 z-50 flex w-[248px] shrink-0 -translate-x-full flex-col justify-between bg-ink px-4 py-6 transition-transform duration-200 lg:top-0 lg:h-screen lg:translate-x-0" id="sidebar" style="max-height: 100vh;">
+<div class="flex flex-col">
+<!-- Brand Header -->
+<div class="flex items-center justify-between px-2">
+<a class="flex items-center gap-3 focus:outline-none" href="#">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white">
+<svg aria-label="SAFE" class="h-[30px] w-auto" role="img" viewbox="0 0 582 628" xmlns="http://www.w3.org/2000/svg">
+<path d="M2 315 L536 2 L504 182 L291 308 C225 284 120 280 2 315 Z" fill="#3A86AD"></path>
+<path d="M52 475 L298 332 C395 350 436 430 431 525 C335 442 190 440 52 475 Z" fill="#3A86AD"></path>
+<path d="M320 316 L500 208 L446 461 C430 385 392 338 320 316 Z" fill="#155892"></path>
+<path d="M523 200 L580 167 L493 627 C485 598 470 570 449 547 Z" fill="#3A86AD"></path>
+<text fill="#155892" font-family="Plus Jakarta Sans, sans-serif" font-size="108" font-style="italic" font-weight="600" textlength="290" x="92" y="601">SAFE</text>
+</svg>
+</div>
+<span aria-hidden="true" class="h-6 w-px bg-white/20"></span>
+<span class="font-fraunces text-[22px] leading-none text-white">Jobs<span class="text-gold-light">360</span></span>
+</a>
+<button aria-label="Close menu" class="flex h-9 w-9 items-center justify-center rounded-full text-white/75 hover:bg-white/10 lg:hidden" id="sidebar-close" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Navigation -->
+<nav aria-label="Main Navigation" class="mt-10 flex flex-col gap-1">
+<a class="flex h-[46px] items-center gap-3 rounded-full px-4 text-[14px] font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+<span>Dashboard</span>
+</a>
+<a class="flex h-[46px] items-center gap-3 rounded-full px-4 text-[14px] font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[20px]">search</span>
+<span>Browse Jobs</span>
+</a>
+<a class="flex h-[46px] items-center gap-3 rounded-full px-4 text-[14px] font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span>My Applications</span>
+</a>
+<a class="flex h-[46px] items-center gap-3 rounded-full px-4 text-[14px] font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+<span>Saved Jobs</span>
+</a>
+<a class="flex h-[46px] items-center gap-3 rounded-full bg-white px-4 text-[14px] font-semibold text-ink" href="#">
+<span class="material-symbols-outlined text-[20px] text-brand-blue">person</span>
+<span>My Profile</span>
+</a>
+<a class="flex h-[46px] items-center gap-3 rounded-full px-4 text-[14px] font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Account Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Logout -->
+<div class="border-t border-white/10 pt-3">
+<a class="flex h-[46px] items-center gap-3 rounded-full px-4 text-[14px] font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Right Content Shell -->
+<div class="flex min-w-0 flex-1 flex-col lg:ml-[248px]">
+<!-- Top Bar -->
+<header class="flex h-20 w-full items-center justify-between border-b border-ice-line bg-ice px-5 sm:px-8">
+<div class="flex items-center gap-3.5">
+<button aria-label="Open menu" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-white lg:hidden" id="sidebar-open" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+<div>
+<h1 class="font-fraunces text-[22px] leading-tight text-ink sm:text-[26px]">Welcome back, Rahul!</h1>
+<p class="mt-0.5 hidden text-[13px] text-ink-60 sm:block">Tuesday, 22 December 2026</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<!-- Notification Button -->
+<button aria-label="Notifications" class="relative flex h-11 w-11 items-center justify-center rounded-full border border-ink-10 bg-white text-ink transition-colors hover:bg-white/80" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span aria-hidden="true" class="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-gold"></span>
+</button>
+<!-- Profile Dropdown -->
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="true" class="flex items-center gap-2.5 rounded-full border border-ink-10 bg-white p-1 sm:pr-3.5" id="profile-menu-btn" type="button">
+<img alt="Rahul Mehta" class="h-9 w-9 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB_HMCViUyw1Vo2UUgvI4sY09MoxEVhmICPuNOkwV3z74xoAIA79-f2AZ9LjR9HwvOv8yvE9RZaZje10G5UGeb-fKISzLCRCOGbInBUpNVdr2AAlqap1lJYdxkL6nyaSlHw_aFuOx7t99PwhQU7IwX5HVxPqOgAkadwd1BaKaWoJGrHoANgzw6tMTgI2_Om3HRLtg8-iHLkEeZAjHppSvPKPDj9ob5vw6gZNszBCHgPGVcc9m--JCiGZ-S4B6SLHE"/>
+<span class="hidden text-[14px] font-semibold text-ink sm:inline">Rahul Mehta</span>
+<span class="material-symbols-outlined hidden text-[18px] text-ink-60 sm:inline">keyboard_arrow_down</span>
+</button>
+<div class="absolute right-0 z-30 mt-2 hidden w-48 rounded-2xl border border-ink-10 bg-white py-1.5" id="profile-dropdown" role="menu">
+<a class="block px-4 py-2 text-[14px] font-medium text-ink hover:bg-ice" href="#" role="menuitem">My Profile</a>
+<a class="block px-4 py-2 text-[14px] font-medium text-ink hover:bg-ice" href="#" role="menuitem">Account Settings</a>
+<div class="my-1 border-t border-ink-10"></div>
+<a class="block px-4 py-2 text-[14px] font-medium text-ink hover:bg-ice" href="#" role="menuitem">Logout</a>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex flex-1 flex-col bg-white px-5 py-8 sm:px-8">
+<!-- A. PROFILE HEADER -->
+<section aria-label="Profile Header" class="flex flex-col justify-between gap-6 rounded-[28px] bg-ice p-7 sm:flex-row sm:items-center">
+<div class="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+<div class="relative shrink-0">
+<img alt="Rahul Mehta" class="h-28 w-28 rounded-full border-4 border-white object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB_HMCViUyw1Vo2UUgvI4sY09MoxEVhmICPuNOkwV3z74xoAIA79-f2AZ9LjR9HwvOv8yvE9RZaZje10G5UGeb-fKISzLCRCOGbInBUpNVdr2AAlqap1lJYdxkL6nyaSlHw_aFuOx7t99PwhQU7IwX5HVxPqOgAkadwd1BaKaWoJGrHoANgzw6tMTgI2_Om3HRLtg8-iHLkEeZAjHppSvPKPDj9ob5vw6gZNszBCHgPGVcc9m--JCiGZ-S4B6SLHE"/>
+<button aria-label="Change photo" class="absolute bottom-0 right-0 flex h-9 w-9 items-center justify-center rounded-full bg-ink text-white transition-opacity hover:opacity-90" type="button">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+</button>
+</div>
+<div>
+<h2 class="font-fraunces text-[32px] leading-tight text-ink">Rahul Mehta</h2>
+<p class="mt-1 text-[15px] font-semibold text-ink">Relationship Executive, Retail Banking</p>
+<p class="mt-1.5 flex items-center gap-1.5 text-[14px] text-ink-65">
+<span class="material-symbols-outlined text-[18px] text-icon-blue">location_on</span>
+<span>Jaipur, Rajasthan</span>
+</p>
+</div>
+</div>
+<div class="flex w-full shrink-0 flex-col sm:w-[260px]">
+<div class="flex items-baseline justify-between">
+<span class="text-[13px] font-medium text-ink-60">Profile completion</span>
+<span class="font-fraunces text-[24px] leading-none text-ink">80%</span>
+</div>
+<div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-white shadow-[inset_0_0_0_1px_rgba(14,26,53,0.10)]">
+<div class="h-full w-[80%] rounded-full bg-gold"></div>
+</div>
+<button class="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[14px] font-semibold text-ink transition-colors hover:bg-white/80 sm:w-auto sm:self-start" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+<span>Edit profile</span>
+</button>
+</div>
+</section>
+<!-- B. FORM SECTIONS -->
+<div class="mt-2 flex flex-col">
+<!-- 1. Personal Information -->
+<section class="flex flex-col gap-6 py-9 min-[1200px]:flex-row min-[1200px]:gap-10">
+<div class="shrink-0 lg:w-[200px] min-[1200px]:w-[200px]">
+<h3 class="font-fraunces text-[21px] leading-snug text-ink">Personal Information</h3>
+<p class="mt-1.5 text-[14px] text-ink-65">Employers see this when you apply.</p>
+</div>
+<div class="min-w-0 flex-1">
+<div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+<div>
+<label class="mb-2 block text-[14px] font-semibold text-ink" for="full-name">Full name</label>
+<input class="min-h-[48px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-4 text-[15px] text-ink focus:border-brand-blue focus:outline-none focus:ring-0" id="full-name" type="text" value="Rahul Mehta"/>
+</div>
+<div>
+<label class="mb-2 block text-[14px] font-semibold text-ink" for="dob">Date of birth</label>
+<div class="relative">
+<input class="min-h-[48px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white pl-4 pr-11 text-[15px] text-ink focus:border-brand-blue focus:outline-none focus:ring-0" id="dob" type="text" value="14 March 2000"/>
+<span class="material-symbols-outlined pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[20px] text-ink-60">calendar_today</span>
+</div>
+</div>
+<div>
+<label class="mb-2 block text-[14px] font-semibold text-ink" for="email">Email address</label>
+<input class="min-h-[48px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-4 text-[15px] text-ink focus:border-brand-blue focus:outline-none focus:ring-0" id="email" type="email" value="rahul.mehta@example.com"/>
+</div>
+<div>
+<label class="mb-2 block text-[14px] font-semibold text-ink" for="mobile">Mobile number</label>
+<div class="flex min-h-[48px] w-full overflow-hidden rounded-[12px] border border-[#0E1A35]/20 bg-white focus-within:border-brand-blue">
+<span class="flex items-center border-r border-[#0E1A35]/20 bg-ice px-3.5 text-[15px] font-semibold text-ink">+91</span>
+<input class="min-h-[48px] w-full border-0 bg-transparent px-3.5 text-[15px] text-ink focus:outline-none focus:ring-0" id="mobile" type="tel" value="98765 43210"/>
+</div>
+</div>
+<div class="sm:col-span-2">
+<label class="mb-2 block text-[14px] font-semibold text-ink" for="location">Location</label>
+<input class="min-h-[48px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-4 text-[15px] text-ink focus:border-brand-blue focus:outline-none focus:ring-0" id="location" type="text" value="Jaipur, Rajasthan"/>
+</div>
+</div>
+</div>
+</section>
+<div class="h-px w-full bg-[#0E1A35]/10"></div>
+<!-- 2. Professional Summary -->
+<section class="flex flex-col gap-6 py-9 min-[1200px]:flex-row min-[1200px]:gap-10">
+<div class="shrink-0 lg:w-[200px] min-[1200px]:w-[200px]">
+<h3 class="font-fraunces text-[21px] leading-snug text-ink">Professional Summary</h3>
+<p class="mt-1.5 text-[14px] text-ink-65">Two or three lines about your work.</p>
+</div>
+<div class="min-w-0 flex-1">
+<textarea aria-label="Professional summary" class="w-full resize-none rounded-[12px] border border-[#0E1A35]/20 bg-white p-4 text-[15px] leading-relaxed text-ink focus:border-brand-blue focus:outline-none focus:ring-0 h-[240px] sm:h-[160px]">Relationship executive with three years in retail banking at a small finance bank. I look after 220 savings and current account customers, cross-sell mutual funds and insurance, and hold NISM Series V-A certification. Looking for a wealth or priority banking role in Jaipur.</textarea>
+<p class="mt-2 text-right text-[12px] text-ink-60">274 / 600</p>
+</div>
+</section>
+<div class="h-px w-full bg-[#0E1A35]/10"></div>
+<!-- 3. Education -->
+<section class="flex flex-col gap-6 py-9 min-[1200px]:flex-row min-[1200px]:gap-10">
+<div class="shrink-0 lg:w-[200px] min-[1200px]:w-[200px]">
+<h3 class="font-fraunces text-[21px] leading-snug text-ink">Education</h3>
+<p class="mt-1.5 text-[14px] text-ink-65">Start with your highest qualification.</p>
+</div>
+<div class="min-w-0 flex-1">
+<div class="divide-y divide-[#0E1A35]/10 border-b border-[#0E1A35]/10">
+<!-- Entry 1 -->
+<div class="flex items-start justify-between gap-4 pb-5 sm:items-center">
+<div class="min-w-0 flex-1">
+<p class="font-fraunces text-[18px] leading-snug text-ink">MBA, Finance</p>
+<p class="mt-0.5 text-[14px] text-ink-65">University of Rajasthan, Jaipur</p>
+<div class="mt-2 sm:hidden">
+<span class="text-[12px] text-ink-60">Passing year</span>
+<span class="ml-1.5 text-[15px] font-semibold text-ink">2023</span>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<div class="hidden text-right sm:block">
+<p class="text-[12px] text-ink-60">Passing year</p>
+<p class="text-[15px] font-semibold text-ink">2023</p>
+</div>
+<button aria-label="Edit MBA, Finance" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white text-ink transition-colors hover:bg-ice" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</div>
+<!-- Entry 2 -->
+<div class="flex items-start justify-between gap-4 py-5 sm:items-center">
+<div class="min-w-0 flex-1">
+<p class="font-fraunces text-[18px] leading-snug text-ink">B.Com, Accounting</p>
+<p class="mt-0.5 text-[14px] text-ink-65">St. Wilfred's College, Jaipur</p>
+<div class="mt-2 sm:hidden">
+<span class="text-[12px] text-ink-60">Passing year</span>
+<span class="ml-1.5 text-[15px] font-semibold text-ink">2021</span>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<div class="hidden text-right sm:block">
+<p class="text-[12px] text-ink-60">Passing year</p>
+<p class="text-[15px] font-semibold text-ink">2021</p>
+</div>
+<button aria-label="Edit B.Com, Accounting" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white text-ink transition-colors hover:bg-ice" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</div>
+</div>
+<button class="mt-4 inline-flex items-center text-[14px] font-semibold text-brand-blue hover:underline" type="button">+ Add education</button>
+</div>
+</section>
+<div class="h-px w-full bg-[#0E1A35]/10"></div>
+<!-- 4. Work Experience -->
+<section class="flex flex-col gap-6 py-9 min-[1200px]:flex-row min-[1200px]:gap-10">
+<div class="shrink-0 lg:w-[200px] min-[1200px]:w-[200px]">
+<h3 class="font-fraunces text-[21px] leading-snug text-ink">Work Experience</h3>
+<p class="mt-1.5 text-[14px] text-ink-65">Your most recent job comes first.</p>
+</div>
+<div class="min-w-0 flex-1">
+<div class="divide-y divide-[#0E1A35]/10 border-b border-[#0E1A35]/10">
+<!-- Experience 1 -->
+<div class="pb-6">
+<div class="flex items-start justify-between gap-4">
+<div>
+<p class="font-fraunces text-[18px] leading-snug text-ink">Relationship Executive</p>
+<p class="mt-0.5 text-[14px] font-semibold text-ink">Navkiran Small Finance Bank, Jaipur</p>
+<p class="mt-0.5 text-[13px] text-ink-60">Jul 2023 – Present · 3 years 5 months</p>
+</div>
+<button aria-label="Edit Relationship Executive" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white text-ink transition-colors hover:bg-ice" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<ul class="mt-3.5 space-y-2 text-[14px] text-ink-65">
+<li class="flex items-start gap-2.5">
+<span aria-hidden="true" class="mt-[9px] h-[2px] w-2.5 shrink-0 bg-gold"></span>
+<span>Manage 220 savings and current account customers.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span aria-hidden="true" class="mt-[9px] h-[2px] w-2.5 shrink-0 bg-gold"></span>
+<span>Open about 35 new accounts a month through branch and field visits.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span aria-hidden="true" class="mt-[9px] h-[2px] w-2.5 shrink-0 bg-gold"></span>
+<span>Complete KYC and explain mutual fund and insurance options.</span>
+</li>
+</ul>
+</div>
+<!-- Experience 2 -->
+<div class="py-6">
+<div class="flex items-start justify-between gap-4">
+<div>
+<p class="font-fraunces text-[18px] leading-snug text-ink">Accounts Intern</p>
+<p class="mt-0.5 text-[14px] font-semibold text-ink">Marudhara Capital Finance, Jaipur</p>
+<p class="mt-0.5 text-[13px] text-ink-60">Jan 2023 – Jun 2023 · 6 months</p>
+</div>
+<button aria-label="Edit Accounts Intern" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white text-ink transition-colors hover:bg-ice" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<ul class="mt-3.5 space-y-2 text-[14px] text-ink-65">
+<li class="flex items-start gap-2.5">
+<span aria-hidden="true" class="mt-[9px] h-[2px] w-2.5 shrink-0 bg-gold"></span>
+<span>Checked loan files and income documents before sanction.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span aria-hidden="true" class="mt-[9px] h-[2px] w-2.5 shrink-0 bg-gold"></span>
+<span>Updated daily collection entries in Tally and Excel.</span>
+</li>
+</ul>
+</div>
+</div>
+<button class="mt-4 inline-flex items-center text-[14px] font-semibold text-brand-blue hover:underline" type="button">+ Add experience</button>
+</div>
+</section>
+<div class="h-px w-full bg-[#0E1A35]/10"></div>
+<!-- 5. Skills -->
+<section class="flex flex-col gap-6 py-9 min-[1200px]:flex-row min-[1200px]:gap-10">
+<div class="shrink-0 lg:w-[200px] min-[1200px]:w-[200px]">
+<h3 class="font-fraunces text-[21px] leading-snug text-ink">Skills</h3>
+<p class="mt-1.5 text-[14px] text-ink-65">Add up to 15 skills.</p>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex flex-wrap gap-2.5" id="skills-list">
+<span class="inline-flex h-9 items-center gap-2 rounded-full bg-ice px-3.5 text-[13px] font-semibold text-ink">
+<span>Retail banking</span>
+<button aria-label="Remove Retail banking" class="remove-skill-btn flex h-4 w-4 items-center justify-center rounded-full text-ink-60 hover:text-ink" type="button">×</button>
+</span>
+<span class="inline-flex h-9 items-center gap-2 rounded-full bg-ice px-3.5 text-[13px] font-semibold text-ink">
+<span>Mutual funds</span>
+<button aria-label="Remove Mutual funds" class="remove-skill-btn flex h-4 w-4 items-center justify-center rounded-full text-ink-60 hover:text-ink" type="button">×</button>
+</span>
+<span class="inline-flex h-9 items-center gap-2 rounded-full bg-ice px-3.5 text-[13px] font-semibold text-ink">
+<span>NISM V-A</span>
+<button aria-label="Remove NISM V-A" class="remove-skill-btn flex h-4 w-4 items-center justify-center rounded-full text-ink-60 hover:text-ink" type="button">×</button>
+</span>
+<span class="inline-flex h-9 items-center gap-2 rounded-full bg-ice px-3.5 text-[13px] font-semibold text-ink">
+<span>KYC</span>
+<button aria-label="Remove KYC" class="remove-skill-btn flex h-4 w-4 items-center justify-center rounded-full text-ink-60 hover:text-ink" type="button">×</button>
+</span>
+<span class="inline-flex h-9 items-center gap-2 rounded-full bg-ice px-3.5 text-[13px] font-semibold text-ink">
+<span>Cross-selling</span>
+<button aria-label="Remove Cross-selling" class="remove-skill-btn flex h-4 w-4 items-center justify-center rounded-full text-ink-60 hover:text-ink" type="button">×</button>
+</span>
+<span class="inline-flex h-9 items-center gap-2 rounded-full bg-ice px-3.5 text-[13px] font-semibold text-ink">
+<span>Tally</span>
+<button aria-label="Remove Tally" class="remove-skill-btn flex h-4 w-4 items-center justify-center rounded-full text-ink-60 hover:text-ink" type="button">×</button>
+</span>
+<span class="inline-flex h-9 items-center gap-2 rounded-full bg-ice px-3.5 text-[13px] font-semibold text-ink">
+<span>MS Excel</span>
+<button aria-label="Remove MS Excel" class="remove-skill-btn flex h-4 w-4 items-center justify-center rounded-full text-ink-60 hover:text-ink" type="button">×</button>
+</span>
+</div>
+<div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+<input class="min-h-[48px] flex-1 rounded-[12px] border border-[#0E1A35]/20 bg-white px-4 text-[15px] text-ink placeholder:text-ink-60 focus:border-brand-blue focus:outline-none focus:ring-0" id="skill-input" placeholder="Type a skill, e.g. Credit appraisal" type="text"/>
+<button class="inline-flex h-12 shrink-0 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-6 text-[14px] font-semibold text-ink transition-colors hover:bg-ice" id="add-skill-btn" type="button">Add skill</button>
+</div>
+</div>
+</section>
+<div class="h-px w-full bg-[#0E1A35]/10"></div>
+<!-- 6. Resume -->
+<section class="flex flex-col gap-6 py-9 min-[1200px]:flex-row min-[1200px]:gap-10">
+<div class="shrink-0 lg:w-[200px] min-[1200px]:w-[200px]">
+<h3 class="font-fraunces text-[21px] leading-snug text-ink">Resume</h3>
+<p class="mt-1.5 text-[14px] text-ink-65">PDF, DOC or DOCX, up to 5 MB.</p>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+<!-- Miniature A4 Preview -->
+<div aria-hidden="true" class="flex h-[236px] w-[168px] shrink-0 flex-col rounded-[8px] border border-[#0E1A35]/15 bg-white p-3.5">
+<p class="font-fraunces text-[13px] leading-tight text-ink">Rahul Mehta</p>
+<p class="mt-0.5 text-[8px] text-ink-60">Relationship Executive</p>
+<div class="my-2 h-px w-full bg-gold"></div>
+<p class="text-[7px] font-semibold uppercase tracking-wider text-ink-60">Summary</p>
+<div class="mt-1 space-y-1">
+<div class="h-1 w-full rounded-full bg-[#0E1A35]/15"></div>
+<div class="h-1 w-11/12 rounded-full bg-[#0E1A35]/15"></div>
+<div class="h-1 w-4/5 rounded-full bg-[#0E1A35]/15"></div>
+</div>
+<p class="mt-2.5 text-[7px] font-semibold uppercase tracking-wider text-ink-60">Experience</p>
+<div class="mt-1 space-y-1">
+<div class="h-1 w-full rounded-full bg-[#0E1A35]/15"></div>
+<div class="h-1 w-10/12 rounded-full bg-[#0E1A35]/15"></div>
+<div class="h-1 w-full rounded-full bg-[#0E1A35]/15"></div>
+<div class="h-1 w-3/4 rounded-full bg-[#0E1A35]/15"></div>
+</div>
+<p class="mt-2.5 text-[7px] font-semibold uppercase tracking-wider text-ink-60">Education</p>
+<div class="mt-1 space-y-1">
+<div class="h-1 w-5/6 rounded-full bg-[#0E1A35]/15"></div>
+<div class="h-1 w-2/3 rounded-full bg-[#0E1A35]/15"></div>
+</div>
+</div>
+<!-- File Details & Actions -->
+<div class="w-full min-w-0 flex-1">
+<div class="flex items-center gap-2 text-[15px] font-semibold text-ink">
+<span class="material-symbols-outlined text-[20px] text-icon-blue">description</span>
+<span class="truncate">Rahul_Mehta_Resume.pdf</span>
+</div>
+<p class="mt-1 text-[13px] text-ink-60">248 KB, uploaded 12 Aug 2026</p>
+<a class="mt-2.5 inline-block text-[14px] font-semibold text-brand-blue hover:underline" href="#">Open preview</a>
+<div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+<button class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-brand-blue px-5 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 sm:w-auto" type="button">
+<span class="material-symbols-outlined text-[18px]">upload</span>
+<span>Upload resume</span>
+</button>
+<button class="inline-flex h-11 w-full items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[14px] font-semibold text-ink transition-colors hover:bg-ice sm:w-auto" type="button">Replace resume</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- C. ACTION BAR -->
+<div class="flex flex-col justify-between gap-4 border-t border-[#0E1A35]/10 pt-7 pb-8 sm:flex-row sm:items-center">
+<p class="flex items-center gap-2 text-[14px] text-ink-65">
+<span aria-hidden="true" class="h-2 w-2 rounded-full bg-gold"></span>
+<span>You have unsaved changes.</span>
+</p>
+<div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+<button class="inline-flex h-12 w-full items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-6 text-[14px] font-semibold text-ink transition-colors hover:bg-ice sm:w-auto" type="button">Cancel</button>
+<button class="inline-flex h-12 w-full items-center justify-between gap-3 rounded-full bg-brand-blue pl-6 pr-1 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 sm:w-auto sm:justify-center" type="button">
+<span>Save Changes</span>
+<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-ink">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</span>
+</button>
+</div>
+</div>
+<!-- FOOTER LINE -->
+<footer class="mt-auto flex flex-col justify-between gap-3 border-t border-ink-10 pt-6 text-[13px] text-ink-60 sm:flex-row sm:items-center">
+<p>© 2026 Sodhani Academy of Fintech Enablers Ltd.</p>
+<div class="flex items-center gap-6">
+<a class="hover:text-ink" href="#">Privacy Policy</a>
+<a class="hover:text-ink" href="#">Terms &amp; Conditions</a>
+</div>
+</footer>
+</main>
+</div>
+</div>
+<script>
+    (function () {
+      const profileBtn = document.getElementById('profile-menu-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      const sidebar = document.getElementById('sidebar');
+      const sidebarOpen = document.getElementById('sidebar-open');
+      const sidebarClose = document.getElementById('sidebar-close');
+      const backdrop = document.getElementById('sidebar-backdrop');
+
+      if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = !profileDropdown.classList.contains('hidden');
+          profileDropdown.classList.toggle('hidden', isOpen);
+          profileBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!profileDropdown.contains(e.target) && !profileBtn.contains(e.target)) {
+            profileDropdown.classList.add('hidden');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      function openDrawer() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+
+      function closeDrawer() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      if (sidebarOpen) sidebarOpen.addEventListener('click', openDrawer);
+      if (sidebarClose) sidebarClose.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+      const skillsList = document.getElementById('skills-list');
+      const skillInput = document.getElementById('skill-input');
+      const addSkillBtn = document.getElementById('add-skill-btn');
+
+      if (skillsList) {
+        skillsList.addEventListener('click', function (e) {
+          const btn = e.target.closest('.remove-skill-btn');
+          if (btn) {
+            const tag = btn.closest('span');
+            if (tag) tag.remove();
+          }
+        });
+      }
+
+      function addSkill() {
+        if (!skillInput || !skillsList) return;
+        const val = skillInput.value.trim();
+        if (!val) return;
+        const tag = document.createElement('span');
+        tag.className = 'inline-flex h-9 items-center gap-2 rounded-full bg-ice px-3.5 text-[13px] font-semibold text-ink';
+        const label = document.createElement('span');
+        label.textContent = val;
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'remove-skill-btn flex h-4 w-4 items-center justify-center rounded-full text-ink-60 hover:text-ink';
+        removeBtn.setAttribute('aria-label', 'Remove ' + val);
+        removeBtn.textContent = '×';
+        tag.appendChild(label);
+        tag.appendChild(removeBtn);
+        skillsList.appendChild(tag);
+        skillInput.value = '';
+      }
+
+      if (addSkillBtn) {
+        addSkillBtn.addEventListener('click', addSkill);
+      }
+
+      if (skillInput) {
+        skillInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addSkill();
+          }
+        });
+      }
+    })();
+  </script>
+</body></html>

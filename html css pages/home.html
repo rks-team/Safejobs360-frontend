@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeJobs360 - Homepage</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1D63EB",
+            "background-light": "#f6f6f8",
+            "background-dark": "#101622",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #0E1A35;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-fraunces {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#0E1A35] selection:bg-[#1D63EB] selection:text-white">
+<!-- 1. HEADER -->
+<header class="w-full h-16 bg-[#EEF3FF] border-b border-[#DCE5F7] sticky top-0 z-40">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-[100px] h-full flex items-center justify-between">
+<!-- Left: Logo + Wordmark -->
+<a class="flex items-center gap-3 shrink-0" href="#">
+<svg aria-label="SAFE" class="h-[40px] w-auto" role="img" viewbox="0 0 582 628" xmlns="http://www.w3.org/2000/svg"><path d="M2 315 L536 2 L504 182 L291 308 C225 284 120 280 2 315 Z" fill="#3A86AD"></path><path d="M52 475 L298 332 C395 350 436 430 431 525 C335 442 190 440 52 475 Z" fill="#3A86AD"></path><path d="M320 316 L500 208 L446 461 C430 385 392 338 320 316 Z" fill="#155892"></path><path d="M523 200 L580 167 L493 627 C485 598 470 570 449 547 Z" fill="#3A86AD"></path><text fill="#155892" font-family="Plus Jakarta Sans, sans-serif" font-size="108" font-style="italic" font-weight="600" textlength="290" x="92" y="601">SAFE</text></svg>
+<span class="h-6 w-px bg-[#0E1A35]/15"></span>
+<span class="font-fraunces text-[22px] leading-none">
+<span class="text-[#0E1A35]">Jobs</span><span class="text-[#123FA8]">360</span>
+</span>
+</a>
+<!-- Centre: White Pill Nav -->
+<nav class="hidden md:flex items-center bg-white rounded-full p-1 shadow-sm">
+<a class="px-5 py-1.5 rounded-full bg-[#EEF3FF] text-[#0E1A35] text-[14px] font-semibold transition-colors" href="#">Home</a>
+<a class="px-5 py-1.5 rounded-full text-[#0E1A35]/65 hover:text-[#0E1A35] text-[14px] font-semibold transition-colors" href="#featured">Find Jobs</a>
+<a class="px-5 py-1.5 rounded-full text-[#0E1A35]/65 hover:text-[#0E1A35] text-[14px] font-semibold transition-colors" href="#how-it-works">About Us</a>
+<a class="px-5 py-1.5 rounded-full text-[#0E1A35]/65 hover:text-[#0E1A35] text-[14px] font-semibold transition-colors" href="#footer">Contact</a>
+</nav>
+<!-- Right: Login + Register -->
+<div class="flex items-center gap-6 shrink-0">
+<a class="text-[14px] font-semibold text-[#0E1A35] hover:text-primary transition-colors" href="#">Login</a>
+<a class="bg-primary text-white text-[14px] font-semibold px-5 py-2 rounded-full hover:bg-[#123FA8] transition-colors" href="#">Register</a>
+</div>
+</div>
+</header>
+<!-- 2. HERO -->
+<section class="relative w-full min-h-[720px] flex items-center overflow-hidden bg-[#0B1630]">
+<!-- Background Image -->
+<img class="absolute inset-0 w-full h-full object-cover object-center" data-alt="A candid, modern office scene showing a diverse Indian finance team collaborating around a glass whiteboard covered in colourful sticky notes. A woman stands pointing at a note while colleagues sit at a sleek table with laptops. Soft natural daylight enters from large windows, rendered in a calm, trustworthy corporate photography style with deep navy and cool slate tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAereXXQcvi8ubThD5rsrzkI24ncksO5TT4L8fOahAL7L_1NygzEbNIufT1SKowTK8cmn5-20F02Ix5elAdfL2E199sIfr_V0IOfGpR7puWCdXvtu7ZDqwDCRCUFoAlAmXnpzIerAAIvR907xD-5vxOh6pR-GDXt2noLTBcFbQzILYQ0kQdEyBwbTR3unRAx9gY_h8eP70hSOtKkUSrr0vHp-Dm9KruK4qh9LZEm4u9SOaq6xcVXOyTmU-J58u-kMI"/>
+<!-- Gradient Overlay: 92% on left fading to ~45% on right -->
+<div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(11, 22, 48, 0.92) 0%, rgba(11, 22, 48, 0.78) 50%, rgba(11, 22, 48, 0.45) 100%);"></div>
+<div class="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-[100px] py-14 flex flex-col justify-between gap-10">
+<!-- Top Row: Left Copy + Right Glass Card -->
+<div class="flex flex-col lg:flex-row justify-between gap-10 items-start">
+<!-- Left Column -->
+<div class="max-w-[660px]" style="max-width: 700px;">
+<div class="w-16 h-[3px] bg-[#D99A2B] mb-7"></div>
+<h1 class="font-fraunces text-[44px] sm:text-[56px] lg:text-[64px] leading-[1.08] text-white mb-6">
+            Find work that fits<br/>your skills.
+          </h1>
+<p class="text-[18px] leading-[1.6] text-white/80" style="font-size: 17px;">
+            Search openings in banking, broking, insurance and accounts by role, skill or city.<br class="hidden sm:inline"/>
+            Build one profile, apply in a few taps, and see where every application stands.
+          </p>
+</div>
+<!-- Right: 388px Dark Translucent Glass Card -->
+<div class="w-full lg:w-[388px] shrink-0 rounded-[20px] border border-white/15 bg-[#0B1630]/60 backdrop-blur-md p-6 text-white">
+<div class="flex items-center justify-between mb-1">
+<span class="text-[12px] font-medium text-white/60">Your application</span>
+<span class="px-2.5 py-0.5 rounded-full bg-white/10 text-[#F2D49A] text-[11px] font-semibold">Preview</span>
+</div>
+<h3 class="font-fraunces text-[20px] text-white mb-6">Relationship Manager,<br/>Wealth</h3>
+<!-- Vertical Timeline -->
+<div class="relative space-y-5 mb-6">
+<div class="absolute left-[11px] top-3 bottom-3 w-px bg-white/15"></div>
+<!-- Row 1: Applied -->
+<div class="relative flex items-center justify-between pl-8">
+<span class="absolute left-0 w-6 h-6 rounded-full bg-[#D99A2B] flex items-center justify-center text-[#0B1630]">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'wght' 600;">check</span>
+</span>
+<span class="text-[14px] font-semibold text-white">Applied</span>
+<span class="text-[13px] text-white/70">Profile sent</span>
+</div>
+<!-- Row 2: Viewed -->
+<div class="relative flex items-center justify-between pl-8">
+<span class="absolute left-0 w-6 h-6 rounded-full bg-[#D99A2B] flex items-center justify-center text-[#0B1630]">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'wght' 600;">check</span>
+</span>
+<span class="text-[14px] font-semibold text-white">Viewed</span>
+<span class="text-[13px] text-white/70">Employer opened it</span>
+</div>
+<!-- Row 3: Shortlisted -->
+<div class="relative flex items-center justify-between pl-8">
+<span class="absolute left-0 w-6 h-6 rounded-full border-2 border-[#D99A2B] bg-[#0B1630] flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-[#D99A2B]"></span>
+</span>
+<span class="text-[14px] font-semibold text-white">Shortlisted</span>
+<span class="text-[13px] text-[#F2D49A]" style="color: rgba(255, 255, 255, 0.7);">You're on the list</span>
+</div>
+<!-- Row 4: Interview -->
+<div class="relative flex items-center justify-between pl-8">
+<span class="absolute left-0 w-6 h-6 rounded-full border border-white/25 bg-[#0B1630]"></span>
+<span class="text-[14px] font-medium text-white/45">Interview</span>
+<span class="text-[13px] text-white/45">Pick a time slot</span>
+</div>
+</div>
+<a class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#F2D49A] hover:underline" href="#how-it-works">
+            How tracking works
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Search Bar + Try Pills -->
+<div>
+<form action="#featured" class="w-full bg-white rounded-[28px] lg:h-[88px] p-3 lg:px-6 lg:py-0 flex flex-col lg:flex-row items-stretch lg:items-center justify-between shadow-lg gap-4 lg:gap-0">
+<!-- Field 1: Job title -->
+<div class="flex items-center gap-3.5 flex-1 lg:pr-6">
+<span class="material-symbols-outlined text-[#1E60D5] text-[22px]">work_outline</span>
+<div class="flex flex-col w-full">
+<label class="text-[11px] font-semibold text-[#0E1A35]/45 uppercase tracking-wider" for="job-title" style="text-transform: none; font-size: 12px; letter-spacing: normal;">Job title</label>
+<input class="border-0 p-0 text-[15px] font-medium text-[#0E1A35] placeholder:text-[#0E1A35]/45 focus:ring-0 bg-transparent" id="job-title" placeholder="e.g. Relationship manager" type="text"/>
+</div>
+</div>
+<div class="hidden lg:block w-px h-10 bg-[#0E1A35]/10"></div>
+<!-- Field 2: Skills -->
+<div class="flex items-center gap-3.5 flex-1 lg:px-6">
+<span class="material-symbols-outlined text-[#1E60D5] text-[22px]">auto_awesome</span>
+<div class="flex flex-col w-full">
+<label class="text-[11px] font-semibold text-[#0E1A35]/45 uppercase tracking-wider" for="skills" style="text-transform: none; font-size: 12px; letter-spacing: normal;">Skills</label>
+<input class="border-0 p-0 text-[15px] font-medium text-[#0E1A35] placeholder:text-[#0E1A35]/45 focus:ring-0 bg-transparent" id="skills" placeholder="e.g. Tally, NISM, Excel" type="text"/>
+</div>
+</div>
+<div class="hidden lg:block w-px h-10 bg-[#0E1A35]/10"></div>
+<!-- Field 3: Location -->
+<div class="flex items-center gap-3.5 flex-1 lg:px-6">
+<span class="material-symbols-outlined text-[#1E60D5] text-[22px]">location_on</span>
+<div class="flex flex-col w-full">
+<label class="text-[11px] font-semibold text-[#0E1A35]/45 uppercase tracking-wider" for="location" style="text-transform: none; font-size: 12px; letter-spacing: normal;">Location</label>
+<input class="border-0 p-0 text-[15px] font-medium text-[#0E1A35] placeholder:text-[#0E1A35]/45 focus:ring-0 bg-transparent" id="location" placeholder="City or town" type="text"/>
+</div>
+</div>
+<!-- Search Button -->
+<button class="bg-primary text-white font-semibold text-[15px] pl-6 pr-2 py-2 rounded-full inline-flex items-center justify-between gap-4 hover:bg-[#123FA8] transition-colors shrink-0" type="submit">
+<span>Search jobs</span>
+<span class="w-10 h-10 rounded-full bg-white text-[#0E1A35] flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+</button>
+</form>
+<!-- Try Pills -->
+<div class="mt-4 flex flex-wrap items-center gap-2.5">
+<span class="text-[13px] text-white/60 mr-1">Try</span>
+<button class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/85 text-[13px] font-medium transition-colors" type="button">Relationship manager</button>
+<button class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/85 text-[13px] font-medium transition-colors" type="button">Tally</button>
+<button class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/85 text-[13px] font-medium transition-colors" type="button">Equity research</button>
+<button class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/85 text-[13px] font-medium transition-colors" type="button">Jaipur</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. FEATURED OPENINGS -->
+<section class="w-full bg-white py-[112px]" id="featured">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-[100px]">
+<!-- Header Row -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+<h2 class="font-fraunces text-[40px] lg:text-[52px] leading-[1.1] text-[#0E1A35]">Featured openings</h2>
+<p class="text-[18px] leading-[1.6] text-[#0E1A35]/65 max-w-[460px]" style="max-width: 500px;">
+          Every listing shows the location, the experience asked for and the CTC on offer, so you can decide before you apply.
+        </p>
+</div>
+<!-- Filter Tabs & Note -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#0E1A35]/10">
+<div class="flex items-center gap-2" id="job-filters">
+<button class="filter-tab px-4 py-1.5 rounded-full bg-[#0E1A35] text-white text-[14px] font-semibold transition-colors" data-filter="all" type="button">All</button>
+<button class="filter-tab px-4 py-1.5 rounded-full text-[#0E1A35]/65 hover:text-[#0E1A35] text-[14px] font-semibold transition-colors" data-filter="banking" type="button">Banking</button>
+<button class="filter-tab px-4 py-1.5 rounded-full text-[#0E1A35]/65 hover:text-[#0E1A35] text-[14px] font-semibold transition-colors" data-filter="broking" type="button">Broking &amp; wealth</button>
+<button class="filter-tab px-4 py-1.5 rounded-full text-[#0E1A35]/65 hover:text-[#0E1A35] text-[14px] font-semibold transition-colors" data-filter="insurance" type="button">Insurance</button>
+<button class="filter-tab px-4 py-1.5 rounded-full text-[#0E1A35]/65 hover:text-[#0E1A35] text-[14px] font-semibold transition-colors" data-filter="accounts" type="button">Accounts &amp; tax</button>
+</div>
+<div class="flex items-center gap-2 text-[13px] text-[#0E1A35]/60" style="max-width: 420px; text-align: right;">
+<span class="material-symbols-outlined text-[#9A6A12] text-[18px]">info</span>
+<span>Sample listings that show how openings will appear. Live jobs from employers will replace them.</span>
+</div>
+</div>
+<!-- Flat List of 6 Rows -->
+<div class="divide-y divide-[#0E1A35]/10 border-b border-[#0E1A35]/10">
+<!-- Row 1 -->
+<div class="job-row min-h-[92px] py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4" data-category="broking" style="padding-left: 20px; padding-right: 20px;">
+<div class="flex items-center gap-4 lg:w-[40%]">
+<div class="w-[50px] h-[50px] rounded-[14px] bg-[#EEF3FF] flex items-center justify-center shrink-0">
+<span class="font-fraunces text-[18px] text-[#123FA8]">WM</span>
+</div>
+<div>
+<h3 class="font-fraunces text-[20px] text-[#0E1A35] leading-snug">Relationship Manager, Wealth</h3>
+<p class="text-[14px] text-[#0E1A35]/60">Wealth management firm • On site</p>
+</div>
+</div>
+<div class="hidden lg:block w-px h-10 bg-[#0E1A35]/10"></div>
+<div class="grid grid-cols-3 gap-4 lg:w-[32%]">
+<div>
+<span class="block text-[12px] text-[#0E1A35]/45">Location</span>
+<span class="text-[14px] font-semibold text-[#0E1A35]">Jaipur</span>
+</div>
+<div>
+<span class="block text-[12px] text-[#0E1A35]/45">Experience</span>
+<span class="text-[14px] font-semibold text-[#0E1A35]">2–4 years</span>
+</div>
+<div>
+<span class="block text-[12px] text-[#0E1A35]/45">CTC</span>
+<span class="text-[14px] font-semibold text-[#0E1A35]">₹4.5–6.5 LPA</span>
+</div>
+</div>
+<div class="flex items-center gap-4 lg:justify-end">
+<button aria-label="Bookmark job" class="bookmark-btn w-10 h-10 rounded-full border border-[#0E1A35]/15 flex items-center justify-center text-[#0E1A35]/60 hover:border-[#1D63EB] hover:text-[#1D63EB] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+<a class="text-[14px] font-semibold text-[#0E1A35] hover:text-primary transition-colors" href="#">View details</a>
+<a class="bg-primary text-white text-[14px] font-semibold px-5 py-2.5 rounded-full hover:bg-[#123FA8] transition-colors" href="#">Apply</a>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="job-row min-h-[92px] py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4" data-category="broking" style="padding-left: 20px; padding-right: 20px;">
+<div class="flex items-center gap-4 lg:w-[40%]">
+<div class="w-[50px] h-[50px] rounded-[14px] bg-[#EEF3FF] flex items-center justify-center shrink-0">
+<span class="font-fraunces text-[18px] text-[#123FA8]">SF</span>
+</div>
+<div>
+<h3 class="font-fraunces text-[20px] text-[#0E1A35] leading-snug">Junior Equity Research Analyst</h3>
+<p class="text-[14px] text-[#0E1A35]/60">Stockbroking firm • On site</p>
+</div>
+</div>
+<div class="hidden lg:block w-px h-10 bg-[#0E1A35]/10"></div>
+<div class="grid grid-cols-3 gap-4 lg:w-[32%]">
+<div>
+<span class="block text-[12px] text-[#0E1A35]/45">Location</span>
+<span class="text-[14px] font-semibold text-[#0E1A35]">Mumbai</span>
+</div>
+<div>
+<span class="block text-[12px] text-[#0E1A35]/45">Experience</span>
+<span class="text-[14px] font-semibold text-[#0E1A35]">0–2 years</span>
+</div>
+<div>
+<span class="block text-[12px] text-[#0E1A35]/45">CTC</span>
+<span class="text-[14px] font-semibold text-[#0E1A35]">₹3.6–5 LPA</span>
+</div>
+</div>
+<div class="flex items-center gap-4 lg:justify-end">
+<button aria-label="Bookmark job" class="bookmark-btn w-10 h-10 rounded-full border border-[#0E1A35]/15 flex items-center justify-center text-[#0E1A35]/60 hover:border-[#1D63EB] hover:text-[#1D63EB] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+<a class="text-[14px] font-semibold text-[#0E1A35] hover:text-primary transition-colors" href="#">View details</a>
+<a class="bg-primary text-white text-[14px] font-semibold px-5 py-2.5 rounded-full hover:bg-[#123FA8] transition-colors" href="#">Apply</a>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="job-row min-h-[92px] py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4" data-category="banking" style="padding-left: 20px; padding-right: 20px;">
+<div class="flex items-center gap-4 lg:w-[40%]">
+<div class="w-[50px] h-[50px] rounded-[14px] bg-[#EEF3FF] flex items-center justify-center shrink-0">
+<span class="font-fraunces text-[18px] text-[#123FA8]">NF</span>
+</div>
+<div>
+<h3 class="font-fraunces text-[20px] text-[#0E1A35] leading-snug">Credit Officer, MSME Loans</h3>
+<p class="text-[14px] text-[#0E1A35]/60">Non-banking finance company • Field role</p>
+</div>
+</div>
+<div class="hidden lg:block w-px h-10 bg-[#0E1A35]/10"></div>
+<div class="grid grid-cols-3 gap-4 lg:w-[32%]">
+<div>
+<span class="block text-[12px] text-[#0E1A35]/45">Location</span>
+<span class="text-[14px] font-semibold text-[#0E1A35]">Bhilwara</span>
+</div>
+<div>
+<span class="block text-[12px] text-[#0E1A35]/45">Experience</span>
+<span class="text-[14px] font-semibold text-[#0E1A35]">1–3 years</span>
+</div>
+<div>
+<span class="block text-[12px] text-[#0E1A35]/45">CTC</span>
+<span class="text-[14px] font-semibold text-[#0E1A35]">₹3–4.2 LPA</span>
+</div>
+</div>
+<div class="flex items-center gap-4 lg:justify-end">
+<button aria-label="Bookmark job" class="bookmark-btn w-10 h-10 rounded-full border border-[#0E1A35]/15 flex items-center justify-center text-[#0E1A35]/60 hover:border-[#1D63EB] hover:text-[#1D63EB] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+<a class="text-[14px] font-semibold text-[#0E1A35] hover:text-primary transition-colors" href="#">View details</a>
+<a class="bg-primary text-white text-[14px] font-semibold px-5 py-2.5 rounded-full hover:bg-[#123FA8] transition-colors" href="#">Apply</a>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="job-row min-h-[92px] py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4" data-category="banking" style="padding-left: 20px; padding-right: 20px;">
+<div class="flex items-center gap-4 lg:w-[40%]">
+<div class="w-[50px] h-[50px] rounded-[14px] bg-[#EEF3FF] flex items-center justify-center shrink-0">
+<span class="font-fraunces text-[18px] text-[#123FA8]">PS</span>
+</div>
+<div>
+<h3 class="font-fraunces text-[20px] text-[#0E1A35] leading-snug">Branch Sales Executive</h3>
+<p class="text-[14px] text-[#0E1A35]/60">Private sector bank • On site</p>
+</div>
+</div>
+<div class="hidden lg:block w-px h-10 bg-[#0E1A35]/10"></div>
+<div class="grid grid-cols-3 gap-4 lg:w-[32%]">
+<div>
+<span class="block text-[12px] text-[#0E1A35]/45">Location</span>
+<span class="text-[14px] font-semibold text-[#0E1A35]">Udaipur</span>
+</div>
+<div>
+<span class="block text-[12px] text-[#0E1A35]/45">Experience</span>
+<span class="text-[14px] font-semibold text-[#0E1A35]">0–1 year</span>
+</div>
+<div>
+<span class="block text-[12px] text-[#0E1A35]/45">CTC</span>
+<span class="text-[14px] font-semibold text-[#0E1A35]">₹2.4–3.2 LPA</span>
+</div>
+</div>
+<div class="flex items-center gap-4 lg:justify-end">
+<button aria-label="Bookmark job" class="bookmark-btn w-10 h-10 rounded-full border border-[#0E1A35]/15 flex items-center justify-center text-[#0E1A35]/60 hover:border-[#1D63EB] hover:text-[#1D63EB] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+<a class="text-[14px] font-semibold text-[#0E1A35] hover:text-primary transition-colors" href="#">View details</a>
+<a class="bg-primary text-white text-[14px] font-semibold px-5 py-2.5 rounded-full hover:bg-[#123FA8] transition-colors" href="#">Apply</a>
+</div>
+</div>
+<!-- Row 5 -->
+<div class="job-row min-h-[92px] py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4" data-category="insurance" style="padding-left: 20px; padding-right: 20px;">
+<div class="flex items-center gap-4 lg:w-[40%]">
+<div class="w-[50px] h-[50px] rounded-[14px] bg-[#EEF3FF] flex items-center justify-center shrink-0">
+<span class="font-fraunces text-[18px] text-[#123FA8]">GI</span>
+</div>
+<div>
+<h3 class="font-fraunces text-[20px] text-[#0E1A35] leading-snug">Insurance Advisor, Health &amp; Life</h3>
+<p class="text-[14px] text-[#0E1A35]/60">General insurance company • Hybrid</p>
+</div>
+</div>
+<div class="hidden lg:block w-px h-10 bg-[#0E1A35]/10"></div>
+<div class="grid grid-cols-3 gap-4 lg:w-[32%]">
+<div>
+<span class="block text-[12px] text-[#0E1A35]/45">Location</span>
+<span class="text-[14px] font-semibold text-[#0E1A35]">Kota</span>
+</div>
+<div>
+<span class="block text-[12px] text-[#0E1A35]/45">Experience</span>
+<span class="text-[14px] font-semibold text-[#0E1A35]">0–2 years</span>
+</div>
+<div>
+<span class="block text-[12px] text-[#0E1A35]/45">CTC</span>
+<span class="text-[14px] font-semibold text-[#0E1A35]">₹2.6–3.8 LPA</span>
+</div>
+</div>
+<div class="flex items-center gap-4 lg:justify-end">
+<button aria-label="Bookmark job" class="bookmark-btn w-10 h-10 rounded-full border border-[#0E1A35]/15 flex items-center justify-center text-[#0E1A35]/60 hover:border-[#1D63EB] hover:text-[#1D63EB] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+<a class="text-[14px] font-semibold text-[#0E1A35] hover:text-primary transition-colors" href="#">View details</a>
+<a class="bg-primary text-white text-[14px] font-semibold px-5 py-2.5 rounded-full hover:bg-[#123FA8] transition-colors" href="#">Apply</a>
+</div>
+</div>
+<!-- Row 6 -->
+<div class="job-row min-h-[92px] py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4" data-category="accounts" style="padding-left: 20px; padding-right: 20px;">
+<div class="flex items-center gap-4 lg:w-[40%]">
+<div class="w-[50px] h-[50px] rounded-[14px] bg-[#EEF3FF] flex items-center justify-center shrink-0">
+<span class="font-fraunces text-[18px] text-[#123FA8]">CA</span>
+</div>
+<div>
+<h3 class="font-fraunces text-[20px] text-[#0E1A35] leading-snug">Accounts &amp; GST Associate</h3>
+<p class="text-[14px] text-[#0E1A35]/60">Chartered accountancy firm • On site</p>
+</div>
+</div>
+<div class="hidden lg:block w-px h-10 bg-[#0E1A35]/10"></div>
+<div class="grid grid-cols-3 gap-4 lg:w-[32%]">
+<div>
+<span class="block text-[12px] text-[#0E1A35]/45">Location</span>
+<span class="text-[14px] font-semibold text-[#0E1A35]">Jaipur</span>
+</div>
+<div>
+<span class="block text-[12px] text-[#0E1A35]/45">Experience</span>
+<span class="text-[14px] font-semibold text-[#0E1A35]">1–3 years</span>
+</div>
+<div>
+<span class="block text-[12px] text-[#0E1A35]/45">CTC</span>
+<span class="text-[14px] font-semibold text-[#0E1A35]">₹2.8–4 LPA</span>
+</div>
+</div>
+<div class="flex items-center gap-4 lg:justify-end">
+<button aria-label="Bookmark job" class="bookmark-btn w-10 h-10 rounded-full border border-[#0E1A35]/15 flex items-center justify-center text-[#0E1A35]/60 hover:border-[#1D63EB] hover:text-[#1D63EB] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+<a class="text-[14px] font-semibold text-[#0E1A35] hover:text-primary transition-colors" href="#">View details</a>
+<a class="bg-primary text-white text-[14px] font-semibold px-5 py-2.5 rounded-full hover:bg-[#123FA8] transition-colors" href="#">Apply</a>
+</div>
+</div>
+</div>
+<!-- Centred Below: Outlined Pill -->
+<div class="mt-12 flex justify-center">
+<a class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border-2 border-[#0E1A35] text-[#0E1A35] text-[15px] font-semibold hover:bg-[#0E1A35] hover:text-white transition-colors" href="#">
+<span>Browse all jobs</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- 4. POPULAR CATEGORIES -->
+<section class="w-full bg-[#EEF3FF] py-[112px]" id="categories">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-[100px] grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Left Third -->
+<div class="lg:col-span-4">
+<h2 class="font-fraunces text-[40px] lg:text-[48px] leading-[1.1] text-[#0E1A35] mb-5">
+          Popular<br/>categories
+        </h2>
+<p class="text-[18px] leading-[1.6] text-[#0E1A35]/65">
+          Start from the kind of work you know. Each category groups the roles employers hire for most often.
+        </p>
+</div>
+<!-- Right Two Thirds: 2-column by 4-row grid -->
+<div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-x-8">
+<!-- 1 -->
+<a class="group py-6 border-b border-[#0E1A35]/10 flex items-start justify-between gap-4" href="#" style="border-top: 1px solid rgba(14, 26, 53, 0.1);">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-[#1E60D5] text-[32px] shrink-0" style="font-variation-settings: 'wght' 300;">account_balance</span>
+<div>
+<h3 class="font-fraunces text-[21px] text-[#0E1A35] group-hover:text-primary transition-colors">Banking &amp; lending</h3>
+<p class="text-[15px] text-[#0E1A35]/60 mt-1">Branch banking, credit, loan processing, collections</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#0E1A35]/40 group-hover:text-primary text-[20px] shrink-0 mt-1">north_east</span>
+</a>
+<!-- 2 -->
+<a class="group py-6 border-b border-[#0E1A35]/10 flex items-start justify-between gap-4" href="#" style="border-top: 1px solid rgba(14, 26, 53, 0.1);">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-[#1E60D5] text-[32px] shrink-0" style="font-variation-settings: 'wght' 300;">trending_up</span>
+<div>
+<h3 class="font-fraunces text-[21px] text-[#0E1A35] group-hover:text-primary transition-colors">Stock broking &amp; wealth</h3>
+<p class="text-[15px] text-[#0E1A35]/60 mt-1">Dealing, research, relationship management, mutual funds</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#0E1A35]/40 group-hover:text-primary text-[20px] shrink-0 mt-1">north_east</span>
+</a>
+<!-- 3 -->
+<a class="group py-6 border-b border-[#0E1A35]/10 flex items-start justify-between gap-4" href="#">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-[#1E60D5] text-[32px] shrink-0" style="font-variation-settings: 'wght' 300;">verified_user</span>
+<div>
+<h3 class="font-fraunces text-[21px] text-[#0E1A35] group-hover:text-primary transition-colors">Insurance</h3>
+<p class="text-[15px] text-[#0E1A35]/60 mt-1">Health, life and general insurance advisors, claims, underwriting</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#0E1A35]/40 group-hover:text-primary text-[20px] shrink-0 mt-1">north_east</span>
+</a>
+<!-- 4 -->
+<a class="group py-6 border-b border-[#0E1A35]/10 flex items-start justify-between gap-4" href="#">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-[#1E60D5] text-[32px] shrink-0" style="font-variation-settings: 'wght' 300;">receipt_long</span>
+<div>
+<h3 class="font-fraunces text-[21px] text-[#0E1A35] group-hover:text-primary transition-colors">Accounts &amp; taxation</h3>
+<p class="text-[15px] text-[#0E1A35]/60 mt-1">Bookkeeping, GST and TDS filing, audit assistance</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#0E1A35]/40 group-hover:text-primary text-[20px] shrink-0 mt-1">north_east</span>
+</a>
+<!-- 5 -->
+<a class="group py-6 border-b border-[#0E1A35]/10 flex items-start justify-between gap-4" href="#">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-[#1E60D5] text-[32px] shrink-0" style="font-variation-settings: 'wght' 300;">handshake</span>
+<div>
+<h3 class="font-fraunces text-[21px] text-[#0E1A35] group-hover:text-primary transition-colors">Sales &amp; business development</h3>
+<p class="text-[15px] text-[#0E1A35]/60 mt-1">Field sales, channel partners, inside sales</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#0E1A35]/40 group-hover:text-primary text-[20px] shrink-0 mt-1">north_east</span>
+</a>
+<!-- 6 -->
+<a class="group py-6 border-b border-[#0E1A35]/10 flex items-start justify-between gap-4" href="#">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-[#1E60D5] text-[32px] shrink-0" style="font-variation-settings: 'wght' 300;">headset_mic</span>
+<div>
+<h3 class="font-fraunces text-[21px] text-[#0E1A35] group-hover:text-primary transition-colors">Customer support</h3>
+<p class="text-[15px] text-[#0E1A35]/60 mt-1">Contact centre, back office, client onboarding and KYC</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#0E1A35]/40 group-hover:text-primary text-[20px] shrink-0 mt-1">north_east</span>
+</a>
+<!-- 7 -->
+<a class="group py-6 border-b border-[#0E1A35]/10 md:border-b-0 flex items-start justify-between gap-4" href="#" style="border-bottom: 1px solid rgba(14, 26, 53, 0.1);">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-[#1E60D5] text-[32px] shrink-0" style="font-variation-settings: 'wght' 300;">database</span>
+<div>
+<h3 class="font-fraunces text-[21px] text-[#0E1A35] group-hover:text-primary transition-colors">Data &amp; operations</h3>
+<p class="text-[15px] text-[#0E1A35]/60 mt-1">MIS, reporting, data entry, process operations</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#0E1A35]/40 group-hover:text-primary text-[20px] shrink-0 mt-1">north_east</span>
+</a>
+<!-- 8 -->
+<a class="group py-6 flex items-start justify-between gap-4" href="#" style="border-bottom: 1px solid rgba(14, 26, 53, 0.1);">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-[#1E60D5] text-[32px] shrink-0" style="font-variation-settings: 'wght' 300;">school</span>
+<div>
+<h3 class="font-fraunces text-[21px] text-[#0E1A35] group-hover:text-primary transition-colors">Training &amp; education</h3>
+<p class="text-[15px] text-[#0E1A35]/60 mt-1">Trainers, counsellors, academic coordinators</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#0E1A35]/40 group-hover:text-primary text-[20px] shrink-0 mt-1">north_east</span>
+</a>
+</div>
+</div>
+</section>
+<!-- 5. HOW IT WORKS -->
+<section class="w-full bg-white py-[112px]" id="how-it-works">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-[100px]">
+<!-- Header Row -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+<h2 class="font-fraunces text-[40px] lg:text-[52px] leading-[1.1] text-[#0E1A35]">How it works</h2>
+<p class="text-[18px] leading-[1.6] text-[#0E1A35]/65" style="max-width: 500px; width: 100%;">
+          Four steps from your first visit to your first interview call.
+        </p>
+</div>
+<!-- Four Equal Columns -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+<!-- Step 1 -->
+<div>
+<div class="flex items-center mb-6">
+<div class="w-14 h-14 rounded-full bg-[#0E1A35] flex items-center justify-center shrink-0">
+<span class="font-fraunces text-[22px] text-[#F2D49A]">1</span>
+</div>
+<div class="hidden lg:block h-px bg-[#D99A2B] flex-1 ml-4"></div>
+</div>
+<h3 class="font-fraunces text-[22px] text-[#0E1A35] mb-2.5">Create your profile</h3>
+<p class="text-[15px] leading-[1.6] text-[#0E1A35]/65">
+            Add your education, skills, certifications and the kind of role you want. It takes a few minutes and you only do it once.
+          </p>
+</div>
+<!-- Step 2 -->
+<div>
+<div class="flex items-center mb-6">
+<div class="w-14 h-14 rounded-full bg-[#0E1A35] flex items-center justify-center shrink-0">
+<span class="font-fraunces text-[22px] text-[#F2D49A]">2</span>
+</div>
+<div class="hidden lg:block h-px bg-[#D99A2B] flex-1 ml-4"></div>
+</div>
+<h3 class="font-fraunces text-[22px] text-[#0E1A35] mb-2.5">Discover opportunities</h3>
+<p class="text-[15px] leading-[1.6] text-[#0E1A35]/65">
+            Search by job title, skill or city. Every listing shows the CTC and experience it asks for, so you can shortlist quickly.
+          </p>
+</div>
+<!-- Step 3 -->
+<div>
+<div class="flex items-center mb-6">
+<div class="w-14 h-14 rounded-full bg-[#0E1A35] flex items-center justify-center shrink-0">
+<span class="font-fraunces text-[22px] text-[#F2D49A]">3</span>
+</div>
+<div class="hidden lg:block h-px bg-[#D99A2B] flex-1 ml-4"></div>
+</div>
+<h3 class="font-fraunces text-[22px] text-[#0E1A35] mb-2.5">Apply for jobs</h3>
+<p class="text-[15px] leading-[1.6] text-[#0E1A35]/65">
+            Apply with the profile you already built. Add a short note for the employer when a role needs one.
+          </p>
+</div>
+<!-- Step 4 -->
+<div>
+<div class="flex items-center mb-6">
+<div class="w-14 h-14 rounded-full bg-[#0E1A35] flex items-center justify-center shrink-0">
+<span class="font-fraunces text-[22px] text-[#F2D49A]">4</span>
+</div>
+<div class="hidden lg:block h-px bg-[#D99A2B] flex-1 ml-4"></div></div>
+<h3 class="font-fraunces text-[22px] text-[#0E1A35] mb-2.5">Track applications</h3>
+<p class="text-[15px] leading-[1.6] text-[#0E1A35]/65">
+            See each application move from applied to viewed, shortlisted and interview, all in one list.
+          </p>
+</div>
+</div>
+<!-- Callout Panel -->
+<div class="w-full bg-[#EEF3FF] rounded-[28px] p-8 lg:px-10 lg:py-0 lg:h-[150px] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+<div>
+<h3 class="font-fraunces text-[26px] lg:text-[30px] text-[#0E1A35] leading-tight">Your profile is the first step.</h3>
+<p class="text-[16px] text-[#0E1A35]/65 mt-1">Set it up once and use it for every application.</p>
+</div>
+<a class="bg-primary text-white font-semibold text-[15px] pl-6 pr-2 py-2 rounded-full inline-flex items-center justify-between gap-4 hover:bg-[#123FA8] transition-colors shrink-0 self-start lg:self-auto" href="#">
+<span>Create your profile</span>
+<span class="w-10 h-10 rounded-full bg-white text-[#0E1A35] flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</span>
+</a>
+</div>
+</div>
+</section>
+<!-- 6. FOOTER -->
+<footer class="w-full bg-[#0E1A35] pt-[80px] pb-10 text-white" id="footer">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-[100px]">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+<!-- Column 1 -->
+<div class="lg:col-span-5">
+<div class="flex items-center gap-3 mb-5">
+<div class="w-12 h-12 rounded-full bg-white flex flex-col items-center justify-center shrink-0"><svg aria-label="SAFE" class="h-[30px] w-auto" role="img" viewbox="0 0 582 628" xmlns="http://www.w3.org/2000/svg"><path d="M2 315 L536 2 L504 182 L291 308 C225 284 120 280 2 315 Z" fill="#3A86AD"></path><path d="M52 475 L298 332 C395 350 436 430 431 525 C335 442 190 440 52 475 Z" fill="#3A86AD"></path><path d="M320 316 L500 208 L446 461 C430 385 392 338 320 316 Z" fill="#155892"></path><path d="M523 200 L580 167 L493 627 C485 598 470 570 449 547 Z" fill="#3A86AD"></path><text fill="#155892" font-family="Plus Jakarta Sans, sans-serif" font-size="108" font-style="italic" font-weight="600" textlength="290" x="92" y="601">SAFE</text></svg></div>
+<span class="h-6 w-px bg-white/20"></span>
+<span class="font-fraunces text-[22px] leading-none">
+<span class="text-white">Jobs</span><span class="text-[#F2D49A]">360</span>
+</span>
+</div>
+<p class="text-[15px] leading-[1.6] text-white/70 max-w-[380px]">
+            SafeJobs360 is the careers platform of Sodhani Academy of Fintech Enablers Ltd., connecting job seekers with roles in banking, broking, insurance and accounts.
+          </p>
+</div>
+<!-- Column 2: Explore -->
+<div class="lg:col-span-2">
+<h4 class="font-fraunces text-[16px] text-[#F2D49A] mb-4">Explore</h4>
+<ul class="space-y-3 text-[14px] text-white/75">
+<li><a class="hover:text-white transition-colors" href="#">Home</a></li>
+<li><a class="hover:text-white transition-colors" href="#featured">Find Jobs</a></li>
+<li><a class="hover:text-white transition-colors" href="#how-it-works">About Us</a></li>
+<li><a class="hover:text-white transition-colors" href="#footer">Contact</a></li>
+</ul>
+</div>
+<!-- Column 3: Job seekers -->
+<div class="lg:col-span-2">
+<h4 class="font-fraunces text-[16px] text-[#F2D49A] mb-4">Job seekers</h4>
+<ul class="space-y-3 text-[14px] text-white/75">
+<li><a class="hover:text-white transition-colors" href="#">Create your profile</a></li>
+<li><a class="hover:text-white transition-colors" href="#categories">Browse categories</a></li>
+<li><a class="hover:text-white transition-colors" href="#featured">Featured openings</a></li>
+</ul>
+</div>
+<!-- Column 4: Contact -->
+<div class="lg:col-span-3">
+<h4 class="font-fraunces text-[16px] text-[#F2D49A] mb-4">Contact</h4>
+<ul class="space-y-3 text-[14px] text-white/75">
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[16px] text-[#F2D49A]" style="color: rgba(255, 255, 255, 0.5);">mail</span>
+<a class="hover:text-white transition-colors" href="mailto:info@safefintech.in">info@safefintech.in</a>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[16px] text-[#F2D49A]" style="color: rgba(255, 255, 255, 0.5);">call</span>
+<a class="hover:text-white transition-colors" href="tel:+919251667818">+91 92516 67818</a>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[16px] text-[#F2D49A]" style="color: rgba(255, 255, 255, 0.5);">call</span>
+<a class="hover:text-white transition-colors" href="tel:+919057090999">+91 90570 90999</a>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[16px] text-[#F2D49A]" style="color: rgba(255, 255, 255, 0.5);">language</span>
+<a class="hover:text-white transition-colors" href="https://safefintech.in" rel="noopener noreferrer" target="_blank">safefintech.in</a>
+</li>
+</ul>
+</div>
+</div>
+<!-- Bottom Bar -->
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-white/60">
+<span>© 2026 Sodhani Academy of Fintech Enablers Ltd.</span>
+<div class="flex items-center gap-6">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Terms &amp; Conditions</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Fixed 56px Round Navy Chat Button -->
+<button aria-label="Open chat" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#0E1A35] text-white shadow-lg flex items-center justify-center hover:bg-[#123FA8] transition-colors" type="button">
+<span class="material-symbols-outlined text-[24px]">chat_bubble_outline</span>
+</button>
+<script>
+    // Filter tabs interaction
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const jobRows = document.querySelectorAll('.job-row');
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => {
+          t.classList.remove('bg-[#0E1A35]', 'text-white');
+          t.classList.add('text-[#0E1A35]/65');
+        });
+        tab.classList.add('bg-[#0E1A35]', 'text-white');
+        tab.classList.remove('text-[#0E1A35]/65');
+
+        const filter = tab.getAttribute('data-filter');
+        jobRows.forEach(row => {
+          if (filter === 'all' || row.getAttribute('data-category') === filter) {
+            row.style.display = '';
+          } else {
+            row.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Bookmark toggle interaction
+    document.querySelectorAll('.bookmark-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+        if (isFilled) {
+          icon.style.fontVariationSettings = "'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24";
+          btn.classList.remove('border-[#1D63EB]', 'text-[#1D63EB]');
+        } else {
+          icon.style.fontVariationSettings = "'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24";
+          btn.classList.add('border-[#1D63EB]', 'text-[#1D63EB]');
+        }
+      });
+    });
+  </script>
+</body></html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeJobs360 - Saved Jobs</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1D63EB",
+            "background-light": "#f6f6f8",
+            "background-dark": "#101622",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --ink: #0E1A35;
+      --brand-blue: #1D63EB;
+      --royal: #123FA8;
+      --icon-blue: #1E60D5;
+      --ice: #EEF3FF;
+      --ice-line: #DCE5F7;
+      --gold: #D99A2B;
+      --gold-light: #F2D49A;
+      --ivory: #FBF7EF;
+      --sand: #F3ECDF;
+      --white: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background-color: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-fraunces {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+
+    .material-symbols-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+
+    .text-ink { color: var(--ink); }
+    .text-ink-65 { color: rgba(14, 26, 53, 0.65); }
+    .text-ink-60 { color: rgba(14, 26, 53, 0.60); }
+    .bg-ink { background-color: var(--ink); }
+    .bg-ice { background-color: var(--ice); }
+    .bg-ivory { background-color: var(--ivory); }
+    .bg-sand { background-color: var(--sand); }
+    .bg-brand-blue { background-color: var(--brand-blue); }
+    .text-brand-blue { color: var(--brand-blue); }
+    .text-icon-blue { color: var(--icon-blue); }
+    .text-royal { color: var(--royal); }
+    .bg-royal { background-color: var(--royal); }
+    .bg-gold { background-color: var(--gold); }
+    .text-gold-light { color: var(--gold-light); }
+    .border-ice-line { border-color: var(--ice-line); }
+    .border-ink-10 { border-color: rgba(14, 26, 53, 0.10); }
+    .border-ink-15 { border-color: rgba(14, 26, 53, 0.15); }
+    .divide-ink-10 > :not([hidden]) ~ :not([hidden]) {
+      border-color: rgba(14, 26, 53, 0.10);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-ink">
+<div class="flex min-h-screen w-full lg:bg-[linear-gradient(to_right,#0E1A35_248px,#FFFFFF_248px)]">
+<!-- Mobile Backdrop -->
+<div aria-hidden="true" class="fixed inset-0 z-40 hidden bg-black/40 lg:hidden" id="sidebar-backdrop"></div>
+<!-- Left Sidebar -->
+<aside class="fixed inset-y-0 left-0 z-50 flex w-[248px] shrink-0 -translate-x-full flex-col justify-between bg-ink px-4 py-6 transition-transform duration-200 lg:top-0 lg:h-screen lg:translate-x-0" id="sidebar" style="max-height: 100vh;">
+<div class="flex flex-col">
+<!-- Brand Header -->
+<div class="flex items-center justify-between px-2">
+<a class="flex items-center gap-3 focus:outline-none" href="#">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white">
+<svg aria-label="SAFE" class="h-[30px] w-auto" role="img" viewbox="0 0 582 628" xmlns="http://www.w3.org/2000/svg">
+<path d="M2 315 L536 2 L504 182 L291 308 C225 284 120 280 2 315 Z" fill="#3A86AD"></path>
+<path d="M52 475 L298 332 C395 350 436 430 431 525 C335 442 190 440 52 475 Z" fill="#3A86AD"></path>
+<path d="M320 316 L500 208 L446 461 C430 385 392 338 320 316 Z" fill="#155892"></path>
+<path d="M523 200 L580 167 L493 627 C485 598 470 570 449 547 Z" fill="#3A86AD"></path>
+<text fill="#155892" font-family="Plus Jakarta Sans, sans-serif" font-size="108" font-style="italic" font-weight="600" textlength="290" x="92" y="601">SAFE</text>
+</svg>
+</div>
+<span aria-hidden="true" class="h-6 w-px bg-white/20"></span>
+<span class="font-fraunces text-[22px] leading-none text-white">Jobs<span class="text-gold-light">360</span></span>
+</a>
+<button aria-label="Close menu" class="flex h-9 w-9 items-center justify-center rounded-full text-white/75 hover:bg-white/10 lg:hidden" id="sidebar-close" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Navigation -->
+<nav aria-label="Main Navigation" class="mt-10 flex flex-col gap-1">
+<a class="flex h-[46px] items-center gap-3 rounded-full px-4 text-[14px] font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+<span>Dashboard</span>
+</a>
+<a class="flex h-[46px] items-center gap-3 rounded-full px-4 text-[14px] font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[20px]">search</span>
+<span>Browse Jobs</span>
+</a>
+<a class="flex h-[46px] items-center gap-3 rounded-full px-4 text-[14px] font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span>My Applications</span>
+</a>
+<a class="flex h-[46px] items-center gap-3 rounded-full bg-white px-4 text-[14px] font-semibold text-ink" href="#">
+<span class="material-symbols-outlined text-[20px] text-brand-blue">bookmark</span>
+<span>Saved Jobs</span>
+</a>
+<a class="flex h-[46px] items-center gap-3 rounded-full px-4 text-[14px] font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span>My Profile</span>
+</a>
+<a class="flex h-[46px] items-center gap-3 rounded-full px-4 text-[14px] font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Account Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Logout -->
+<div class="border-t border-white/10 pt-3">
+<a class="flex h-[46px] items-center gap-3 rounded-full px-4 text-[14px] font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Right Content Shell -->
+<div class="flex min-w-0 flex-1 flex-col lg:ml-[248px]">
+<!-- Top Bar -->
+<header class="flex h-20 w-full items-center justify-between border-b border-ice-line bg-ice px-5 sm:px-8">
+<div class="flex items-center gap-3.5">
+<button aria-label="Open menu" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-white lg:hidden" id="sidebar-open" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+<div>
+<h1 class="font-fraunces text-[22px] leading-tight text-ink sm:text-[26px]">Welcome back, Rahul!</h1>
+<p class="mt-0.5 hidden text-[13px] text-ink-60 sm:block">Tuesday, 22 December 2026</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<!-- Notification Button -->
+<button aria-label="Notifications" class="relative flex h-11 w-11 items-center justify-center rounded-full border border-ink-10 bg-white text-ink transition-colors hover:bg-white/80" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span aria-hidden="true" class="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-gold"></span>
+</button>
+<!-- Profile Dropdown -->
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="true" class="flex items-center gap-2.5 rounded-full border border-ink-10 bg-white p-1 sm:pr-3.5" id="profile-menu-btn" type="button">
+<img alt="Rahul Mehta" class="h-9 w-9 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB_HMCViUyw1Vo2UUgvI4sY09MoxEVhmICPuNOkwV3z74xoAIA79-f2AZ9LjR9HwvOv8yvE9RZaZje10G5UGeb-fKISzLCRCOGbInBUpNVdr2AAlqap1lJYdxkL6nyaSlHw_aFuOx7t99PwhQU7IwX5HVxPqOgAkadwd1BaKaWoJGrHoANgzw6tMTgI2_Om3HRLtg8-iHLkEeZAjHppSvPKPDj9ob5vw6gZNszBCHgPGVcc9m--JCiGZ-S4B6SLHE"/>
+<span class="hidden text-[14px] font-semibold text-ink sm:inline">Rahul Mehta</span>
+<span class="material-symbols-outlined hidden text-[18px] text-ink-60 sm:inline">keyboard_arrow_down</span>
+</button>
+<div class="absolute right-0 z-30 mt-2 hidden w-48 rounded-2xl border border-ink-10 bg-white py-1.5" id="profile-dropdown" role="menu">
+<a class="block px-4 py-2 text-[14px] font-medium text-ink hover:bg-ice" href="#" role="menuitem">My Profile</a>
+<a class="block px-4 py-2 text-[14px] font-medium text-ink hover:bg-ice" href="#" role="menuitem">Account Settings</a>
+<div class="my-1 border-t border-ink-10"></div>
+<a class="block px-4 py-2 text-[14px] font-medium text-ink hover:bg-ice" href="#" role="menuitem">Logout</a>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex flex-1 flex-col gap-10 bg-white px-5 py-8 sm:px-8"><div class="space-y-8">
+<!-- A. HEADING ROW -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div>
+<h2 class="font-fraunces text-[34px] font-semibold leading-tight text-[#0E1A35]">Saved Jobs</h2>
+<p class="mt-1 text-[15px] text-[#0E1A35]/65">Your shortlisted opportunities, all in one place.</p>
+</div>
+<div class="inline-flex items-baseline gap-2.5 self-start rounded-[20px] bg-[#EFF4FC] px-[22px] py-[14px] sm:self-auto">
+<span class="font-fraunces text-[32px] font-semibold leading-none text-[#0E1A35]" id="saved-jobs-count">6</span>
+<span class="text-[14px] font-semibold text-[#0E1A35]/65">saved jobs</span>
+</div>
+</div>
+<!-- B. SEARCH AND FILTERS -->
+<section aria-label="Search and Filters" class="rounded-[20px] bg-[#EFF4FC] p-4">
+<div class="min-[1200px]:flex min-[1200px]:items-center min-[1200px]:gap-[10px]">
+<div class="relative mb-2.5 w-full min-[1200px]:mb-0 min-[1200px]:flex-1">
+<span class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] text-[#0E1A35]/60">search</span>
+<input aria-label="Search saved jobs" class="h-12 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white pl-11 pr-4 text-[14px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:outline-none" placeholder="Search saved jobs" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-[10px] md:grid-cols-4 min-[1200px]:contents">
+<button class="flex h-12 items-center justify-between gap-2 whitespace-nowrap rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[13px] font-medium text-[#0E1A35] sm:text-[14px] min-[1200px]:w-[142px]" type="button">
+<span>Job Category</span>
+<span class="material-symbols-outlined text-[18px] text-[#0E1A35]/60">expand_more</span>
+</button>
+<button class="flex h-12 items-center justify-between gap-2 whitespace-nowrap rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[13px] font-medium text-[#0E1A35] sm:text-[14px] min-[1200px]:w-[116px]" type="button">
+<span>Location</span>
+<span class="material-symbols-outlined text-[18px] text-[#0E1A35]/60">expand_more</span>
+</button>
+<button class="flex h-12 items-center justify-between gap-2 whitespace-nowrap rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[13px] font-medium text-[#0E1A35] sm:text-[14px] min-[1200px]:w-[124px]" type="button">
+<span>Experience</span>
+<span class="material-symbols-outlined text-[18px] text-[#0E1A35]/60">expand_more</span>
+</button>
+<button aria-label="Sort by date saved" class="flex h-12 items-center justify-between gap-2 whitespace-nowrap rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[13px] font-medium text-[#0E1A35] sm:text-[14px] min-[1200px]:w-[196px]" type="button">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-[#0E1A35]/60">sort</span>
+<span>Date saved: newest</span>
+</span>
+<span class="material-symbols-outlined text-[18px] text-[#0E1A35]/60">expand_more</span>
+</button>
+</div>
+</div>
+</section>
+<!-- C. SAVED JOBS LIST -->
+<section aria-label="Saved Jobs List">
+<div class="divide-y divide-[#0E1A35]/10 border-b border-[#0E1A35]/10" id="saved-jobs-list">
+<!-- Job 1 -->
+<div class="flex flex-col gap-4 py-[26px] min-[1200px]:grid min-[1200px]:grid-cols-[60px_minmax(0,1fr)_196px] min-[1200px]:items-stretch min-[1200px]:gap-5">
+<div class="flex items-start gap-4 min-[1200px]:contents">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[16px] bg-[#EFF4FC] font-fraunces text-[20px] font-semibold text-[#123FA8] sm:h-[60px] sm:w-[60px]">PS</div>
+<div class="min-w-0 flex-1">
+<h3 class="font-fraunces text-[21px] font-semibold leading-snug text-[#0E1A35]">Wealth Relationship Officer</h3>
+<p class="mt-0.5 text-[14px] font-semibold text-[#0E1A35]/65">Pinkcity Securities</p>
+<p class="mt-2 line-clamp-2 max-w-[560px] text-[14px] text-[#0E1A35]/65">Look after 150 investor accounts and help families choose mutual funds, bonds and insurance.</p>
+<div class="mt-3 flex flex-wrap items-center gap-x-[18px] gap-y-2 text-[13px] text-[#0E1A35]/65">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">location_on</span><span>Jaipur</span></span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">work</span><span>2–4 years</span></span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">schedule</span><span>Full-time</span></span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">bookmark</span><span>Saved 20 Dec 2026</span></span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between min-[1200px]:flex-col min-[1200px]:items-end min-[1200px]:justify-between min-[1200px]:text-right">
+<div class="font-fraunces whitespace-nowrap text-[20px] font-semibold text-[#0E1A35]">₹4.8–6.5 LPA</div>
+<div class="flex items-center gap-2.5">
+<button aria-label="Remove from Saved Jobs" class="remove-saved-job-btn flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35]/65 transition-colors hover:text-[#0E1A35]" title="Remove from Saved Jobs" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+<a class="inline-flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-[#1D63EB] px-6 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 sm:w-auto" href="#">Apply Now</a>
+</div>
+</div>
+</div>
+<!-- Job 2 -->
+<div class="flex flex-col gap-4 py-[26px] min-[1200px]:grid min-[1200px]:grid-cols-[60px_minmax(0,1fr)_196px] min-[1200px]:items-stretch min-[1200px]:gap-5">
+<div class="flex items-start gap-4 min-[1200px]:contents">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[16px] bg-[#EFF4FC] font-fraunces text-[20px] font-semibold text-[#123FA8] sm:h-[60px] sm:w-[60px]">DB</div>
+<div class="min-w-0 flex-1">
+<h3 class="font-fraunces text-[21px] font-semibold leading-snug text-[#0E1A35]">Equity Dealer, NISM Certified</h3>
+<p class="mt-0.5 text-[14px] font-semibold text-[#0E1A35]/65">Dhanvriksh Broking</p>
+<p class="mt-2 line-clamp-2 max-w-[560px] text-[14px] text-[#0E1A35]/65">Place equity and derivative orders for retail clients and share market updates through the day.</p>
+<div class="mt-3 flex flex-wrap items-center gap-x-[18px] gap-y-2 text-[13px] text-[#0E1A35]/65">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">location_on</span><span>Ahmedabad</span></span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">work</span><span>1–3 years</span></span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">schedule</span><span>Full-time</span></span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">bookmark</span><span>Saved 18 Dec 2026</span></span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between min-[1200px]:flex-col min-[1200px]:items-end min-[1200px]:justify-between min-[1200px]:text-right">
+<div class="font-fraunces whitespace-nowrap text-[20px] font-semibold text-[#0E1A35]">₹3.6–5 LPA</div>
+<div class="flex items-center gap-2.5">
+<button aria-label="Remove from Saved Jobs" class="remove-saved-job-btn flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35]/65 transition-colors hover:text-[#0E1A35]" title="Remove from Saved Jobs" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+<a class="inline-flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-[#1D63EB] px-6 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 sm:w-auto" href="#">Apply Now</a>
+</div>
+</div>
+</div>
+<!-- Job 3 -->
+<div class="flex flex-col gap-4 py-[26px] min-[1200px]:grid min-[1200px]:grid-cols-[60px_minmax(0,1fr)_196px] min-[1200px]:items-stretch min-[1200px]:gap-5">
+<div class="flex items-start gap-4 min-[1200px]:contents">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[16px] bg-[#EFF4FC] font-fraunces text-[20px] font-semibold text-[#123FA8] sm:h-[60px] sm:w-[60px]">AW</div>
+<div class="min-w-0 flex-1">
+<h3 class="font-fraunces text-[21px] font-semibold leading-snug text-[#0E1A35]">Priority Banking Manager</h3>
+<p class="mt-0.5 text-[14px] font-semibold text-[#0E1A35]/65">Aravali Wealth Partners</p>
+<p class="mt-2 line-clamp-2 max-w-[560px] text-[14px] text-[#0E1A35]/65">Manage high-value customers, review their portfolios each quarter and bring in new deposits.</p>
+<div class="mt-3 flex flex-wrap items-center gap-x-[18px] gap-y-2 text-[13px] text-[#0E1A35]/65">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">location_on</span><span>Gurugram</span></span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">work</span><span>3–5 years</span></span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">schedule</span><span>Full-time</span></span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">bookmark</span><span>Saved 16 Dec 2026</span></span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between min-[1200px]:flex-col min-[1200px]:items-end min-[1200px]:justify-between min-[1200px]:text-right">
+<div class="font-fraunces whitespace-nowrap text-[20px] font-semibold text-[#0E1A35]">₹7–9.5 LPA</div>
+<div class="flex items-center gap-2.5">
+<button aria-label="Remove from Saved Jobs" class="remove-saved-job-btn flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35]/65 transition-colors hover:text-[#0E1A35]" title="Remove from Saved Jobs" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+<a class="inline-flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-[#1D63EB] px-6 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 sm:w-auto" href="#">Apply Now</a>
+</div>
+</div>
+</div>
+<!-- Job 4 -->
+<div class="flex flex-col gap-4 py-[26px] min-[1200px]:grid min-[1200px]:grid-cols-[60px_minmax(0,1fr)_196px] min-[1200px]:items-stretch min-[1200px]:gap-5">
+<div class="flex items-start gap-4 min-[1200px]:contents">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[16px] bg-[#EFF4FC] font-fraunces text-[20px] font-semibold text-[#123FA8] sm:h-[60px] sm:w-[60px]">SP</div>
+<div class="min-w-0 flex-1">
+<h3 class="font-fraunces text-[21px] font-semibold leading-snug text-[#0E1A35]">KYC Operations Analyst</h3>
+<p class="mt-0.5 text-[14px] font-semibold text-[#0E1A35]/65">Sahyadri Payments</p>
+<p class="mt-2 line-clamp-2 max-w-[560px] text-[14px] text-[#0E1A35]/65">Check customer documents, clear flagged accounts and keep records ready for RBI audits.</p>
+<div class="mt-3 flex flex-wrap items-center gap-x-[18px] gap-y-2 text-[13px] text-[#0E1A35]/65">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">location_on</span><span>Pune</span></span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">work</span><span>1–3 years</span></span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">schedule</span><span>Contract, 12 months</span></span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">bookmark</span><span>Saved 12 Dec 2026</span></span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between min-[1200px]:flex-col min-[1200px]:items-end min-[1200px]:justify-between min-[1200px]:text-right">
+<div class="font-fraunces whitespace-nowrap text-[20px] font-semibold text-[#0E1A35]">₹3.8–5.2 LPA</div>
+<div class="flex items-center gap-2.5">
+<button aria-label="Remove from Saved Jobs" class="remove-saved-job-btn flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35]/65 transition-colors hover:text-[#0E1A35]" title="Remove from Saved Jobs" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+<a class="inline-flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-[#1D63EB] px-6 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 sm:w-auto" href="#">Apply Now</a>
+</div>
+</div>
+</div>
+<!-- Job 5 -->
+<div class="flex flex-col gap-4 py-[26px] min-[1200px]:grid min-[1200px]:grid-cols-[60px_minmax(0,1fr)_196px] min-[1200px]:items-stretch min-[1200px]:gap-5">
+<div class="flex items-start gap-4 min-[1200px]:contents">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[16px] bg-[#EFF4FC] font-fraunces text-[20px] font-semibold text-[#123FA8] sm:h-[60px] sm:w-[60px]">GH</div>
+<div class="min-w-0 flex-1">
+<h3 class="font-fraunces text-[21px] font-semibold leading-snug text-[#0E1A35]">Home Loan Credit Officer</h3>
+<p class="mt-0.5 text-[14px] font-semibold text-[#0E1A35]/65">Gharonda Housing Finance</p>
+<p class="mt-2 line-clamp-2 max-w-[560px] text-[14px] text-[#0E1A35]/65">Assess home loan files, visit applicants and prepare credit notes for branch approval.</p>
+<div class="mt-3 flex flex-wrap items-center gap-x-[18px] gap-y-2 text-[13px] text-[#0E1A35]/65">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">location_on</span><span>Indore</span></span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">work</span><span>2–4 years</span></span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">schedule</span><span>Full-time</span></span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">bookmark</span><span>Saved 9 Dec 2026</span></span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between min-[1200px]:flex-col min-[1200px]:items-end min-[1200px]:justify-between min-[1200px]:text-right">
+<div class="font-fraunces whitespace-nowrap text-[20px] font-semibold text-[#0E1A35]">₹4.5–6 LPA</div>
+<div class="flex items-center gap-2.5">
+<button aria-label="Remove from Saved Jobs" class="remove-saved-job-btn flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35]/65 transition-colors hover:text-[#0E1A35]" title="Remove from Saved Jobs" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+<a class="inline-flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-[#1D63EB] px-6 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 sm:w-auto" href="#">Apply Now</a>
+</div>
+</div>
+</div>
+<!-- Job 6 -->
+<div class="flex flex-col gap-4 py-[26px] min-[1200px]:grid min-[1200px]:grid-cols-[60px_minmax(0,1fr)_196px] min-[1200px]:items-stretch min-[1200px]:gap-5">
+<div class="flex items-start gap-4 min-[1200px]:contents">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[16px] bg-[#EFF4FC] font-fraunces text-[20px] font-semibold text-[#123FA8] sm:h-[60px] sm:w-[60px]">SA</div>
+<div class="min-w-0 flex-1">
+<h3 class="font-fraunces text-[21px] font-semibold leading-snug text-[#0E1A35]">Mutual Fund Support Executive</h3>
+<p class="mt-0.5 text-[14px] font-semibold text-[#0E1A35]/65">Suvidha Asset Services</p>
+<p class="mt-2 line-clamp-2 max-w-[560px] text-[14px] text-[#0E1A35]/65">Help investors and distributors with SIP requests, redemptions and account statements.</p>
+<div class="mt-3 flex flex-wrap items-center gap-x-[18px] gap-y-2 text-[13px] text-[#0E1A35]/65">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">location_on</span><span>Mumbai</span></span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">work</span><span>0–2 years</span></span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">schedule</span><span>Full-time</span></span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">bookmark</span><span>Saved 5 Dec 2026</span></span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between min-[1200px]:flex-col min-[1200px]:items-end min-[1200px]:justify-between min-[1200px]:text-right">
+<div class="font-fraunces whitespace-nowrap text-[20px] font-semibold text-[#0E1A35]">₹3–4.2 LPA</div>
+<div class="flex items-center gap-2.5">
+<button aria-label="Remove from Saved Jobs" class="remove-saved-job-btn flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35]/65 transition-colors hover:text-[#0E1A35]" title="Remove from Saved Jobs" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+<a class="inline-flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-[#1D63EB] px-6 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 sm:w-auto" href="#">Apply Now</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- D. EMPTY STATE -->
+<div id="empty-state-preview">
+<div class="border-t border-dashed border-[#0E1A35]/20"></div>
+<p class="mt-3 text-[12px] font-semibold text-[#0E1A35]/60">Empty state: shown when there are no saved jobs</p>
+<div class="mt-4 flex flex-col items-center rounded-[28px] bg-[#EFF4FC] p-8 text-center sm:p-12">
+<div class="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-white">
+<span class="material-symbols-outlined text-[32px] text-[#1E60D5]">bookmark</span>
+</div>
+<h3 class="mt-5 font-fraunces text-[26px] font-semibold text-[#0E1A35]">No saved jobs yet</h3>
+<p class="mt-2 text-[15px] text-[#0E1A35]/65">Tap the bookmark on any job to keep it here for later.</p>
+<a class="mt-6 inline-flex items-center gap-3 rounded-full bg-[#1D63EB] py-2 pl-6 pr-2 text-[15px] font-semibold text-white transition-opacity hover:opacity-90" href="#">
+<span>Browse Jobs</span>
+<span class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0E1A35]">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</span>
+</a>
+</div>
+</div>
+</div>
+<!-- FOOTER LINE -->
+<footer class="mt-auto flex flex-col justify-between gap-3 border-t border-ink-10 pt-6 text-[13px] text-ink-60 sm:flex-row sm:items-center">
+<p>© 2026 Sodhani Academy of Fintech Enablers Ltd.</p>
+<div class="flex items-center gap-6">
+<a class="hover:text-ink" href="#">Privacy Policy</a>
+<a class="hover:text-ink" href="#">Terms &amp; Conditions</a>
+</div>
+</footer>
+<script>
+(function () {
+  const list = document.getElementById('saved-jobs-list');
+  const countEl = document.getElementById('saved-jobs-count');
+  if (list && countEl) {
+    list.addEventListener('click', function (e) {
+      const btn = e.target.closest('.remove-saved-job-btn');
+      if (!btn) return;
+      const row = btn.closest('#saved-jobs-list > div');
+      if (row) {
+        row.remove();
+        const current = parseInt(countEl.textContent, 10) || 0;
+        countEl.textContent = String(Math.max(0, current - 1));
+      }
+    });
+  }
+})();
+</script></main>
+</div>
+</div>
+<script>
+    (function () {
+      const profileBtn = document.getElementById('profile-menu-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      const sidebar = document.getElementById('sidebar');
+      const sidebarOpen = document.getElementById('sidebar-open');
+      const sidebarClose = document.getElementById('sidebar-close');
+      const backdrop = document.getElementById('sidebar-backdrop');
+
+      if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = !profileDropdown.classList.contains('hidden');
+          profileDropdown.classList.toggle('hidden', isOpen);
+          profileBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!profileDropdown.contains(e.target) && !profileBtn.contains(e.target)) {
+            profileDropdown.classList.add('hidden');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      function openDrawer() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+
+      function closeDrawer() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      if (sidebarOpen) sidebarOpen.addEventListener('click', openDrawer);
+      if (sidebarClose) sidebarClose.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+      document.querySelectorAll('.save-job-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isSaved = btn.getAttribute('data-saved') === 'true';
+          const icon = btn.querySelector('.material-symbols-outlined');
+          btn.setAttribute('data-saved', String(!isSaved));
+          if (!isSaved) {
+            if (icon) icon.classList.add('material-symbols-filled');
+            btn.classList.remove('text-icon-blue');
+            btn.classList.add('text-brand-blue');
+          } else {
+            if (icon) icon.classList.remove('material-symbols-filled');
+            btn.classList.remove('text-brand-blue');
+            btn.classList.add('text-icon-blue');
+          }
+        });
+      });
+    })();
+  </script>
+</body></html>

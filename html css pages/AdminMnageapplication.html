@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeJobs360 - Manage Applications</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    :root {
+      --ink: #0E1A35;
+      --brand-blue: #1D63EB;
+      --royal: #123FA8;
+      --icon-blue: #1E60D5;
+      --ice: #EEF3FF;
+      --ice-line: #DCE5F7;
+      --gold: #D99A2B;
+      --sand: #F3ECDF;
+      --white: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background-color: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-fraunces {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-[#0E1A35] relative overflow-x-hidden">
+<div aria-hidden="true" class="hidden lg:block absolute left-0 top-0 bottom-0 w-[232px] bg-[#EEF3FF] border-r border-[#DCE5F7] pointer-events-none z-0"></div>
+<!-- Mobile Backdrop -->
+<div aria-hidden="true" class="fixed inset-0 z-40 hidden bg-[#0E1A35]/40 lg:hidden" id="sidebar-backdrop"></div>
+<!-- Left Sidebar (Light) -->
+<aside class="fixed inset-y-0 left-0 z-50 flex w-[232px] -translate-x-full flex-col justify-between border-r border-[#DCE5F7] bg-[#EEF3FF] px-4 py-6 transition-transform duration-200 lg:translate-x-0" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="flex items-start justify-between px-1">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-2.5 focus:outline-none" href="#">
+<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white">
+<svg aria-label="SAFE" class="h-[27px] w-auto" role="img" viewbox="0 0 582 628" xmlns="http://www.w3.org/2000/svg">
+<path d="M2 315 L536 2 L504 182 L291 308 C225 284 120 280 2 315 Z" fill="#3A86AD"></path>
+<path d="M52 475 L298 332 C395 350 436 430 431 525 C335 442 190 440 52 475 Z" fill="#3A86AD"></path>
+<path d="M320 316 L500 208 L446 461 C430 385 392 338 320 316 Z" fill="#155892"></path>
+<path d="M523 200 L580 167 L493 627 C485 598 470 570 449 547 Z" fill="#3A86AD"></path>
+<text fill="#155892" font-family="Plus Jakarta Sans, sans-serif" font-size="108" font-style="italic" font-weight="600" textlength="290" x="92" y="601">SAFE</text>
+</svg>
+</div>
+<span aria-hidden="true" class="h-6 w-px bg-[#DCE5F7]"></span>
+<span class="font-fraunces text-[21px] leading-none text-[#0E1A35]">Jobs<span class="text-[#123FA8]">360</span></span>
+</a>
+<span class="inline-flex w-fit items-center rounded-full bg-[#0E1A35] px-2.5 py-0.5 text-[11px] font-semibold text-white">Admin</span>
+</div>
+<button aria-label="Close menu" class="flex h-9 w-9 items-center justify-center rounded-full text-[#0E1A35]/75 hover:bg-white lg:hidden" id="sidebar-close" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Navigation -->
+<nav aria-label="Admin Navigation" class="mt-8 flex flex-col gap-1">
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+<span>Overview</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">work</span>
+<span>Manage Jobs</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Add New Job</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] bg-[#0E1A35] px-3.5 text-[14px] font-semibold text-white whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span>Manage Applications</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Manage Users</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Logout -->
+<div class="border-t border-[#DCE5F7] pt-3">
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Right Content Shell -->
+<div class="flex min-h-screen flex-col lg:ml-[232px]">
+<!-- Top Bar -->
+<header class="border-b border-[#0E1A35]/10 bg-white px-5 py-3.5 sm:px-8">
+<div class="flex min-h-[44px] items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<button aria-label="Open menu" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0E1A35] text-white lg:hidden" id="sidebar-open" type="button">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+</button>
+<h1 class="font-fraunces leading-tight text-[#0E1A35] text-[20px] sm:text-[24px] whitespace-nowrap">Admin Dashboard</h1>
+</div>
+<div class="flex items-center gap-3">
+<!-- Desktop Search -->
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-[#0E1A35]/60">search</span>
+<input class="h-[44px] rounded-full border border-[#0E1A35]/20 bg-white pl-10 pr-4 text-[13px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none md:w-[220px] min-[1200px]:w-[310px] text-ellipsis" placeholder="Search jobs, candidates, companies" type="text"/>
+</div>
+<!-- Bell Button -->
+<button aria-label="Notifications" class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span aria-hidden="true" class="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-[#D99A2B]"></span>
+</button>
+<!-- Profile Dropdown -->
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="true" class="flex items-center gap-2.5 rounded-full border border-[#0E1A35]/15 bg-white p-1 lg:pr-3.5" id="profile-menu-btn" type="button">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0E1A35] text-[13px] font-semibold text-white">NS</span>
+<span class="hidden text-[14px] font-semibold text-[#0E1A35] whitespace-nowrap lg:inline">Neha Sharma</span>
+<span class="material-symbols-outlined hidden text-[18px] text-[#0E1A35]/60 lg:inline">keyboard_arrow_down</span>
+</button>
+<div class="absolute right-0 z-30 mt-2 hidden w-44 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" id="profile-dropdown" role="menu">
+<a class="block px-4 py-2 text-[14px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" href="#" role="menuitem">My Account</a>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<a class="block px-4 py-2 text-[14px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" href="#" role="menuitem">Logout</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Mobile Search Row (<768px) -->
+<div class="relative mt-3 md:hidden">
+<span class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-[#0E1A35]/60">search</span>
+<input class="h-[44px] w-full rounded-full border border-[#0E1A35]/20 bg-white pl-10 pr-4 text-[13px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none" placeholder="Search jobs, candidates, companies" type="text"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex flex-1 flex-col gap-[28px] bg-white p-5 sm:p-8">
+<!-- 1. Heading Row -->
+<section aria-label="Page Header">
+<h2 class="font-fraunces text-[30px] leading-tight text-[#0E1A35]">Manage Applications</h2>
+<p class="mt-1 text-[15px] text-[#0E1A35]/65">Review, evaluate and manage candidate applications across all job openings.</p>
+</section>
+<!-- 2. Summary Panel -->
+<section aria-label="Applications Summary" class="overflow-hidden rounded-[20px] border border-[#0E1A35]/10 bg-white">
+<div class="grid grid-cols-1 divide-y divide-[#0E1A35]/10 sm:grid-cols-2 sm:divide-y-0 min-[1200px]:grid-cols-5 min-[1200px]:divide-x">
+<div class="px-5 py-5 sm:col-span-2 sm:border-b sm:border-[#0E1A35]/10 min-[1200px]:col-span-1 min-[1200px]:border-b-0">
+<div class="flex items-center gap-1.5 text-[12.5px] font-medium text-[#0E1A35]/75 whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>
+<span>Total Applications</span>
+</div>
+<p class="font-fraunces mt-2.5 text-[30px] leading-none text-[#0E1A35]">8,920</p>
+<p class="mt-2.5 text-[12px] text-[#0E1A35]/60">All job openings</p>
+</div>
+<div class="px-5 py-5 sm:border-b sm:border-r sm:border-[#0E1A35]/10 min-[1200px]:border-b-0 min-[1200px]:border-r-0">
+<div class="flex items-center gap-1.5 text-[12.5px] font-medium text-[#0E1A35]/75 whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">hourglass_top</span>
+<span>Pending Review</span>
+</div>
+<p class="font-fraunces mt-2.5 text-[30px] leading-none text-[#0E1A35]">2,450</p>
+<p class="mt-2.5 flex items-center gap-1.5 text-[12px] text-[#0E1A35]/60">
+<span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#123FA8]"></span>
+<span>Under review</span>
+</p>
+</div>
+<div class="px-5 py-5 sm:border-b sm:border-[#0E1A35]/10 min-[1200px]:border-b-0">
+<div class="flex items-center gap-1.5 text-[12.5px] font-medium text-[#0E1A35]/75 whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">star</span>
+<span>Shortlisted</span>
+</div>
+<p class="font-fraunces mt-2.5 text-[30px] leading-none text-[#0E1A35]">1,240</p>
+<p class="mt-2.5 flex items-center gap-1.5 text-[12px] text-[#0E1A35]/60">
+<span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D99A2B]"></span>
+<span>Moved forward</span>
+</p>
+</div>
+<div class="px-5 py-5 sm:border-r sm:border-[#0E1A35]/10 min-[1200px]:border-r-0">
+<div class="flex items-center gap-1.5 text-[12.5px] font-medium text-[#0E1A35]/75 whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">event</span>
+<span>Interview Scheduled</span>
+</div>
+<p class="font-fraunces mt-2.5 text-[30px] leading-none text-[#0E1A35]">680</p>
+<p class="mt-2.5 flex items-center gap-1.5 text-[12px] text-[#0E1A35]/60">
+<span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#1D63EB]"></span>
+<span>Date confirmed</span>
+</p>
+</div>
+<div class="px-5 py-5">
+<div class="flex items-center gap-1.5 text-[12.5px] font-medium text-[#0E1A35]/75 whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">cancel</span>
+<span>Rejected</span>
+</div>
+<p class="font-fraunces mt-2.5 text-[30px] leading-none text-[#0E1A35]">1,150</p>
+<p class="mt-2.5 flex items-center gap-1.5 text-[12px] text-[#0E1A35]/60">
+<span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0E1A35]/40"></span>
+<span>Not selected</span>
+</p>
+</div>
+</div>
+</section>
+<!-- 3. Controls -->
+<section aria-label="Filters and Search" class="flex flex-col gap-4">
+<!-- Status Filter Tabs -->
+<div class="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[#0E1A35]/10">
+<button class="relative pb-3 text-[14px] font-semibold text-[#0E1A35] border-b-2 border-[#1D63EB] -mb-px whitespace-nowrap" type="button">
+All <span class="ml-1 text-[#0E1A35]/60">8,920</span>
+</button>
+<button class="pb-3 text-[14px] font-semibold text-[#0E1A35]/60 hover:text-[#0E1A35] whitespace-nowrap" type="button">
+Applied <span class="ml-1">3,400</span>
+</button>
+<button class="pb-3 text-[14px] font-semibold text-[#0E1A35]/60 hover:text-[#0E1A35] whitespace-nowrap" type="button">
+Under Review <span class="ml-1">2,450</span>
+</button>
+<button class="pb-3 text-[14px] font-semibold text-[#0E1A35]/60 hover:text-[#0E1A35] whitespace-nowrap" type="button">
+Shortlisted <span class="ml-1">1,240</span>
+</button>
+<button class="pb-3 text-[14px] font-semibold text-[#0E1A35]/60 hover:text-[#0E1A35] whitespace-nowrap" type="button">
+Interview Scheduled <span class="ml-1">680</span>
+</button>
+<button class="pb-3 text-[14px] font-semibold text-[#0E1A35]/60 hover:text-[#0E1A35] whitespace-nowrap" type="button">
+Rejected <span class="ml-1">1,150</span>
+</button>
+</div>
+<!-- Filter Row 1: Search -->
+<div class="relative w-full">
+<span class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-[#0E1A35]/60">search</span>
+<input class="h-[44px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white pl-10 pr-4 text-[13px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none" id="filter-search" placeholder="Search by candidate name, email or job title" type="text"/>
+</div>
+<!-- Filter Row 2: 4 Selects + Reset -->
+<div class="flex flex-col gap-3 min-[1200px]:flex-row min-[1200px]:items-center">
+<div class="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 min-[1200px]:grid-cols-4">
+<select aria-label="Filter by job position" class="h-[44px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3 pr-8 text-[13px] font-medium text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="filter-position">
+<option value="">All job positions</option>
+<option value="Relationship Manager, Wealth">Relationship Manager, Wealth</option>
+<option value="Credit Underwriter">Credit Underwriter</option>
+<option value="Financial Analyst">Financial Analyst</option>
+<option value="Equity Dealer, NISM Certified">Equity Dealer, NISM Certified</option>
+<option value="Business Development Executive">Business Development Executive</option>
+</select>
+<select aria-label="Filter by status" class="h-[44px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3 pr-8 text-[13px] font-medium text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="filter-status">
+<option value="">All statuses</option>
+<option value="Applied">Applied</option>
+<option value="Under Review">Under Review</option>
+<option value="Shortlisted">Shortlisted</option>
+<option value="Interview Scheduled">Interview Scheduled</option>
+<option value="Rejected">Rejected</option>
+</select>
+<select aria-label="Filter by date" class="h-[44px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3 pr-8 text-[13px] font-medium text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="filter-date">
+<option value="">Any date</option>
+<option value="Today">Today</option>
+<option value="Last 7 days">Last 7 days</option>
+<option value="Last 30 days">Last 30 days</option>
+<option value="Last 90 days">Last 90 days</option>
+</select>
+<select aria-label="Filter by experience" class="h-[44px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3 pr-8 text-[13px] font-medium text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="filter-experience">
+<option value="">Any experience</option>
+<option value="0-2">0–2 years</option>
+<option value="2-5">2–5 years</option>
+<option value="5+">5+ years</option>
+</select>
+</div>
+<button class="inline-flex h-[44px] shrink-0 items-center justify-center gap-1.5 px-2 text-[13px] font-semibold text-[#1D63EB] hover:text-[#123FA8] whitespace-nowrap w-fit" id="reset-filters-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+<span>Reset Filters</span>
+</button>
+</div>
+</section>
+<!-- 4. Applications Table -->
+<section aria-label="Applications List" class="w-full">
+<!-- Desktop Header -->
+<div class="hidden rounded-t-[12px] bg-[#EEF3FF] px-3 py-3 text-[11px] font-semibold leading-snug text-[#0E1A35] min-[1200px]:grid min-[1200px]:items-end min-[1200px]:gap-x-2 min-[1200px]:grid-cols-[minmax(0,1fr)_112px_152px_100px_74px_58px_70px_141px_59px]">
+<span>Candidate</span>
+<span>Applied Job</span>
+<span>Email</span>
+<span>Phone</span>
+<span>Location</span>
+<span class="text-[10.5px]">Experience</span>
+<span>Application Date</span>
+<span>Application Status</span>
+<span>Actions</span>
+</div>
+<!-- Rows -->
+<div class="divide-y divide-[#0E1A35]/10 border-b border-[#0E1A35]/10 text-[13px]" id="applications-table-body">
+<!-- Row 1 -->
+<div class="app-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_112px_152px_100px_74px_58px_70px_141px_59px]" data-date="22 Dec 2026" data-email="priya.nair@example.com" data-exp="2 yrs" data-job="Equity Dealer, NISM Certified" data-location="Ahmedabad" data-name="Priya Nair" data-phone="+91 90000 00101" data-status="Applied">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<p class="text-[13px] font-semibold text-[#0E1A35] min-w-0">Priya Nair</p>
+<div class="shrink-0 min-[1200px]:order-8">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#0E1A35]/15 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full border-[1.5px] border-[#1D63EB]"></span>Applied
+</span>
+</div>
+</div>
+<div class="mt-2.5 grid grid-cols-1 gap-y-1.5 text-[13px] text-[#0E1A35]/80 sm:grid-cols-2 sm:gap-x-4 min-[1200px]:contents">
+<span class="min-[1200px]:order-2 min-[1200px]:text-[12.5px]"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applied Job: </span>Equity Dealer, NISM Certified</span>
+<span class="min-[1200px]:order-3 break-all min-[1200px]:break-normal min-[1200px]:text-[11.5px] min-[1200px]:whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Email: </span>priya.nair@example.com</span>
+<span class="min-[1200px]:order-4 min-[1200px]:text-[11.5px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Phone: </span>+91 90000 00101</span>
+<span class="min-[1200px]:order-5 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Ahmedabad</span>
+<span class="min-[1200px]:order-6 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Experience: </span>2 yrs</span>
+<span class="min-[1200px]:order-7 min-[1200px]:text-[11.5px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Application Date: </span>22 Dec 2026</span>
+</div>
+<div class="mt-3 flex items-center gap-[3px] min-[1200px]:order-9 min-[1200px]:mt-0">
+<button aria-label="View Candidate Profile" class="action-view-profile flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Candidate Profile" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span>
+</button>
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span>
+</button>
+<div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-52 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu">
+<button class="action-view-resume flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>View Resume
+</button>
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">download</span>Download Resume
+</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-shortlist flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">star</span>Shortlist Candidate
+</button>
+<button class="action-schedule flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">event</span>Schedule Interview
+</button>
+<button class="action-remarks flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">chat_bubble_outline</span>Add Internal Remarks
+</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-reject flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#0E1A35]">cancel</span>Reject Application
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="app-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_112px_152px_100px_74px_58px_70px_141px_59px]" data-date="22 Dec 2026" data-email="a.rathore@example.com" data-exp="4 yrs" data-job="Relationship Manager, Wealth" data-location="Jaipur" data-name="Arjun Rathore" data-phone="+91 90000 00102" data-status="Under Review">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<p class="text-[13px] font-semibold text-[#0E1A35] min-w-0">Arjun Rathore</p>
+<div class="shrink-0 min-[1200px]:order-8">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#0E1A35]/15 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#123FA8]"></span>Under Review
+</span>
+</div>
+</div>
+<div class="mt-2.5 grid grid-cols-1 gap-y-1.5 text-[13px] text-[#0E1A35]/80 sm:grid-cols-2 sm:gap-x-4 min-[1200px]:contents">
+<span class="min-[1200px]:order-2 min-[1200px]:text-[12.5px]"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applied Job: </span>Relationship Manager, Wealth</span>
+<span class="min-[1200px]:order-3 break-all min-[1200px]:break-normal min-[1200px]:text-[11.5px] min-[1200px]:whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Email: </span>a.rathore@example.com</span>
+<span class="min-[1200px]:order-4 min-[1200px]:text-[11.5px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Phone: </span>+91 90000 00102</span>
+<span class="min-[1200px]:order-5 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Jaipur</span>
+<span class="min-[1200px]:order-6 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Experience: </span>4 yrs</span>
+<span class="min-[1200px]:order-7 min-[1200px]:text-[11.5px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Application Date: </span>22 Dec 2026</span>
+</div>
+<div class="mt-3 flex items-center gap-[3px] min-[1200px]:order-9 min-[1200px]:mt-0">
+<button aria-label="View Candidate Profile" class="action-view-profile flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Candidate Profile" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span>
+</button>
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span>
+</button>
+<div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-52 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu">
+<button class="action-view-resume flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>View Resume</button>
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">download</span>Download Resume</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-shortlist flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">star</span>Shortlist Candidate</button>
+<button class="action-schedule flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">event</span>Schedule Interview</button>
+<button class="action-remarks flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">chat_bubble_outline</span>Add Internal Remarks</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-reject flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#0E1A35]">cancel</span>Reject Application</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="app-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_112px_152px_100px_74px_58px_70px_141px_59px]" data-date="21 Dec 2026" data-email="s.kulkarni@example.com" data-exp="3 yrs" data-job="KYC Operations Analyst" data-location="Pune" data-name="Sneha Kulkarni" data-phone="+91 90000 00103" data-status="Shortlisted">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<p class="text-[13px] font-semibold text-[#0E1A35] min-w-0">Sneha Kulkarni</p>
+<div class="shrink-0 min-[1200px]:order-8">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#F3ECDF] px-2.5 py-1 text-[11px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#D99A2B]"></span>Shortlisted
+</span>
+</div>
+</div>
+<div class="mt-2.5 grid grid-cols-1 gap-y-1.5 text-[13px] text-[#0E1A35]/80 sm:grid-cols-2 sm:gap-x-4 min-[1200px]:contents">
+<span class="min-[1200px]:order-2 min-[1200px]:text-[12.5px]"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applied Job: </span>KYC Operations Analyst</span>
+<span class="min-[1200px]:order-3 break-all min-[1200px]:break-normal min-[1200px]:text-[11.5px] min-[1200px]:whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Email: </span>s.kulkarni@example.com</span>
+<span class="min-[1200px]:order-4 min-[1200px]:text-[11.5px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Phone: </span>+91 90000 00103</span>
+<span class="min-[1200px]:order-5 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Pune</span>
+<span class="min-[1200px]:order-6 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Experience: </span>3 yrs</span>
+<span class="min-[1200px]:order-7 min-[1200px]:text-[11.5px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Application Date: </span>21 Dec 2026</span>
+</div>
+<div class="mt-3 flex items-center gap-[3px] min-[1200px]:order-9 min-[1200px]:mt-0">
+<button aria-label="View Candidate Profile" class="action-view-profile flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Candidate Profile" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span>
+</button>
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span>
+</button>
+<div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-52 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu">
+<button class="action-view-resume flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>View Resume</button>
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">download</span>Download Resume</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-shortlist flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">star</span>Shortlist Candidate</button>
+<button class="action-schedule flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">event</span>Schedule Interview</button>
+<button class="action-remarks flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">chat_bubble_outline</span>Add Internal Remarks</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-reject flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#0E1A35]">cancel</span>Reject Application</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="app-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_112px_152px_100px_74px_58px_70px_141px_59px]" data-date="21 Dec 2026" data-email="m.faizan@example.com" data-exp="3 yrs" data-job="Credit Underwriter" data-location="Jodhpur" data-name="Mohammed Faizan" data-phone="+91 90000 00104" data-status="Interview Scheduled">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<p class="text-[13px] font-semibold text-[#0E1A35] min-w-0">Mohammed Faizan</p>
+<div class="shrink-0 min-[1200px]:order-8">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[11px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Interview Scheduled
+</span>
+</div>
+</div>
+<div class="mt-2.5 grid grid-cols-1 gap-y-1.5 text-[13px] text-[#0E1A35]/80 sm:grid-cols-2 sm:gap-x-4 min-[1200px]:contents">
+<span class="min-[1200px]:order-2 min-[1200px]:text-[12.5px]"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applied Job: </span>Credit Underwriter</span>
+<span class="min-[1200px]:order-3 break-all min-[1200px]:break-normal min-[1200px]:text-[11.5px] min-[1200px]:whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Email: </span>m.faizan@example.com</span>
+<span class="min-[1200px]:order-4 min-[1200px]:text-[11.5px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Phone: </span>+91 90000 00104</span>
+<span class="min-[1200px]:order-5 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Jodhpur</span>
+<span class="min-[1200px]:order-6 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Experience: </span>3 yrs</span>
+<span class="min-[1200px]:order-7 min-[1200px]:text-[11.5px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Application Date: </span>21 Dec 2026</span>
+</div>
+<div class="mt-3 flex items-center gap-[3px] min-[1200px]:order-9 min-[1200px]:mt-0">
+<button aria-label="View Candidate Profile" class="action-view-profile flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Candidate Profile" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span>
+</button>
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span>
+</button>
+<div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-52 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu">
+<button class="action-view-resume flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>View Resume</button>
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">download</span>Download Resume</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-shortlist flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">star</span>Shortlist Candidate</button>
+<button class="action-schedule flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">event</span>Schedule Interview</button>
+<button class="action-remarks flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">chat_bubble_outline</span>Add Internal Remarks</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-reject flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#0E1A35]">cancel</span>Reject Application</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 5 -->
+<div class="app-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_112px_152px_100px_74px_58px_70px_141px_59px]" data-date="20 Dec 2026" data-email="kavya.iyer@example.com" data-exp="1 yr" data-job="Equity Dealer, NISM Certified" data-location="Chennai" data-name="Kavya Iyer" data-phone="+91 90000 00105" data-status="Rejected">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<p class="text-[13px] font-semibold text-[#0E1A35] min-w-0">Kavya Iyer</p>
+<div class="shrink-0 min-[1200px]:order-8">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#0E1A35]/15 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#0E1A35]/40"></span>Rejected
+</span>
+</div>
+</div>
+<div class="mt-2.5 grid grid-cols-1 gap-y-1.5 text-[13px] text-[#0E1A35]/80 sm:grid-cols-2 sm:gap-x-4 min-[1200px]:contents">
+<span class="min-[1200px]:order-2 min-[1200px]:text-[12.5px]"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applied Job: </span>Equity Dealer, NISM Certified</span>
+<span class="min-[1200px]:order-3 break-all min-[1200px]:break-normal min-[1200px]:text-[11.5px] min-[1200px]:whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Email: </span>kavya.iyer@example.com</span>
+<span class="min-[1200px]:order-4 min-[1200px]:text-[11.5px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Phone: </span>+91 90000 00105</span>
+<span class="min-[1200px]:order-5 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Chennai</span>
+<span class="min-[1200px]:order-6 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Experience: </span>1 yr</span>
+<span class="min-[1200px]:order-7 min-[1200px]:text-[11.5px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Application Date: </span>20 Dec 2026</span>
+</div>
+<div class="mt-3 flex items-center gap-[3px] min-[1200px]:order-9 min-[1200px]:mt-0">
+<button aria-label="View Candidate Profile" class="action-view-profile flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Candidate Profile" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span>
+</button>
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span>
+</button>
+<div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-52 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu">
+<button class="action-view-resume flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>View Resume</button>
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">download</span>Download Resume</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-shortlist flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">star</span>Shortlist Candidate</button>
+<button class="action-schedule flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">event</span>Schedule Interview</button>
+<button class="action-remarks flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">chat_bubble_outline</span>Add Internal Remarks</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-reject flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#0E1A35]">cancel</span>Reject Application</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 6 -->
+<div class="app-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_112px_152px_100px_74px_58px_70px_141px_59px]" data-date="18 Dec 2026" data-email="rahul.mehta@example.com" data-exp="3 yrs" data-job="Relationship Manager, Wealth" data-location="Jaipur" data-name="Rahul Mehta" data-phone="+91 98765 43210" data-status="Interview Scheduled">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<p class="text-[13px] font-semibold text-[#0E1A35] min-w-0">Rahul Mehta</p>
+<div class="shrink-0 min-[1200px]:order-8">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[11px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Interview Scheduled
+</span>
+</div>
+</div>
+<div class="mt-2.5 grid grid-cols-1 gap-y-1.5 text-[13px] text-[#0E1A35]/80 sm:grid-cols-2 sm:gap-x-4 min-[1200px]:contents">
+<span class="min-[1200px]:order-2 min-[1200px]:text-[12.5px]"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applied Job: </span>Relationship Manager, Wealth</span>
+<span class="min-[1200px]:order-3 break-all min-[1200px]:break-normal min-[1200px]:text-[11.5px] min-[1200px]:whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Email: </span>rahul.mehta@example.com</span>
+<span class="min-[1200px]:order-4 min-[1200px]:text-[11.5px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Phone: </span>+91 98765 43210</span>
+<span class="min-[1200px]:order-5 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Jaipur</span>
+<span class="min-[1200px]:order-6 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Experience: </span>3 yrs</span>
+<span class="min-[1200px]:order-7 min-[1200px]:text-[11.5px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Application Date: </span>18 Dec 2026</span>
+</div>
+<div class="mt-3 flex items-center gap-[3px] min-[1200px]:order-9 min-[1200px]:mt-0">
+<button aria-label="View Candidate Profile" class="action-view-profile flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Candidate Profile" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span>
+</button>
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span>
+</button>
+<div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-52 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu">
+<button class="action-view-resume flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>View Resume</button>
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">download</span>Download Resume</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-shortlist flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">star</span>Shortlist Candidate</button>
+<button class="action-schedule flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">event</span>Schedule Interview</button>
+<button class="action-remarks flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">chat_bubble_outline</span>Add Internal Remarks</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-reject flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#0E1A35]">cancel</span>Reject Application</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 7 -->
+<div class="app-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_112px_152px_100px_74px_58px_70px_141px_59px]" data-date="17 Dec 2026" data-email="n.bansal@example.com" data-exp="4 yrs" data-job="Financial Analyst" data-location="Mumbai" data-name="Nikhil Bansal" data-phone="+91 90000 00107" data-status="Under Review">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<p class="text-[13px] font-semibold text-[#0E1A35] min-w-0">Nikhil Bansal</p>
+<div class="shrink-0 min-[1200px]:order-8">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#0E1A35]/15 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#123FA8]"></span>Under Review
+</span>
+</div>
+</div>
+<div class="mt-2.5 grid grid-cols-1 gap-y-1.5 text-[13px] text-[#0E1A35]/80 sm:grid-cols-2 sm:gap-x-4 min-[1200px]:contents">
+<span class="min-[1200px]:order-2 min-[1200px]:text-[12.5px]"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applied Job: </span>Financial Analyst</span>
+<span class="min-[1200px]:order-3 break-all min-[1200px]:break-normal min-[1200px]:text-[11.5px] min-[1200px]:whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Email: </span>n.bansal@example.com</span>
+<span class="min-[1200px]:order-4 min-[1200px]:text-[11.5px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Phone: </span>+91 90000 00107</span>
+<span class="min-[1200px]:order-5 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Mumbai</span>
+<span class="min-[1200px]:order-6 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Experience: </span>4 yrs</span>
+<span class="min-[1200px]:order-7 min-[1200px]:text-[11.5px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Application Date: </span>17 Dec 2026</span>
+</div>
+<div class="mt-3 flex items-center gap-[3px] min-[1200px]:order-9 min-[1200px]:mt-0">
+<button aria-label="View Candidate Profile" class="action-view-profile flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Candidate Profile" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span>
+</button>
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span>
+</button>
+<div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-52 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu">
+<button class="action-view-resume flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>View Resume</button>
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">download</span>Download Resume</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-shortlist flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">star</span>Shortlist Candidate</button>
+<button class="action-schedule flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">event</span>Schedule Interview</button>
+<button class="action-remarks flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">chat_bubble_outline</span>Add Internal Remarks</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-reject flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#0E1A35]">cancel</span>Reject Application</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 8 -->
+<div class="app-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_112px_152px_100px_74px_58px_70px_141px_59px]" data-date="16 Dec 2026" data-email="r.sharma@example.com" data-exp="2 yrs" data-job="Business Development Executive" data-location="Delhi" data-name="Ritika Sharma" data-phone="+91 90000 00108" data-status="Applied">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<p class="text-[13px] font-semibold text-[#0E1A35] min-w-0">Ritika Sharma</p>
+<div class="shrink-0 min-[1200px]:order-8">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#0E1A35]/15 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full border-[1.5px] border-[#1D63EB]"></span>Applied
+</span>
+</div>
+</div>
+<div class="mt-2.5 grid grid-cols-1 gap-y-1.5 text-[13px] text-[#0E1A35]/80 sm:grid-cols-2 sm:gap-x-4 min-[1200px]:contents">
+<span class="min-[1200px]:order-2 min-[1200px]:text-[12.5px]"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applied Job: </span>Business Development Executive</span>
+<span class="min-[1200px]:order-3 break-all min-[1200px]:break-normal min-[1200px]:text-[11.5px] min-[1200px]:whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Email: </span>r.sharma@example.com</span>
+<span class="min-[1200px]:order-4 min-[1200px]:text-[11.5px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Phone: </span>+91 90000 00108</span>
+<span class="min-[1200px]:order-5 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Delhi</span>
+<span class="min-[1200px]:order-6 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Experience: </span>2 yrs</span>
+<span class="min-[1200px]:order-7 min-[1200px]:text-[11.5px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Application Date: </span>16 Dec 2026</span>
+</div>
+<div class="mt-3 flex items-center gap-[3px] min-[1200px]:order-9 min-[1200px]:mt-0">
+<button aria-label="View Candidate Profile" class="action-view-profile flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Candidate Profile" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span>
+</button>
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span>
+</button>
+<div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-52 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu">
+<button class="action-view-resume flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>View Resume</button>
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">download</span>Download Resume</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-shortlist flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">star</span>Shortlist Candidate</button>
+<button class="action-schedule flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">event</span>Schedule Interview</button>
+<button class="action-remarks flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">chat_bubble_outline</span>Add Internal Remarks</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-reject flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#0E1A35]">cancel</span>Reject Application</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 9 -->
+<div class="app-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_112px_152px_100px_74px_58px_70px_141px_59px]" data-date="15 Dec 2026" data-email="s.reddy@example.com" data-exp="5 yrs" data-job="Equity Research Analyst" data-location="Hyderabad" data-name="Sandeep Reddy" data-phone="+91 90000 00109" data-status="Shortlisted">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<p class="text-[13px] font-semibold text-[#0E1A35] min-w-0">Sandeep Reddy</p>
+<div class="shrink-0 min-[1200px]:order-8">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#F3ECDF] px-2.5 py-1 text-[11px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#D99A2B]"></span>Shortlisted
+</span>
+</div>
+</div>
+<div class="mt-2.5 grid grid-cols-1 gap-y-1.5 text-[13px] text-[#0E1A35]/80 sm:grid-cols-2 sm:gap-x-4 min-[1200px]:contents">
+<span class="min-[1200px]:order-2 min-[1200px]:text-[12.5px]"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applied Job: </span>Equity Research Analyst</span>
+<span class="min-[1200px]:order-3 break-all min-[1200px]:break-normal min-[1200px]:text-[11.5px] min-[1200px]:whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Email: </span>s.reddy@example.com</span>
+<span class="min-[1200px]:order-4 min-[1200px]:text-[11.5px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Phone: </span>+91 90000 00109</span>
+<span class="min-[1200px]:order-5 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Hyderabad</span>
+<span class="min-[1200px]:order-6 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Experience: </span>5 yrs</span>
+<span class="min-[1200px]:order-7 min-[1200px]:text-[11.5px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Application Date: </span>15 Dec 2026</span>
+</div>
+<div class="mt-3 flex items-center gap-[3px] min-[1200px]:order-9 min-[1200px]:mt-0">
+<button aria-label="View Candidate Profile" class="action-view-profile flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Candidate Profile" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span>
+</button>
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span>
+</button>
+<div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-52 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu">
+<button class="action-view-resume flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>View Resume</button>
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">download</span>Download Resume</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-shortlist flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">star</span>Shortlist Candidate</button>
+<button class="action-schedule flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">event</span>Schedule Interview</button>
+<button class="action-remarks flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">chat_bubble_outline</span>Add Internal Remarks</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-reject flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#0E1A35]">cancel</span>Reject Application</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 10 -->
+<div class="app-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_112px_152px_100px_74px_58px_70px_141px_59px]" data-date="14 Dec 2026" data-email="meera.joshi@example.com" data-exp="1 yr" data-job="Customer Support Executive" data-location="Bengaluru" data-name="Meera Joshi" data-phone="+91 90000 00110" data-status="Under Review">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<p class="text-[13px] font-semibold text-[#0E1A35] min-w-0">Meera Joshi</p>
+<div class="shrink-0 min-[1200px]:order-8">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#0E1A35]/15 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#123FA8]"></span>Under Review
+</span>
+</div>
+</div>
+<div class="mt-2.5 grid grid-cols-1 gap-y-1.5 text-[13px] text-[#0E1A35]/80 sm:grid-cols-2 sm:gap-x-4 min-[1200px]:contents">
+<span class="min-[1200px]:order-2 min-[1200px]:text-[12.5px]"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applied Job: </span>Customer Support Executive</span>
+<span class="min-[1200px]:order-3 break-all min-[1200px]:break-normal min-[1200px]:text-[11.5px] min-[1200px]:whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Email: </span>meera.joshi@example.com</span>
+<span class="min-[1200px]:order-4 min-[1200px]:text-[11.5px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Phone: </span>+91 90000 00110</span>
+<span class="min-[1200px]:order-5 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Bengaluru</span>
+<span class="min-[1200px]:order-6 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Experience: </span>1 yr</span>
+<span class="min-[1200px]:order-7 min-[1200px]:text-[11.5px] whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Application Date: </span>14 Dec 2026</span>
+</div>
+<div class="mt-3 flex items-center gap-[3px] min-[1200px]:order-9 min-[1200px]:mt-0">
+<button aria-label="View Candidate Profile" class="action-view-profile flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Candidate Profile" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span>
+</button>
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span>
+</button>
+<div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-52 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu">
+<button class="action-view-resume flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>View Resume</button>
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">download</span>Download Resume</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-shortlist flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">star</span>Shortlist Candidate</button>
+<button class="action-schedule flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">event</span>Schedule Interview</button>
+<button class="action-remarks flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#1E60D5]">chat_bubble_outline</span>Add Internal Remarks</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-reject flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button"><span class="material-symbols-outlined text-[18px] text-[#0E1A35]">cancel</span>Reject Application</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Pagination Row -->
+<section aria-label="Pagination" class="flex flex-wrap items-center justify-between gap-4 text-[13px] text-[#0E1A35]/75">
+<p>Showing 1–10 of 8,920 applications</p>
+<div class="flex flex-wrap items-center gap-4">
+<div class="flex items-center gap-2">
+<label class="text-[#0E1A35]/65" for="rows-per-page">Rows per page</label>
+<select class="h-9 rounded-[10px] border border-[#0E1A35]/20 bg-white px-2.5 pr-7 text-[13px] font-semibold text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none py-0 leading-[34px]" id="rows-per-page">
+<option selected="" value="10">10</option>
+<option value="25">25</option>
+<option value="50">50</option>
+<option value="100">100</option>
+</select>
+</div>
+<nav aria-label="Page navigation" class="flex flex-wrap items-center gap-1.5">
+<button class="h-9 rounded-full border border-[#0E1A35]/15 px-3.5 text-[13px] font-semibold text-[#0E1A35]/40 cursor-not-allowed" disabled="" type="button">Previous</button>
+<button aria-current="page" class="flex h-9 w-9 items-center justify-center rounded-full bg-[#0E1A35] text-[13px] font-semibold text-white" type="button">1</button>
+<button class="flex h-9 w-9 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">2</button>
+<button class="flex h-9 w-9 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">3</button>
+<span class="px-1.5 text-[#0E1A35]/50">…</span>
+<button class="flex h-9 w-9 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">892</button>
+<button class="h-9 rounded-full border border-[#0E1A35]/15 bg-white px-3.5 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">Next</button>
+</nav>
+</div>
+</section>
+<!-- 7. Static Previews Section -->
+<div class="border-t border-dashed border-[#0E1A35]/20 pt-6">
+<p class="mb-3 text-[12px] font-semibold text-[#0E1A35]/60">Candidate details, row menu and dialogs: open over the page when an admin uses the actions</p>
+<div class="rounded-[28px] bg-[#0E1A35] p-4 min-[1200px]:p-7">
+<div class="grid grid-cols-1 items-start gap-5 min-[1200px]:grid-cols-[minmax(0,1fr)_290px]">
+<!-- LEFT: Candidate Details Card -->
+<div class="rounded-[24px] bg-white p-5 min-[1200px]:p-7">
+<!-- Header -->
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<img alt="Rahul Mehta" class="h-16 w-16 shrink-0 rounded-full object-cover border border-[#0E1A35]/10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB_HMCViUyw1Vo2UUgvI4sY09MoxEVhmICPuNOkwV3z74xoAIA79-f2AZ9LjR9HwvOv8yvE9RZaZje10G5UGeb-fKISzLCRCOGbInBUpNVdr2AAlqap1lJYdxkL6nyaSlHw_aFuOx7t99PwhQU7IwX5HVxPqOgAkadwd1BaKaWoJGrHoANgzw6tMTgI2_Om3HRLtg8-iHLkEeZAjHppSvPKPDj9ob5vw6gZNszBCHgPGVcc9m--JCiGZ-S4B6SLHE"/>
+<div>
+<h3 class="font-fraunces text-[24px] leading-tight text-[#0E1A35]">Rahul Mehta</h3>
+<p class="mt-0.5 text-[13px] text-[#0E1A35]/70">Relationship Executive, Navkiran Small Finance Bank</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Interview Scheduled
+</span>
+</div>
+<!-- Status Management Line -->
+<div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[16px] bg-[#EEF3FF] p-3.5">
+<span class="text-[13px] font-semibold text-[#0E1A35]">Application status</span>
+<div class="flex flex-wrap items-center gap-2.5">
+<select aria-label="Preview application status" class="h-9 rounded-[10px] border border-[#0E1A35]/20 bg-white px-3 pr-8 py-0 leading-[34px] text-[13px] font-medium text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none">
+<option>Applied</option>
+<option>Under Review</option>
+<option>Shortlisted</option>
+<option selected="">Interview Scheduled</option>
+<option>Rejected</option>
+</select>
+<span class="inline-flex h-9 items-center justify-center rounded-full bg-[#1D63EB] px-4 text-[13px] font-semibold text-white whitespace-nowrap">Update Status</span>
+</div>
+</div>
+<!-- Personal information -->
+<div class="mt-6 border-t border-[#0E1A35]/10 pt-5">
+<h4 class="font-fraunces text-[16px] text-[#0E1A35]">Personal information</h4>
+<div class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 text-[13px]">
+<div>
+<p class="text-[#0E1A35]/60">Email</p>
+<p class="mt-0.5 font-medium text-[#0E1A35] break-all">rahul.mehta@example.com</p>
+</div>
+<div>
+<p class="text-[#0E1A35]/60">Phone</p>
+<p class="mt-0.5 font-medium text-[#0E1A35]">+91 98765 43210</p>
+</div>
+<div>
+<p class="text-[#0E1A35]/60">Location</p>
+<p class="mt-0.5 font-medium text-[#0E1A35]">Jaipur, Rajasthan</p>
+</div>
+<div>
+<p class="text-[#0E1A35]/60">Date of birth</p>
+<p class="mt-0.5 font-medium text-[#0E1A35]">14 March 2000</p>
+</div>
+</div>
+</div>
+<!-- Applied position -->
+<div class="mt-5 border-t border-[#0E1A35]/10 pt-5">
+<h4 class="font-fraunces text-[16px] text-[#0E1A35]">Applied position</h4>
+<div class="mt-2.5 text-[13px] text-[#0E1A35]/80 space-y-1">
+<p class="font-semibold text-[#0E1A35]">Relationship Manager, Wealth</p>
+<p>Aravali Wealth Partners, Jaipur</p>
+<p>Applied 18 Dec 2026 · ₹6–8.5 LPA</p>
+</div>
+</div>
+<!-- Education -->
+<div class="mt-5 border-t border-[#0E1A35]/10 pt-5">
+<h4 class="font-fraunces text-[16px] text-[#0E1A35]">Education</h4>
+<div class="mt-2.5 space-y-2.5 text-[13px]">
+<div>
+<p class="font-semibold text-[#0E1A35]">MBA, Finance</p>
+<p class="text-[#0E1A35]/70">University of Rajasthan, 2023</p>
+</div>
+<div>
+<p class="font-semibold text-[#0E1A35]">B.Com, Accounting</p>
+<p class="text-[#0E1A35]/70">St. Wilfred's College, 2021</p>
+</div>
+</div>
+</div>
+<!-- Work experience -->
+<div class="mt-5 border-t border-[#0E1A35]/10 pt-5">
+<h4 class="font-fraunces text-[16px] text-[#0E1A35]">Work experience</h4>
+<div class="mt-2.5 space-y-2.5 text-[13px]">
+<div>
+<p class="font-semibold text-[#0E1A35]">Relationship Executive</p>
+<p class="text-[#0E1A35]/70">Navkiran Small Finance Bank, Jul 2023 – Present</p>
+</div>
+<div>
+<p class="font-semibold text-[#0E1A35]">Accounts Intern</p>
+<p class="text-[#0E1A35]/70">Marudhara Capital Finance, Jan 2023 – Jun 2023</p>
+</div>
+</div>
+</div>
+<!-- Skills -->
+<div class="mt-5 border-t border-[#0E1A35]/10 pt-5">
+<h4 class="font-fraunces text-[16px] text-[#0E1A35]">Skills</h4>
+<div class="mt-2.5 flex flex-wrap gap-2">
+<span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-medium text-[#0E1A35]">Retail banking</span>
+<span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-medium text-[#0E1A35]">Mutual funds</span>
+<span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-medium text-[#0E1A35]">NISM V-A</span>
+<span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-medium text-[#0E1A35]">KYC</span>
+<span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-medium text-[#0E1A35]">Cross-selling</span>
+<span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-medium text-[#0E1A35]">MS Excel</span>
+</div>
+</div>
+<!-- Resume -->
+<div class="mt-5 border-t border-[#0E1A35]/10 pt-5">
+<h4 class="font-fraunces text-[16px] text-[#0E1A35]">Resume</h4>
+<div class="mt-3 flex flex-wrap items-center gap-4">
+<div class="flex h-[124px] w-[96px] shrink-0 flex-col gap-1.5 rounded-[8px] border border-[#0E1A35]/15 bg-white p-2.5">
+<p class="text-[9px] font-bold text-[#0E1A35]">Rahul Mehta</p>
+<div class="h-1 w-full rounded bg-[#0E1A35]/15"></div>
+<div class="h-1 w-4/5 rounded bg-[#0E1A35]/15"></div>
+<div class="mt-1 h-1 w-full rounded bg-[#0E1A35]/15"></div>
+<div class="h-1 w-3/4 rounded bg-[#0E1A35]/15"></div>
+<div class="h-1 w-5/6 rounded bg-[#0E1A35]/15"></div>
+<div class="mt-1 h-1 w-full rounded bg-[#0E1A35]/15"></div>
+<div class="h-1 w-2/3 rounded bg-[#0E1A35]/15"></div>
+</div>
+<div>
+<p class="text-[13px] font-semibold text-[#0E1A35]">Rahul_Mehta_Resume.pdf</p>
+<p class="mt-0.5 text-[12px] text-[#0E1A35]/60">248 KB, uploaded 12 Aug 2026</p>
+<div class="mt-3 flex flex-wrap items-center gap-2">
+<span class="inline-flex h-8 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-3.5 text-[12px] font-semibold text-[#0E1A35]">View Resume</span>
+<span class="inline-flex h-8 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-3.5 text-[12px] font-semibold text-[#0E1A35]">Download</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Application timeline -->
+<div class="mt-5 border-t border-[#0E1A35]/10 pt-5">
+<h4 class="font-fraunces text-[16px] text-[#0E1A35]">Application timeline</h4>
+<div class="relative mt-3 space-y-3.5 pl-5 before:absolute before:left-[5px] before:top-1.5 before:bottom-1.5 before:w-px before:bg-[#0E1A35]/15">
+<div class="relative text-[13px]">
+<span class="absolute -left-5 top-1.5 h-2.5 w-2.5 rounded-full bg-[#0E1A35]"></span>
+<p class="font-semibold text-[#0E1A35]">Applied</p>
+<p class="text-[12px] text-[#0E1A35]/60">18 Dec 2026</p>
+</div>
+<div class="relative text-[13px]">
+<span class="absolute -left-5 top-1.5 h-2.5 w-2.5 rounded-full bg-[#0E1A35]"></span>
+<p class="font-semibold text-[#0E1A35]">Under review</p>
+<p class="text-[12px] text-[#0E1A35]/60">19 Dec 2026</p>
+</div>
+<div class="relative text-[13px]">
+<span class="absolute -left-5 top-1.5 h-2.5 w-2.5 rounded-full bg-[#0E1A35]"></span>
+<p class="font-semibold text-[#0E1A35]">Shortlisted</p>
+<p class="text-[12px] text-[#0E1A35]/60">20 Dec 2026</p>
+</div>
+<div class="relative text-[13px]">
+<span class="absolute -left-5 top-1.5 h-2.5 w-2.5 rounded-full bg-[#1D63EB]"></span>
+<p class="font-semibold text-[#0E1A35]">Interview scheduled</p>
+<p class="text-[12px] text-[#0E1A35]/60">21 Dec 2026 · Video call on 24 Dec 2026, 11:30 AM</p>
+</div>
+</div>
+</div>
+<!-- Internal remarks -->
+<div class="mt-5 border-t border-[#0E1A35]/10 pt-5">
+<div class="flex items-center justify-between gap-2">
+<h4 class="font-fraunces text-[16px] text-[#0E1A35]">Internal remarks</h4>
+<span class="text-[12px] text-[#0E1A35]/60">Visible only to admins</span>
+</div>
+<div class="mt-3 rounded-[12px] bg-[#EEF3FF] p-3.5 text-[13px]">
+<p class="text-[#0E1A35]">Strong customer portfolio and NISM certified. Good fit for the Jaipur desk.</p>
+<p class="mt-1.5 text-[12px] font-medium text-[#0E1A35]/60">Neha Sharma, 20 Dec 2026</p>
+</div>
+<div class="mt-3">
+<textarea aria-label="Preview add remark" class="w-full rounded-[12px] border border-[#0E1A35]/20 bg-white p-3 text-[13px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none" placeholder="Add a remark for your team" rows="2"></textarea>
+<div class="mt-2 flex justify-end">
+<span class="inline-flex h-8 items-center justify-center rounded-full bg-[#0E1A35] px-4 text-[12px] font-semibold text-white">Add Remark</span>
+</div>
+</div>
+</div>
+<!-- Footer buttons -->
+<div class="mt-6 flex flex-col gap-2.5 border-t border-[#0E1A35]/10 pt-5 sm:flex-row sm:flex-wrap sm:justify-end">
+<span class="inline-flex h-10 w-full items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] sm:w-auto">Reject Application</span>
+<span class="inline-flex h-10 w-full items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] sm:w-auto">Schedule Interview</span>
+<span class="inline-flex h-10 w-full items-center justify-center rounded-full bg-[#1D63EB] px-5 text-[13px] font-semibold text-white sm:w-auto">Shortlist Candidate</span>
+</div>
+</div>
+<!-- RIGHT: Stacked Previews -->
+<div class="flex flex-col gap-5">
+<!-- Preview A: Row Menu -->
+<div class="rounded-[20px] bg-white py-2">
+<div class="flex h-[42px] items-center gap-3 px-4 text-[13px] font-medium text-[#0E1A35]">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">description</span>
+<span>View Resume</span>
+</div>
+<div class="flex h-[42px] items-center gap-3 px-4 text-[13px] font-medium text-[#0E1A35]">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">download</span>
+<span>Download Resume</span>
+</div>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<div class="flex h-[42px] items-center gap-3 px-4 text-[13px] font-medium text-[#0E1A35]">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">star</span>
+<span>Shortlist Candidate</span>
+</div>
+<div class="flex h-[42px] items-center gap-3 px-4 text-[13px] font-medium text-[#0E1A35]">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">event</span>
+<span>Schedule Interview</span>
+</div>
+<div class="flex h-[42px] items-center gap-3 px-4 text-[13px] font-medium text-[#0E1A35]">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">chat_bubble_outline</span>
+<span>Add Internal Remarks</span>
+</div>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<div class="flex h-[42px] items-center gap-3 px-4 text-[13px] font-medium text-[#0E1A35]">
+<span class="material-symbols-outlined text-[18px] text-[#0E1A35]">cancel</span>
+<span>Reject Application</span>
+</div>
+</div>
+<!-- Preview B: Reject Dialog -->
+<div class="rounded-[20px] bg-white p-5">
+<h3 class="font-fraunces text-[20px] leading-tight text-[#0E1A35]">Reject this application?</h3>
+<p class="mt-2 text-[13px] leading-relaxed text-[#0E1A35]/70">Rahul Mehta will be told that Relationship Manager, Wealth is not moving forward. You can change the status later.</p>
+<div class="mt-3.5">
+<label class="block text-[12px] font-semibold text-[#0E1A35]/75">Reason (internal)</label>
+<select aria-label="Preview rejection reason" class="mt-1.5 h-10 w-full rounded-[10px] border border-[#0E1A35]/20 bg-white px-3 py-0 leading-[38px] text-[13px] font-medium text-[#0E1A35]">
+<option>Experience does not match</option>
+<option>Salary expectation</option>
+<option>Position filled</option>
+<option>Other</option>
+</select>
+</div>
+<div class="mt-5 flex flex-col gap-2">
+<span class="inline-flex h-10 w-full items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-4 text-[13px] font-semibold text-[#0E1A35] whitespace-nowrap">Cancel</span>
+<span class="inline-flex h-10 w-full items-center justify-center rounded-full bg-[#0E1A35] px-4 text-[13px] font-semibold text-white whitespace-nowrap">Reject Application</span>
+</div>
+</div>
+<!-- Preview C: Schedule Interview Dialog -->
+<div class="rounded-[20px] bg-white p-5">
+<h3 class="font-fraunces text-[20px] leading-tight text-[#0E1A35]">Schedule interview</h3>
+<div class="mt-3.5 space-y-3 text-[13px]">
+<div>
+<label class="block text-[12px] font-semibold text-[#0E1A35]/75">Date</label>
+<input aria-label="Preview interview date" class="mt-1 h-10 w-full rounded-[10px] border border-[#0E1A35]/20 bg-white px-3 text-[13px] text-[#0E1A35]" placeholder="DD/MM/YYYY" type="text" value="24/12/2026"/>
+</div>
+<div>
+<label class="block text-[12px] font-semibold text-[#0E1A35]/75">Time</label>
+<select aria-label="Preview interview time" class="mt-1 h-10 w-full rounded-[10px] border border-[#0E1A35]/20 bg-white px-3 py-0 leading-[38px] text-[13px] text-[#0E1A35]">
+<option>10:00 AM</option>
+<option selected="">11:30 AM</option>
+<option>2:00 PM</option>
+<option>4:00 PM</option>
+</select>
+</div>
+<div>
+<label class="block text-[12px] font-semibold text-[#0E1A35]/75">Mode</label>
+<select aria-label="Preview interview mode" class="mt-1 h-10 w-full rounded-[10px] border border-[#0E1A35]/20 bg-white px-3 py-0 leading-[38px] text-[13px] text-[#0E1A35]">
+<option selected="">Video call</option>
+<option>In person</option>
+<option>Phone</option>
+</select>
+</div>
+<div>
+<label class="block text-[12px] font-semibold text-[#0E1A35]/75">Location or link</label>
+<input aria-label="Preview interview location or link" class="mt-1 h-10 w-full rounded-[10px] border border-[#0E1A35]/20 bg-white px-3 text-[13px] text-[#0E1A35]" placeholder="Meeting link or office address" type="text"/>
+</div>
+</div>
+<div class="mt-5 flex flex-col gap-2">
+<span class="inline-flex h-10 w-full items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-4 text-[13px] font-semibold text-[#0E1A35] whitespace-nowrap">Cancel</span>
+<span class="inline-flex h-10 w-full items-center justify-center rounded-full bg-[#1D63EB] px-4 text-[13px] font-semibold text-white whitespace-nowrap">Schedule Interview</span>
+</div>
+</div>
+<!-- Preview D: Shortlist Dialog -->
+<div class="rounded-[20px] bg-white p-5" id="preview-shortlist-dialog">
+<h3 class="font-fraunces text-[20px] leading-tight text-[#0E1A35]">Shortlist this candidate?</h3>
+<p class="mt-2 text-[13px] leading-relaxed text-[#0E1A35]/70">Rahul Mehta will move to Shortlisted for Relationship Manager, Wealth.</p>
+<div class="mt-5 flex flex-col gap-2">
+<span class="inline-flex h-10 w-full items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-4 text-[13px] font-semibold text-[#0E1A35] whitespace-nowrap">Cancel</span>
+<span class="inline-flex h-10 w-full items-center justify-center rounded-full bg-[#1D63EB] px-4 text-[13px] font-semibold text-white whitespace-nowrap">Shortlist Candidate</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-auto border-t border-[#0E1A35]/10 pt-5 text-[13px] text-[#0E1A35]/60">
+<p>© 2026 Sodhani Academy of Fintech Enablers Ltd.</p>
+</footer>
+</main>
+</div>
+<!-- 6. WORKING OVERLAYS -->
+<!-- a) Candidate Details Slide-Over -->
+<div aria-labelledby="drawer-candidate-name" aria-modal="true" class="fixed inset-0 z-[60] hidden justify-end bg-[#0E1A35]/55" id="candidate-drawer-overlay" role="dialog">
+<div class="relative flex h-full w-full max-w-[640px] flex-col overflow-y-auto bg-white p-5 sm:p-7" id="candidate-drawer-panel">
+<button aria-label="Close candidate details" class="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF]" id="drawer-close-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+<!-- Header -->
+<div class="flex flex-wrap items-center justify-between gap-4 pr-10">
+<div class="flex items-center gap-4">
+<img alt="" class="hidden h-16 w-16 shrink-0 rounded-full object-cover border border-[#0E1A35]/10" id="drawer-photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB_HMCViUyw1Vo2UUgvI4sY09MoxEVhmICPuNOkwV3z74xoAIA79-f2AZ9LjR9HwvOv8yvE9RZaZje10G5UGeb-fKISzLCRCOGbInBUpNVdr2AAlqap1lJYdxkL6nyaSlHw_aFuOx7t99PwhQU7IwX5HVxPqOgAkadwd1BaKaWoJGrHoANgzw6tMTgI2_Om3HRLtg8-iHLkEeZAjHppSvPKPDj9ob5vw6gZNszBCHgPGVcc9m--JCiGZ-S4B6SLHE"/>
+<div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#EEF3FF] text-[18px] font-semibold text-[#0E1A35]" id="drawer-initials">PN</div>
+<div>
+<h3 class="font-fraunces text-[24px] leading-tight text-[#0E1A35]" id="drawer-candidate-name">Rahul Mehta</h3>
+<p class="mt-0.5 text-[13px] text-[#0E1A35]/70" id="drawer-candidate-role">Relationship Executive, Navkiran Small Finance Bank</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-semibold text-[#0E1A35]" id="drawer-status-pill">
+<span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Interview Scheduled
+</span>
+</div>
+<!-- Status Management Line -->
+<div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[16px] bg-[#EEF3FF] p-3.5">
+<span class="text-[13px] font-semibold text-[#0E1A35]">Application status</span>
+<div class="flex flex-wrap items-center gap-2.5">
+<select aria-label="Application status" class="h-9 rounded-[10px] border border-[#0E1A35]/20 bg-white px-3 pr-8 py-0 leading-[34px] text-[13px] font-medium text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="drawer-status-select">
+<option value="Applied">Applied</option>
+<option value="Under Review">Under Review</option>
+<option value="Shortlisted">Shortlisted</option>
+<option value="Interview Scheduled">Interview Scheduled</option>
+<option value="Rejected">Rejected</option>
+</select>
+<button class="inline-flex h-9 items-center justify-center rounded-full bg-[#1D63EB] px-4 text-[13px] font-semibold text-white hover:bg-[#123FA8] whitespace-nowrap" id="drawer-update-status-btn" type="button">Update Status</button>
+</div>
+</div>
+<!-- Personal information -->
+<div class="mt-6 border-t border-[#0E1A35]/10 pt-5">
+<h4 class="font-fraunces text-[16px] text-[#0E1A35]">Personal information</h4>
+<div class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 text-[13px]">
+<div>
+<p class="text-[#0E1A35]/60">Email</p>
+<p class="mt-0.5 font-medium text-[#0E1A35] break-all" id="drawer-email">rahul.mehta@example.com</p>
+</div>
+<div>
+<p class="text-[#0E1A35]/60">Phone</p>
+<p class="mt-0.5 font-medium text-[#0E1A35]" id="drawer-phone">+91 98765 43210</p>
+</div>
+<div>
+<p class="text-[#0E1A35]/60">Location</p>
+<p class="mt-0.5 font-medium text-[#0E1A35]" id="drawer-location">Jaipur, Rajasthan</p>
+</div>
+<div>
+<p class="text-[#0E1A35]/60">Date of birth</p>
+<p class="mt-0.5 font-medium text-[#0E1A35]">14 March 2000</p>
+</div>
+</div>
+</div>
+<!-- Applied position -->
+<div class="mt-5 border-t border-[#0E1A35]/10 pt-5">
+<h4 class="font-fraunces text-[16px] text-[#0E1A35]">Applied position</h4>
+<div class="mt-2.5 text-[13px] text-[#0E1A35]/80 space-y-1">
+<p class="font-semibold text-[#0E1A35]" id="drawer-job">Relationship Manager, Wealth</p>
+<p id="drawer-company-loc">Aravali Wealth Partners, Jaipur</p>
+<p id="drawer-applied-date">Applied 18 Dec 2026 · ₹6–8.5 LPA</p>
+</div>
+</div>
+<!-- Education -->
+<div class="mt-5 border-t border-[#0E1A35]/10 pt-5">
+<h4 class="font-fraunces text-[16px] text-[#0E1A35]">Education</h4>
+<div class="mt-2.5 space-y-2.5 text-[13px]">
+<div>
+<p class="font-semibold text-[#0E1A35]">MBA, Finance</p>
+<p class="text-[#0E1A35]/70">University of Rajasthan, 2023</p>
+</div>
+<div>
+<p class="font-semibold text-[#0E1A35]">B.Com, Accounting</p>
+<p class="text-[#0E1A35]/70">St. Wilfred's College, 2021</p>
+</div>
+</div>
+</div>
+<!-- Work experience -->
+<div class="mt-5 border-t border-[#0E1A35]/10 pt-5">
+<h4 class="font-fraunces text-[16px] text-[#0E1A35]">Work experience</h4>
+<div class="mt-2.5 space-y-2.5 text-[13px]">
+<div>
+<p class="font-semibold text-[#0E1A35]">Relationship Executive</p>
+<p class="text-[#0E1A35]/70">Navkiran Small Finance Bank, Jul 2023 – Present</p>
+</div>
+<div>
+<p class="font-semibold text-[#0E1A35]">Accounts Intern</p>
+<p class="text-[#0E1A35]/70">Marudhara Capital Finance, Jan 2023 – Jun 2023</p>
+</div>
+</div>
+</div>
+<!-- Skills -->
+<div class="mt-5 border-t border-[#0E1A35]/10 pt-5">
+<h4 class="font-fraunces text-[16px] text-[#0E1A35]">Skills</h4>
+<div class="mt-2.5 flex flex-wrap gap-2">
+<span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-medium text-[#0E1A35]">Retail banking</span>
+<span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-medium text-[#0E1A35]">Mutual funds</span>
+<span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-medium text-[#0E1A35]">NISM V-A</span>
+<span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-medium text-[#0E1A35]">KYC</span>
+<span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-medium text-[#0E1A35]">Cross-selling</span>
+<span class="rounded-full bg-[#EEF3FF] px-3 py-1 text-[12px] font-medium text-[#0E1A35]">MS Excel</span>
+</div>
+</div>
+<!-- Resume -->
+<div class="mt-5 border-t border-[#0E1A35]/10 pt-5" id="drawer-resume-section">
+<h4 class="font-fraunces text-[16px] text-[#0E1A35]">Resume</h4>
+<div class="mt-3 flex flex-wrap items-center gap-4">
+<div class="flex h-[124px] w-[96px] shrink-0 flex-col gap-1.5 rounded-[8px] border border-[#0E1A35]/15 bg-white p-2.5">
+<p class="text-[9px] font-bold text-[#0E1A35]" id="drawer-resume-thumb-name">Rahul Mehta</p>
+<div class="h-1 w-full rounded bg-[#0E1A35]/15"></div>
+<div class="h-1 w-4/5 rounded bg-[#0E1A35]/15"></div>
+<div class="mt-1 h-1 w-full rounded bg-[#0E1A35]/15"></div>
+<div class="h-1 w-3/4 rounded bg-[#0E1A35]/15"></div>
+<div class="h-1 w-5/6 rounded bg-[#0E1A35]/15"></div>
+<div class="mt-1 h-1 w-full rounded bg-[#0E1A35]/15"></div>
+<div class="h-1 w-2/3 rounded bg-[#0E1A35]/15"></div>
+</div>
+<div>
+<p class="text-[13px] font-semibold text-[#0E1A35]" id="drawer-resume-filename">Rahul_Mehta_Resume.pdf</p>
+<p class="mt-0.5 text-[12px] text-[#0E1A35]/60">248 KB, uploaded 12 Aug 2026</p>
+<div class="mt-3 flex flex-wrap items-center gap-2">
+<button class="inline-flex h-8 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-3.5 text-[12px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">View Resume</button>
+<button class="inline-flex h-8 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-3.5 text-[12px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">Download</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Application timeline -->
+<div class="mt-5 border-t border-[#0E1A35]/10 pt-5">
+<h4 class="font-fraunces text-[16px] text-[#0E1A35]">Application timeline</h4>
+<div class="relative mt-3 space-y-3.5 pl-5 before:absolute before:left-[5px] before:top-1.5 before:bottom-1.5 before:w-px before:bg-[#0E1A35]/15" id="drawer-timeline-list">
+<div class="relative text-[13px]">
+<span class="absolute -left-5 top-1.5 h-2.5 w-2.5 rounded-full bg-[#0E1A35]"></span>
+<p class="font-semibold text-[#0E1A35]">Applied</p>
+<p class="text-[12px] text-[#0E1A35]/60" id="drawer-timeline-applied">18 Dec 2026</p>
+</div>
+<div class="relative text-[13px]">
+<span class="absolute -left-5 top-1.5 h-2.5 w-2.5 rounded-full bg-[#0E1A35]"></span>
+<p class="font-semibold text-[#0E1A35]">Under review</p>
+<p class="text-[12px] text-[#0E1A35]/60">19 Dec 2026</p>
+</div>
+<div class="relative text-[13px]">
+<span class="absolute -left-5 top-1.5 h-2.5 w-2.5 rounded-full bg-[#0E1A35]"></span>
+<p class="font-semibold text-[#0E1A35]">Shortlisted</p>
+<p class="text-[12px] text-[#0E1A35]/60">20 Dec 2026</p>
+</div>
+<div class="relative text-[13px]">
+<span class="absolute -left-5 top-1.5 h-2.5 w-2.5 rounded-full bg-[#1D63EB]"></span>
+<p class="font-semibold text-[#0E1A35]">Interview scheduled</p>
+<p class="text-[12px] text-[#0E1A35]/60">21 Dec 2026 · Video call on 24 Dec 2026, 11:30 AM</p>
+</div>
+</div>
+</div>
+<!-- Internal remarks -->
+<div class="mt-5 border-t border-[#0E1A35]/10 pt-5" id="drawer-remarks-section">
+<div class="flex items-center justify-between gap-2">
+<h4 class="font-fraunces text-[16px] text-[#0E1A35]">Internal remarks</h4>
+<span class="text-[12px] text-[#0E1A35]/60">Visible only to admins</span>
+</div>
+<div class="mt-3 space-y-2.5" id="drawer-remarks-list">
+<div class="rounded-[12px] bg-[#EEF3FF] p-3.5 text-[13px]">
+<p class="text-[#0E1A35]">Strong customer portfolio and NISM certified. Good fit for the Jaipur desk.</p>
+<p class="mt-1.5 text-[12px] font-medium text-[#0E1A35]/60">Neha Sharma, 20 Dec 2026</p>
+</div>
+</div>
+<div class="mt-3">
+<textarea aria-label="Add a remark for your team" class="w-full rounded-[12px] border border-[#0E1A35]/20 bg-white p-3 text-[13px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none" id="drawer-remark-input" placeholder="Add a remark for your team" rows="2"></textarea>
+<div class="mt-2 flex justify-end">
+<button class="inline-flex h-8 items-center justify-center rounded-full bg-[#0E1A35] px-4 text-[12px] font-semibold text-white hover:bg-[#123FA8]" id="drawer-add-remark-btn" type="button">Add Remark</button>
+</div>
+</div>
+</div>
+<!-- Footer buttons -->
+<div class="mt-6 flex flex-col gap-2.5 border-t border-[#0E1A35]/10 pt-5 sm:flex-row sm:flex-wrap sm:justify-end">
+<button class="inline-flex h-10 w-full items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF] sm:w-auto" id="drawer-reject-btn" type="button">Reject Application</button>
+<button class="inline-flex h-10 w-full items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF] sm:w-auto" id="drawer-schedule-btn" type="button">Schedule Interview</button>
+<button class="inline-flex h-10 w-full items-center justify-center rounded-full bg-[#1D63EB] px-5 text-[13px] font-semibold text-white hover:bg-[#123FA8] sm:w-auto" id="drawer-shortlist-btn" type="button">Shortlist Candidate</button>
+</div>
+</div>
+</div>
+<!-- b) Small Dialogs Overlay (440px) -->
+<div class="fixed inset-0 z-[70] hidden items-center justify-center bg-[#0E1A35]/55 p-4" id="dialog-overlay">
+<!-- Reject Dialog -->
+<div aria-labelledby="reject-dialog-title" aria-modal="true" class="hidden w-full max-w-[440px] rounded-[24px] bg-white p-6" id="reject-dialog" role="dialog">
+<h3 class="font-fraunces text-[22px] leading-tight text-[#0E1A35]" id="reject-dialog-title">Reject this application?</h3>
+<p class="mt-2 text-[14px] leading-relaxed text-[#0E1A35]/70" id="reject-dialog-desc"></p>
+<div class="mt-4">
+<label class="block text-[12px] font-semibold text-[#0E1A35]/75" for="reject-reason-select">Reason (internal)</label>
+<select class="mt-1.5 h-10 w-full rounded-[10px] border border-[#0E1A35]/20 bg-white px-3 py-0 leading-[38px] text-[13px] font-medium text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="reject-reason-select">
+<option>Experience does not match</option>
+<option>Salary expectation</option>
+<option>Position filled</option>
+<option>Other</option>
+</select>
+</div>
+<div class="mt-6 flex flex-wrap items-center justify-end gap-2.5">
+<button class="dialog-cancel inline-flex h-10 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">Cancel</button>
+<button class="dialog-confirm inline-flex h-10 items-center justify-center rounded-full bg-[#0E1A35] px-5 text-[13px] font-semibold text-white" type="button">Reject Application</button>
+</div>
+</div>
+<!-- Shortlist Dialog -->
+<div aria-labelledby="shortlist-dialog-title" aria-modal="true" class="hidden w-full max-w-[440px] rounded-[24px] bg-white p-6" id="shortlist-dialog" role="dialog">
+<h3 class="font-fraunces text-[22px] leading-tight text-[#0E1A35]" id="shortlist-dialog-title">Shortlist this candidate?</h3>
+<p class="mt-2 text-[14px] leading-relaxed text-[#0E1A35]/70" id="shortlist-dialog-desc"></p>
+<div class="mt-6 flex flex-wrap items-center justify-end gap-2.5">
+<button class="dialog-cancel inline-flex h-10 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">Cancel</button>
+<button class="dialog-confirm inline-flex h-10 items-center justify-center rounded-full bg-[#1D63EB] px-5 text-[13px] font-semibold text-white hover:bg-[#123FA8]" type="button">Shortlist Candidate</button>
+</div>
+</div>
+<!-- Schedule Interview Dialog -->
+<div aria-labelledby="schedule-dialog-title" aria-modal="true" class="hidden w-full max-w-[440px] rounded-[24px] bg-white p-6" id="schedule-dialog" role="dialog">
+<h3 class="font-fraunces text-[22px] leading-tight text-[#0E1A35]" id="schedule-dialog-title">Schedule interview</h3>
+<p class="mt-1 text-[13px] text-[#0E1A35]/65" id="schedule-dialog-subtitle"></p>
+<div class="mt-4 space-y-3 text-[13px]">
+<div>
+<label class="block text-[12px] font-semibold text-[#0E1A35]/75" for="schedule-date-input">Date</label>
+<input class="mt-1 h-10 w-full rounded-[10px] border border-[#0E1A35]/20 bg-white px-3 text-[13px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="schedule-date-input" placeholder="DD/MM/YYYY" type="text"/>
+</div>
+<div>
+<label class="block text-[12px] font-semibold text-[#0E1A35]/75" for="schedule-time-select">Time</label>
+<select class="mt-1 h-10 w-full rounded-[10px] border border-[#0E1A35]/20 bg-white px-3 py-0 leading-[38px] text-[13px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="schedule-time-select">
+<option>10:00 AM</option>
+<option>11:30 AM</option>
+<option>2:00 PM</option>
+<option>4:00 PM</option>
+</select>
+</div>
+<div>
+<label class="block text-[12px] font-semibold text-[#0E1A35]/75" for="schedule-mode-select">Mode</label>
+<select class="mt-1 h-10 w-full rounded-[10px] border border-[#0E1A35]/20 bg-white px-3 py-0 leading-[38px] text-[13px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="schedule-mode-select">
+<option>Video call</option>
+<option>In person</option>
+<option>Phone</option>
+</select>
+</div>
+<div>
+<label class="block text-[12px] font-semibold text-[#0E1A35]/75" for="schedule-location-input">Location or link</label>
+<input class="mt-1 h-10 w-full rounded-[10px] border border-[#0E1A35]/20 bg-white px-3 text-[13px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="schedule-location-input" placeholder="Meeting link or office address" type="text"/>
+</div>
+</div>
+<div class="mt-6 flex flex-wrap items-center justify-end gap-2.5">
+<button class="dialog-cancel inline-flex h-10 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">Cancel</button>
+<button class="dialog-confirm inline-flex h-10 items-center justify-center rounded-full bg-[#1D63EB] px-5 text-[13px] font-semibold text-white hover:bg-[#123FA8]" type="button">Schedule Interview</button>
+</div>
+</div>
+</div>
+<script>
+    (function () {
+      const profileBtn = document.getElementById('profile-menu-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      const sidebar = document.getElementById('sidebar');
+      const sidebarOpen = document.getElementById('sidebar-open');
+      const sidebarClose = document.getElementById('sidebar-close');
+      const backdrop = document.getElementById('sidebar-backdrop');
+
+      if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = !profileDropdown.classList.contains('hidden');
+          profileDropdown.classList.toggle('hidden', isOpen);
+          profileBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!profileDropdown.contains(e.target) && !profileBtn.contains(e.target)) {
+            profileDropdown.classList.add('hidden');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      function openDrawer() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+
+      function closeDrawer() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      if (sidebarOpen) sidebarOpen.addEventListener('click', openDrawer);
+      if (sidebarClose) sidebarClose.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+      // Reset Filters
+      const resetBtn = document.getElementById('reset-filters-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          document.getElementById('filter-search').value = '';
+          document.getElementById('filter-position').selectedIndex = 0;
+          document.getElementById('filter-status').selectedIndex = 0;
+          document.getElementById('filter-date').selectedIndex = 0;
+          document.getElementById('filter-experience').selectedIndex = 0;
+        });
+      }
+
+      // Row action menus
+      function closeAllRowMenus() {
+        document.querySelectorAll('.row-menu').forEach(function (menu) {
+          menu.classList.add('hidden');
+        });
+        document.querySelectorAll('.row-more-btn').forEach(function (btn) {
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      document.querySelectorAll('.row-more-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const menu = btn.nextElementSibling;
+          const isOpen = !menu.classList.contains('hidden');
+          closeAllRowMenus();
+          if (!isOpen) {
+            menu.classList.remove('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.row-menu') && !e.target.closest('.row-more-btn')) {
+          closeAllRowMenus();
+        }
+      });
+
+      // Candidate Details Slide-Over
+      const drawerOverlay = document.getElementById('candidate-drawer-overlay');
+      const drawerPanel = document.getElementById('candidate-drawer-panel');
+      const drawerCloseBtn = document.getElementById('drawer-close-btn');
+      const drawerPhoto = document.getElementById('drawer-photo');
+      const drawerInitials = document.getElementById('drawer-initials');
+      const drawerName = document.getElementById('drawer-candidate-name');
+      const drawerRole = document.getElementById('drawer-candidate-role');
+      const drawerEmail = document.getElementById('drawer-email');
+      const drawerPhone = document.getElementById('drawer-phone');
+      const drawerLocation = document.getElementById('drawer-location');
+      const drawerJob = document.getElementById('drawer-job');
+      const drawerAppliedDate = document.getElementById('drawer-applied-date');
+      const drawerTimelineList = document.getElementById('drawer-timeline-list');
+      const drawerResumeThumbName = document.getElementById('drawer-resume-thumb-name');
+      const drawerResumeFilename = document.getElementById('drawer-resume-filename');
+      const drawerStatusPill = document.getElementById('drawer-status-pill');
+      const drawerStatusSelect = document.getElementById('drawer-status-select');
+
+      let currentRow = null;
+      let currentRowData = { name: 'Rahul Mehta', job: 'Relationship Manager, Wealth' };
+
+      function getInitials(name) {
+        return name.split(' ').map(function (p) { return p[0]; }).slice(0, 2).join('').toUpperCase();
+      }
+
+      function setStatusPillStyle(pillEl, status, isTablePill) {
+        let dotClass = 'bg-[#1D63EB]';
+        let pillClass = isTablePill
+          ? 'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#0E1A35] '
+          : 'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-[12px] font-semibold text-[#0E1A35] ';
+        if (status === 'Applied') {
+          pillClass += 'border border-[#0E1A35]/15 bg-white';
+          dotClass = 'border-[1.5px] border-[#1D63EB]';
+        } else if (status === 'Under Review') {
+          pillClass += 'border border-[#0E1A35]/15 bg-white';
+          dotClass = 'bg-[#123FA8]';
+        } else if (status === 'Shortlisted') {
+          pillClass += 'bg-[#F3ECDF]';
+          dotClass = 'bg-[#D99A2B]';
+        } else if (status === 'Interview Scheduled') {
+          pillClass += 'bg-[#EEF3FF]';
+          dotClass = 'bg-[#1D63EB]';
+        } else {
+          pillClass += 'border border-[#0E1A35]/15 bg-white';
+          dotClass = 'bg-[#0E1A35]/40';
+        }
+        pillEl.className = pillClass;
+        pillEl.innerHTML = '<span class="h-1.5 w-1.5 rounded-full ' + dotClass + '"></span>' + status;
+      }
+
+      function renderTimeline(status, appliedDate, isRahul) {
+        let steps = ['Applied'];
+        if (status === 'Under Review') {
+          steps = ['Applied', 'Under review'];
+        } else if (status === 'Shortlisted') {
+          steps = ['Applied', 'Under review', 'Shortlisted'];
+        } else if (status === 'Interview Scheduled') {
+          steps = ['Applied', 'Under review', 'Shortlisted', 'Interview scheduled'];
+        } else if (status === 'Rejected') {
+          steps = ['Applied', 'Under review', 'Rejected'];
+        }
+
+        const rahulDates = {
+          'Applied': appliedDate,
+          'Under review': '19 Dec 2026',
+          'Shortlisted': '20 Dec 2026',
+          'Interview scheduled': '21 Dec 2026 · Video call on 24 Dec 2026, 11:30 AM',
+          'Rejected': '21 Dec 2026'
+        };
+
+        drawerTimelineList.innerHTML = steps.map(function (step, idx) {
+          const isLast = idx === steps.length - 1;
+          const dotColor = isLast && status === 'Interview Scheduled' ? 'bg-[#1D63EB]' : 'bg-[#0E1A35]';
+          let dateHtml = '';
+          if (step === 'Applied') {
+            dateHtml = '<p class="text-[12px] text-[#0E1A35]/60">' + appliedDate + '</p>';
+          } else if (isRahul) {
+            dateHtml = '<p class="text-[12px] text-[#0E1A35]/60">' + rahulDates[step] + '</p>';
+          }
+          return '<div class="relative text-[13px]">' +
+            '<span class="absolute -left-5 top-1.5 h-2.5 w-2.5 rounded-full ' + dotColor + '"></span>' +
+            '<p class="font-semibold text-[#0E1A35]">' + step + '</p>' +
+            dateHtml +
+            '</div>';
+        }).join('');
+      }
+
+      function updateRowStatus(row, newStatus) {
+        if (!row) return;
+        row.dataset.status = newStatus;
+        const rowPill = row.querySelector('.shrink-0 span');
+        if (rowPill) {
+          setStatusPillStyle(rowPill, newStatus, true);
+        }
+        if (currentRow === row) {
+          setStatusPillStyle(drawerStatusPill, newStatus, false);
+          drawerStatusSelect.value = newStatus;
+          renderTimeline(newStatus, row.dataset.date, row.dataset.name === 'Rahul Mehta');
+        }
+      }
+
+      function openCandidateDrawer(row, scrollTargetId) {
+        closeAllRowMenus();
+        currentRow = row;
+        const d = row.dataset;
+        currentRowData = { name: d.name, job: d.job };
+
+        if (d.name === 'Rahul Mehta') {
+          drawerPhoto.classList.remove('hidden');
+          drawerInitials.classList.add('hidden');
+        } else {
+          drawerPhoto.classList.add('hidden');
+          drawerInitials.classList.remove('hidden');
+          drawerInitials.textContent = getInitials(d.name);
+        }
+
+        drawerName.textContent = d.name;
+        drawerRole.textContent = d.job;
+        drawerEmail.textContent = d.email;
+        drawerPhone.textContent = d.phone;
+        drawerLocation.textContent = d.location;
+        drawerJob.textContent = d.job;
+        drawerAppliedDate.textContent = 'Applied ' + d.date + ' · ₹6–8.5 LPA';
+        drawerResumeThumbName.textContent = d.name;
+        drawerResumeFilename.textContent = d.name.replace(/\s+/g, '_') + '_Resume.pdf';
+
+        setStatusPillStyle(drawerStatusPill, d.status, false);
+        drawerStatusSelect.value = d.status;
+        renderTimeline(d.status, d.date, d.name === 'Rahul Mehta');
+
+        drawerOverlay.classList.remove('hidden');
+        drawerOverlay.classList.add('flex');
+
+        if (scrollTargetId) {
+          const target = document.getElementById(scrollTargetId);
+          if (target) {
+            setTimeout(function () {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 50);
+          }
+        } else {
+          drawerPanel.scrollTop = 0;
+        }
+      }
+
+      function closeCandidateDrawer() {
+        drawerOverlay.classList.add('hidden');
+        drawerOverlay.classList.remove('flex');
+      }
+
+      if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeCandidateDrawer);
+      if (drawerOverlay) {
+        drawerOverlay.addEventListener('click', function (e) {
+          if (e.target === drawerOverlay) closeCandidateDrawer();
+        });
+      }
+
+      document.getElementById('drawer-update-status-btn').addEventListener('click', function () {
+        updateRowStatus(currentRow, drawerStatusSelect.value);
+      });
+
+      document.getElementById('drawer-add-remark-btn').addEventListener('click', function () {
+        const input = document.getElementById('drawer-remark-input');
+        const text = input.value.trim();
+        if (!text) return;
+        const list = document.getElementById('drawer-remarks-list');
+        const item = document.createElement('div');
+        item.className = 'rounded-[12px] bg-[#EEF3FF] p-3.5 text-[13px]';
+        item.innerHTML = '<p class="text-[#0E1A35]"></p><p class="mt-1.5 text-[12px] font-medium text-[#0E1A35]/60">Neha Sharma, Just now</p>';
+        item.querySelector('p').textContent = text;
+        list.appendChild(item);
+        input.value = '';
+      });
+
+      document.querySelectorAll('.action-view-profile').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openCandidateDrawer(btn.closest('.app-row'), null);
+        });
+      });
+
+      document.querySelectorAll('.action-view-resume').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openCandidateDrawer(btn.closest('.app-row'), 'drawer-resume-section');
+        });
+      });
+
+      document.querySelectorAll('.action-remarks').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openCandidateDrawer(btn.closest('.app-row'), 'drawer-remarks-section');
+        });
+      });
+
+      // Small Dialogs
+      const dialogOverlay = document.getElementById('dialog-overlay');
+      const rejectDialog = document.getElementById('reject-dialog');
+      const shortlistDialog = document.getElementById('shortlist-dialog');
+      const scheduleDialog = document.getElementById('schedule-dialog');
+      const rejectDesc = document.getElementById('reject-dialog-desc');
+      const shortlistDesc = document.getElementById('shortlist-dialog-desc');
+      const scheduleSubtitle = document.getElementById('schedule-dialog-subtitle');
+
+      function openSmallDialog(type, row) {
+        closeAllRowMenus();
+        currentRow = row;
+        const name = row.dataset.name;
+        const job = row.dataset.job;
+        currentRowData = { name: name, job: job };
+
+        rejectDialog.classList.add('hidden');
+        shortlistDialog.classList.add('hidden');
+        scheduleDialog.classList.add('hidden');
+
+        if (type === 'reject') {
+          rejectDesc.textContent = name + ' will be told that ' + job + ' is not moving forward. You can change the status later.';
+          rejectDialog.classList.remove('hidden');
+        } else if (type === 'shortlist') {
+          shortlistDesc.textContent = name + ' will move to Shortlisted for ' + job + '.';
+          shortlistDialog.classList.remove('hidden');
+        } else if (type === 'schedule') {
+          scheduleSubtitle.textContent = name + ' · ' + job;
+          scheduleDialog.classList.remove('hidden');
+        }
+
+        dialogOverlay.classList.remove('hidden');
+        dialogOverlay.classList.add('flex');
+      }
+
+      function closeSmallDialogs() {
+        dialogOverlay.classList.add('hidden');
+        dialogOverlay.classList.remove('flex');
+        rejectDialog.classList.add('hidden');
+        shortlistDialog.classList.add('hidden');
+        scheduleDialog.classList.add('hidden');
+      }
+
+      document.querySelectorAll('.action-reject').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openSmallDialog('reject', btn.closest('.app-row'));
+        });
+      });
+
+      document.querySelectorAll('.action-shortlist').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openSmallDialog('shortlist', btn.closest('.app-row'));
+        });
+      });
+
+      document.querySelectorAll('.action-schedule').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openSmallDialog('schedule', btn.closest('.app-row'));
+        });
+      });
+
+      document.getElementById('drawer-reject-btn').addEventListener('click', function () {
+        if (currentRow) openSmallDialog('reject', currentRow);
+      });
+      document.getElementById('drawer-schedule-btn').addEventListener('click', function () {
+        if (currentRow) openSmallDialog('schedule', currentRow);
+      });
+      document.getElementById('drawer-shortlist-btn').addEventListener('click', function () {
+        if (currentRow) openSmallDialog('shortlist', currentRow);
+      });
+
+      rejectDialog.querySelector('.dialog-confirm').addEventListener('click', function () {
+        updateRowStatus(currentRow, 'Rejected');
+        closeSmallDialogs();
+      });
+
+      shortlistDialog.querySelector('.dialog-confirm').addEventListener('click', function () {
+        updateRowStatus(currentRow, 'Shortlisted');
+        closeSmallDialogs();
+      });
+
+      scheduleDialog.querySelector('.dialog-confirm').addEventListener('click', function () {
+        updateRowStatus(currentRow, 'Interview Scheduled');
+        closeSmallDialogs();
+      });
+
+      document.querySelectorAll('.dialog-cancel').forEach(function (btn) {
+        btn.addEventListener('click', closeSmallDialogs);
+      });
+
+      dialogOverlay.addEventListener('click', function (e) {
+        if (e.target === dialogOverlay) closeSmallDialogs();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeAllRowMenus();
+          closeSmallDialogs();
+          closeCandidateDrawer();
+        }
+      });
+    })();
+  </script>
+</body></html>

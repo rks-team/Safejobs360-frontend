@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeJobs360 - Signup</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1D63EB",
+            "background-light": "#f6f6f8",
+            "background-dark": "#101622",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #0E1A35;
+      background-color: #FFFFFF;
+      margin: 0;
+      padding: 0;
+    }
+    .font-fraunces {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .input-field {
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid rgba(14, 26, 53, 0.16);
+      font-size: 15px;
+      color: #0E1A35;
+      background-color: #FFFFFF;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .input-field::placeholder {
+      color: rgba(14, 26, 53, 0.4);
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: #1D63EB;
+      box-shadow: 0 0 0 3px rgba(29, 99, 235, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-white antialiased">
+<div class="w-full max-w-[1440px] mx-auto min-h-[1500px] flex flex-row bg-white">
+<!-- LEFT PANEL -->
+<aside class="w-[600px] shrink-0 bg-[#0B1630] text-white relative">
+<div class="sticky top-0 h-[900px] px-[64px] pt-[48px] pb-[48px] flex flex-col justify-between" style="padding-left: 56px; padding-right: 56px;">
+<!-- Top: Logo & Wordmark -->
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-white flex items-center justify-center shrink-0">
+<svg aria-label="SAFE" class="h-[30px] w-auto" role="img" viewbox="0 0 582 628" xmlns="http://www.w3.org/2000/svg"><path d="M2 315 L536 2 L504 182 L291 308 C225 284 120 280 2 315 Z" fill="#3A86AD"></path><path d="M52 475 L298 332 C395 350 436 430 431 525 C335 442 190 440 52 475 Z" fill="#3A86AD"></path><path d="M320 316 L500 208 L446 461 C430 385 392 338 320 316 Z" fill="#155892"></path><path d="M523 200 L580 167 L493 627 C485 598 470 570 449 547 Z" fill="#3A86AD"></path><text fill="#155892" font-family="Plus Jakarta Sans, sans-serif" font-size="108" font-style="italic" font-weight="600" textlength="290" x="92" y="601">SAFE</text></svg>
+</div>
+<div class="w-[1px] h-7 bg-white/20"></div>
+<div class="font-fraunces text-[22px] leading-none">
+<span class="text-white">Jobs</span><span class="text-[#F2D49A]">360</span>
+</div>
+</div>
+<!-- Middle: Headline & Value Props -->
+<div class="my-auto">
+<div class="w-[56px] h-[3px] bg-[#D99A2B] mb-7"></div>
+<h2 class="font-fraunces text-[52px] leading-[1.08] text-white mb-10" style="font-size: 44px;"><span style="display: block; white-space: nowrap;">One profile for every</span><span style="display: block; white-space: nowrap;">finance career move</span></h2>
+<div class="space-y-5">
+<div class="flex items-center gap-4">
+<div class="w-6 h-6 rounded-full bg-white/12 flex items-center justify-center shrink-0" style="width: 24px; height: 24px; border-radius: 9999px; background-color: rgba(255, 255, 255, 0.12);">
+<svg class="w-3.5 h-3.5 text-[#F2D49A]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</div>
+<p class="text-[16px] text-white/85 leading-snug">Apply in minutes, with your details filled in for you</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-6 h-6 rounded-full bg-white/12 flex items-center justify-center shrink-0" style="width: 24px; height: 24px; border-radius: 9999px; background-color: rgba(255, 255, 255, 0.12);">
+<svg class="w-3.5 h-3.5 text-[#F2D49A]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</div>
+<p class="text-[16px] text-white/85 leading-snug">Save jobs and come back to them later</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-6 h-6 rounded-full bg-white/12 flex items-center justify-center shrink-0" style="width: 24px; height: 24px; border-radius: 9999px; background-color: rgba(255, 255, 255, 0.12);">
+<svg class="w-3.5 h-3.5 text-[#F2D49A]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</div>
+<p class="text-[16px] text-white/85 leading-snug">Keep every application in one place</p>
+</div>
+</div>
+</div>
+<!-- Bottom: Entity -->
+<div class="text-[13px] text-white/50">
+          Sodhani Academy of Fintech Enablers Ltd.
+        </div>
+</div>
+</aside>
+<!-- RIGHT PANEL -->
+<main class="flex-1 bg-white relative pb-24">
+<!-- Top right link -->
+<a class="absolute top-[48px] right-[44px] text-[14px] font-semibold text-[#0E1A35]/60 hover:text-[#0E1A35] transition-colors" href="#">
+        ← Back to jobs
+      </a>
+<!-- Centred 480px column starting 140px from top -->
+<div class="w-[480px] mx-auto pt-[140px]">
+<h1 class="font-fraunces text-[48px] leading-[1.1] text-[#0E1A35] mb-4">
+          Create Your Account
+        </h1>
+<p class="text-[16px] leading-[1.6] text-[#0E1A35]/65 mb-10">
+          Join SafeJobs360 to apply for jobs in banking, broking, insurance and accounts. Your details fill in each application for you, and your saved jobs stay in one place.
+        </p>
+<form class="space-y-6" id="signup-form" onsubmit="event.preventDefault();">
+<!-- Personal information -->
+<div>
+<h2 class="font-fraunces text-[19px] text-[#0E1A35] mb-5">Personal information</h2>
+<div class="space-y-5">
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35] mb-2" for="full-name">Full name</label>
+<input autocomplete="name" class="input-field w-full px-4" id="full-name" style="height: 48px; border-radius: 12px; border: 1px solid rgba(14, 26, 53, 0.15); background-color: #FFFFFF;" type="text"/>
+</div>
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35] mb-2" for="email">Email address</label>
+<input autocomplete="email" class="input-field w-full px-4" id="email" placeholder="name@example.com…" style="height: 48px; border-radius: 12px; border: 1px solid rgba(14, 26, 53, 0.15); background-color: #FFFFFF;" type="email"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35] mb-2" for="mobile">Mobile number</label>
+<div class="flex h-[48px] rounded-[12px] border border-[#0E1A35]/16 overflow-hidden focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10 transition-all">
+<div class="bg-[#EEF3FF] px-3.5 flex items-center justify-center text-[14px] font-semibold text-[#0E1A35] border-r border-[#0E1A35]/10 shrink-0">
+                      +91
+                    </div>
+<input class="w-full px-3.5 text-[15px] text-[#0E1A35] placeholder:text-[#0E1A35]/40 focus:outline-none border-none" id="mobile" placeholder="98765 43210…" type="tel"/>
+</div>
+</div>
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35] mb-2" for="location">Current location</label>
+<input class="input-field w-full px-4" id="location" placeholder="City or town…" style="height: 48px; border-radius: 12px; border: 1px solid rgba(14, 26, 53, 0.15); background-color: #FFFFFF;" type="text"/>
+</div>
+</div>
+</div>
+</div>
+<hr class="border-t border-[#0E1A35]/10 my-7"/>
+<!-- Account credentials -->
+<div>
+<h2 class="font-fraunces text-[19px] text-[#0E1A35] mb-5">Account credentials</h2>
+<div class="space-y-5">
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35] mb-2" for="password">Password</label>
+<div class="relative">
+<input autocomplete="new-password" class="input-field w-full pl-4 pr-11" id="password" style="height: 48px; border-radius: 12px; border: 1px solid rgba(14, 26, 53, 0.15); background-color: #FFFFFF;" type="password"/>
+<button aria-label="Toggle password visibility" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#0E1A35]/45 hover:text-[#0E1A35] transition-colors" onclick="togglePassword('password', this)" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+<circle cx="12" cy="12" r="3"></circle>
+</svg>
+</button>
+</div>
+<!-- Strength bars & label -->
+<div class="flex items-center justify-between gap-3 mt-3">
+<div class="flex items-center gap-1.5 flex-1">
+<div class="h-1 flex-1 rounded-full bg-[#0E1A35]/10 transition-colors" id="bar-1"></div>
+<div class="h-1 flex-1 rounded-full bg-[#0E1A35]/10 transition-colors" id="bar-2"></div>
+<div class="h-1 flex-1 rounded-full bg-[#0E1A35]/10 transition-colors" id="bar-3"></div>
+<div class="h-1 flex-1 rounded-full bg-[#0E1A35]/10 transition-colors" id="bar-4"></div>
+</div>
+<span class="text-[12px] text-[#0E1A35]/45 shrink-0" id="strength-label">Strength</span>
+</div>
+<!-- Criteria -->
+<div class="flex items-center gap-5 mt-2.5 text-[12px] text-[#0E1A35]/55">
+<div class="flex items-center gap-1.5" id="crit-len">
+<span class="w-3.5 h-3.5 rounded-full border border-[#0E1A35]/25 inline-flex items-center justify-center"></span>
+<span>At least 8 characters</span>
+</div>
+<div class="flex items-center gap-1.5" id="crit-letter">
+<span class="w-3.5 h-3.5 rounded-full border border-[#0E1A35]/25 inline-flex items-center justify-center"></span>
+<span>A letter</span>
+</div>
+<div class="flex items-center gap-1.5" id="crit-num">
+<span class="w-3.5 h-3.5 rounded-full border border-[#0E1A35]/25 inline-flex items-center justify-center"></span>
+<span>A number</span>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35] mb-2" for="confirm-password">Confirm password</label>
+<div class="relative">
+<input autocomplete="new-password" class="input-field w-full pl-4 pr-11" id="confirm-password" style="height: 48px; border-radius: 12px; border: 1px solid rgba(14, 26, 53, 0.15); background-color: #FFFFFF;" type="password"/>
+<button aria-label="Toggle confirm password visibility" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#0E1A35]/45 hover:text-[#0E1A35] transition-colors" onclick="togglePassword('confirm-password', this)" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+<circle cx="12" cy="12" r="3"></circle>
+</svg>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Terms checkbox box -->
+<div class="bg-[#EEF3FF] rounded-[16px] p-4 flex items-start gap-3">
+<input class="mt-0.5 w-4 h-4 rounded border-[#0E1A35]/25 bg-white text-primary focus:ring-primary/20 cursor-pointer shrink-0" id="terms" style="width: 20px; height: 20px; border-radius: 5px; border: 1px solid #CBD5E1; background-color: #FFFFFF;" type="checkbox"/>
+<label class="text-[14px] leading-[1.5] text-[#0E1A35]/80 cursor-pointer" for="terms">
+              I agree to the <a class="text-primary font-semibold hover:underline" href="#">Terms &amp; Conditions</a> and have read the <a class="text-primary font-semibold hover:underline" href="#">Privacy Policy</a>.
+            </label>
+</div>
+<!-- Primary CTA -->
+<button class="w-full h-[56px] rounded-full bg-primary hover:bg-[#1552C9] active:scale-[0.99] transition-all flex items-center justify-between pl-[28px] pr-2 text-white font-semibold text-[16px]" type="submit">
+<span>Create Account</span>
+<span class="w-[40px] h-[40px] rounded-full bg-white flex items-center justify-center shrink-0">
+<svg class="w-4 h-4 text-[#0E1A35]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" viewbox="0 0 24 24">
+<line x1="5" x2="19" y1="12" y2="12"></line>
+<polyline points="12 5 19 12 12 19"></polyline>
+</svg>
+</span>
+</button>
+<!-- Divider with "or" -->
+<div class="flex items-center gap-4 py-1">
+<div class="h-[1px] flex-1 bg-[#0E1A35]/10"></div>
+<span class="text-[13px] text-[#0E1A35]/45">or</span>
+<div class="h-[1px] flex-1 bg-[#0E1A35]/10"></div>
+</div>
+<!-- Google Sign up -->
+<div class="flex justify-center">
+<button class="w-[320px] h-[40px] rounded-full bg-white border border-[#0E1A35]/16 hover:bg-[#EEF3FF]/50 transition-colors flex items-center justify-center relative px-4 text-[14px] font-semibold text-[#0E1A35]" type="button">
+<svg class="w-4 h-4 absolute left-4" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+<span>Sign up with Google</span>
+</button>
+</div>
+<hr class="border-t border-[#0E1A35]/10"/>
+<!-- Sign in link -->
+<div class="text-center text-[14px] text-[#0E1A35]/65">
+            Already have an account? <a class="text-primary font-semibold hover:underline ml-1" href="#">Sign In</a>
+</div>
+<!-- Footer legal links -->
+<div class="flex items-center justify-center gap-6 text-[13px] text-[#0E1A35]/50 pt-1">
+<a class="hover:text-[#0E1A35] transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-[#0E1A35] transition-colors" href="#">Terms &amp; Conditions</a>
+</div>
+</form>
+</div>
+</main>
+</div>
+<!-- Fixed 56px round navy chat button -->
+<button aria-label="Open support chat" class="fixed bottom-6 right-6 w-[56px] h-[56px] rounded-full bg-[#0E1A35] text-white flex items-center justify-center shadow-lg hover:bg-[#16274D] transition-colors" type="button">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+</svg>
+</button>
+<script>
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      btn.classList.toggle('text-primary', isPassword);
+    }
+
+    const passwordInput = document.getElementById('password');
+    passwordInput.addEventListener('input', function () {
+      const val = this.value;
+      const hasLen = val.length >= 8;
+      const hasLetter = /[a-zA-Z]/.test(val);
+      const hasNum = /[0-9]/.test(val);
+
+      const score = [hasLen, hasLetter, hasNum, val.length >= 12].filter(Boolean).length;
+      const bars = ['bar-1', 'bar-2', 'bar-3', 'bar-4'];
+
+      bars.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (idx < score) {
+          el.classList.remove('bg-[#0E1A35]/10');
+          el.classList.add('bg-primary');
+        } else {
+          el.classList.add('bg-[#0E1A35]/10');
+          el.classList.remove('bg-primary');
+        }
+      });
+
+      const updateCrit = (id, met) => {
+        const el = document.getElementById(id);
+        const dot = el.querySelector('span:first-child');
+        if (met) {
+          el.classList.remove('text-[#0E1A35]/55');
+          el.classList.add('text-[#0E1A35]');
+          dot.classList.remove('border-[#0E1A35]/25');
+          dot.classList.add('border-primary', 'bg-primary');
+        } else {
+          el.classList.add('text-[#0E1A35]/55');
+          el.classList.remove('text-[#0E1A35]');
+          dot.classList.add('border-[#0E1A35]/25');
+          dot.classList.remove('border-primary', 'bg-primary');
+        }
+      };
+
+      updateCrit('crit-len', hasLen);
+      updateCrit('crit-letter', hasLetter);
+      updateCrit('crit-num', hasNum);
+    });
+  </script>
+</body></html>

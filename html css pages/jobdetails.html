@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeJobs360 - Job Details</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1D63EB",
+            "background-light": "#f6f6f8",
+            "background-dark": "#101622",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #0E1A35;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-fraunces {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#0E1A35]">
+<!-- HEADER -->
+<header class="w-full h-16 bg-[#EEF3FF] border-b border-[#DCE5F7] sticky top-0 z-40">
+<div class="max-w-[1240px] mx-auto h-full px-4 xl:px-0 flex items-center justify-between" style="max-width: 1440px; margin-left: auto; margin-right: auto; padding-left: 100px; padding-right: 100px;">
+<!-- Left: Logo + Divider + Wordmark -->
+<a class="flex items-center gap-3.5 shrink-0" href="#">
+<div class="h-10 w-auto flex items-center">
+<svg aria-label="SAFE" class="h-10 w-auto" role="img" viewbox="0 0 582 628" xmlns="http://www.w3.org/2000/svg"><path d="M2 315 L536 2 L504 182 L291 308 C225 284 120 280 2 315 Z" fill="#3A86AD"></path><path d="M52 475 L298 332 C395 350 436 430 431 525 C335 442 190 440 52 475 Z" fill="#3A86AD"></path><path d="M320 316 L500 208 L446 461 C430 385 392 338 320 316 Z" fill="#155892"></path><path d="M523 200 L580 167 L493 627 C485 598 470 570 449 547 Z" fill="#3A86AD"></path><text fill="#155892" font-family="Plus Jakarta Sans, sans-serif" font-size="108" font-style="italic" font-weight="600" textlength="290" x="92" y="601">SAFE</text></svg>
+</div>
+<span class="h-6 w-px bg-[#0E1A35]/15"></span>
+<span class="font-fraunces text-[22px] leading-none">
+<span class="text-[#0E1A35]">Jobs</span><span class="text-[#123FA8]">360</span>
+</span>
+</a>
+<!-- Centre: White Pill Nav -->
+<nav aria-label="Primary" class="hidden md:flex items-center bg-white rounded-full p-1 shadow-sm border border-[#DCE5F7]/60">
+<a class="px-4 py-1.5 rounded-full text-[14px] font-semibold text-[#0E1A35]/70 hover:text-[#1D63EB] transition-colors" href="#">Home</a>
+<a class="px-4 py-1.5 rounded-full text-[14px] font-semibold bg-[#EEF3FF] text-[#0E1A35]" href="#">Find Jobs</a>
+<a class="px-4 py-1.5 rounded-full text-[14px] font-semibold text-[#0E1A35]/70 hover:text-[#1D63EB] transition-colors" href="#">About Us</a>
+<a class="px-4 py-1.5 rounded-full text-[14px] font-semibold text-[#0E1A35]/70 hover:text-[#1D63EB] transition-colors" href="#">Contact</a>
+</nav>
+<!-- Right: Login + Register -->
+<div class="flex items-center gap-5 shrink-0">
+<a class="text-[14px] font-semibold text-[#0E1A35] hover:text-[#1D63EB] transition-colors" href="#">Login</a>
+<a class="px-5 py-2 rounded-full bg-primary text-white text-[14px] font-semibold hover:bg-[#123FA8] transition-colors" href="#">Register</a>
+</div>
+</div>
+</header>
+<!-- TITLE BAND -->
+<section class="w-full bg-[#0B1630] min-h-[344px] py-10 flex items-center">
+<div class="max-w-[1240px] w-full mx-auto px-4 xl:px-0 flex flex-col justify-between h-full" style="max-width: 1440px; margin-left: auto; margin-right: auto; padding-left: 100px; padding-right: 100px;">
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="text-[14px] flex items-center gap-2 mb-10">
+<a class="text-white/65 hover:text-white transition-colors" href="#">Home</a>
+<span class="text-white/40">›</span>
+<a class="text-white/65 hover:text-white transition-colors" href="#">Find Jobs</a>
+<span class="text-white/40">›</span>
+<span class="text-white font-semibold">Job Details</span>
+</nav>
+<!-- Main Title Row -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+<!-- Left -->
+<div class="flex items-start gap-6">
+<div class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center shrink-0 mt-1">
+<span class="font-fraunces text-[24px] text-[#123FA8]">WM</span>
+</div>
+<div>
+<h1 class="font-fraunces text-[36px] md:text-[48px] text-white leading-[1.1] mb-3" style="font-size: 44px; white-space: nowrap;">Relationship Manager, Wealth</h1>
+<div class="flex flex-wrap items-center gap-3 mb-5">
+<span class="text-[16px] text-white/75">Wealth management firm</span>
+<span class="px-3 py-1 rounded-full bg-white/12 text-[#F2D49A] text-[12px] font-semibold" style="background-color: rgba(255, 255, 255, 0.12); border-radius: 9999px;">Preview listing</span>
+</div>
+<!-- Facts Line -->
+<div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] text-white/90 mb-3">
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-[#F2D49A]">location_on</span>
+                Jaipur
+              </span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-[#F2D49A]">work_outline</span>
+                2–4 years
+              </span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-[#F2D49A]">schedule</span>
+                Full-time
+              </span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-[#F2D49A]">laptop_mac</span>
+                On-site
+              </span>
+</div>
+<p class="text-[13px] text-white/60">Posted 19 Dec 2026 • Apply by 15 Jan 2027</p>
+</div>
+</div>
+<!-- Right -->
+<div class="flex flex-col lg:items-end justify-end shrink-0">
+<span class="text-[13px] text-white/65 mb-1">CTC per year</span>
+<div class="font-fraunces text-[34px] text-white leading-none mb-5">₹4.5–6.5 LPA</div>
+<div class="flex items-center gap-3">
+<button class="px-5 py-3 rounded-full border border-white/30 bg-transparent text-white text-[14px] font-semibold inline-flex items-center gap-2 hover:bg-white/10 transition-colors" id="saveJobHeroBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+<span>Save job</span>
+</button>
+<a class="pl-6 pr-2 py-2 rounded-full bg-primary text-white text-[14px] font-semibold inline-flex items-center gap-3 hover:bg-[#123FA8] transition-colors" href="#apply">
+<span>Apply Now</span>
+<span class="w-10 h-10 rounded-full bg-white text-[#0E1A35] flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- MAIN CONTENT -->
+<main class="w-full bg-white pt-[80px] pb-[88px]">
+<div class="max-w-[1240px] mx-auto px-4 xl:px-0 flex flex-col lg:flex-row items-start gap-[62px]" style="max-width: 1440px; margin-left: auto; margin-right: auto; padding-left: 100px; padding-right: 100px; gap: 56px;">
+<!-- LEFT COLUMN (806px) -->
+<div class="w-full lg:w-[806px] shrink-0" style="flex: 1; min-width: 0; width: auto;">
+<!-- Notice Box -->
+<div class="bg-[#FBF7EF] border border-[#0E1A35]/10 rounded-[16px] p-5 flex items-start gap-3.5 mb-10">
+<span class="material-symbols-outlined text-[22px] text-[#9A6A12] shrink-0 mt-0.5">info</span>
+<p class="text-[14px] leading-relaxed text-[#0E1A35]/80">
+<strong class="font-semibold text-[#0E1A35]">Preview listing.</strong> This sample job shows how the details page will look. It is not a real opening, and the employer, pay and dates are examples.
+          </p>
+</div>
+<!-- About the job -->
+<section class="pb-10 border-b border-[#0E1A35]/10">
+<h2 class="font-fraunces text-[27px] text-[#0E1A35] mb-4">About the job</h2>
+<p class="text-[17px] leading-[1.65] text-[#0E1A35]/80">
+            Look after a book of individual investors, review their portfolios each quarter and suggest mutual fund and bond options that match their goals.
+          </p>
+</section>
+<!-- Job description -->
+<section class="py-10 border-b border-[#0E1A35]/10">
+<h2 class="font-fraunces text-[27px] text-[#0E1A35] mb-4">Job description</h2>
+<div class="space-y-4 text-[16px] leading-[1.7] text-[#0E1A35]/65">
+<p>
+              You will manage a group of existing investors and build relationships with new ones referred by the branch. Most of your time goes into understanding each client's goals and keeping their portfolio in line with them.
+            </p>
+<p>
+              The role suits someone who enjoys explaining financial products simply and is comfortable meeting clients in person.
+            </p>
+</div>
+</section>
+<!-- Key responsibilities -->
+<section class="py-10 border-b border-[#0E1A35]/10">
+<h2 class="font-fraunces text-[27px] text-[#0E1A35] mb-5">Key responsibilities</h2>
+<ul class="space-y-3.5 text-[16px] leading-[1.6] text-[#0E1A35]/70">
+<li class="flex items-start gap-3.5">
+<span class="w-[12px] h-[3px] bg-[#D99A2B] rounded-full shrink-0 mt-[11px]"></span>
+<span>Review client portfolios every quarter and suggest changes where goals or risk have shifted</span>
+</li>
+<li class="flex items-start gap-3.5">
+<span class="w-[12px] h-[3px] bg-[#D99A2B] rounded-full shrink-0 mt-[11px]"></span>
+<span>Explain mutual fund, bond and fixed income options in plain language</span>
+</li>
+<li class="flex items-start gap-3.5">
+<span class="w-[12px] h-[3px] bg-[#D99A2B] rounded-full shrink-0 mt-[11px]"></span>
+<span>Grow assets under management through referrals and new client meetings</span>
+</li>
+<li class="flex items-start gap-3.5">
+<span class="w-[12px] h-[3px] bg-[#D99A2B] rounded-full shrink-0 mt-[11px]"></span>
+<span>Keep client records, KYC and suitability notes complete and up to date</span>
+</li>
+</ul>
+</section>
+<!-- Required skills -->
+<section class="py-10 border-b border-[#0E1A35]/10">
+<h2 class="font-fraunces text-[27px] text-[#0E1A35] mb-5">Required skills</h2>
+<div class="flex flex-wrap gap-2.5">
+<span class="px-4 py-2 rounded-full bg-[#EEF3FF] text-[#0E1A35] text-[14px] font-medium">Mutual funds</span>
+<span class="px-4 py-2 rounded-full bg-[#EEF3FF] text-[#0E1A35] text-[14px] font-medium">NISM V-A</span>
+<span class="px-4 py-2 rounded-full bg-[#EEF3FF] text-[#0E1A35] text-[14px] font-medium">Client servicing</span>
+</div>
+</section>
+<!-- Required qualifications -->
+<section class="py-10 border-b border-[#0E1A35]/10">
+<h2 class="font-fraunces text-[27px] text-[#0E1A35] mb-5">Required qualifications</h2>
+<ul class="space-y-3.5 text-[16px] leading-[1.6] text-[#0E1A35]/70">
+<li class="flex items-start gap-3.5">
+<span class="w-[12px] h-[3px] bg-[#D99A2B] rounded-full shrink-0 mt-[11px]"></span>
+<span>Graduate in any discipline</span>
+</li>
+<li class="flex items-start gap-3.5">
+<span class="w-[12px] h-[3px] bg-[#D99A2B] rounded-full shrink-0 mt-[11px]"></span>
+<span>NISM Series V-A (Mutual Fund Distributors) certificate</span>
+</li>
+<li class="flex items-start gap-3.5">
+<span class="w-[12px] h-[3px] bg-[#D99A2B] rounded-full shrink-0 mt-[11px]"></span>
+<span>2 to 4 years in wealth, banking or insurance sales</span>
+</li>
+</ul>
+</section>
+<!-- Preferred qualifications -->
+<section class="pt-10">
+<h2 class="font-fraunces text-[27px] text-[#0E1A35] mb-5">Preferred qualifications</h2>
+<ul class="space-y-3.5 text-[16px] leading-[1.6] text-[#0E1A35]/70">
+<li class="flex items-start gap-3.5">
+<span class="w-[12px] h-[3px] bg-[#D99A2B] rounded-full shrink-0 mt-[11px]"></span>
+<span>CFP or NISM Series X-A</span>
+</li>
+<li class="flex items-start gap-3.5">
+<span class="w-[12px] h-[3px] bg-[#D99A2B] rounded-full shrink-0 mt-[11px]"></span>
+<span>Existing client relationships in Jaipur</span>
+</li>
+</ul>
+</section>
+</div>
+<!-- RIGHT COLUMN (372px) -->
+<aside class="w-full lg:w-[372px] shrink-0 bg-[#EEF3FF] rounded-[28px] p-[28px] self-start" style="width: 340px; flex-shrink: 0;">
+<h2 class="font-fraunces text-[20px] text-[#0E1A35] mb-5">Job information</h2>
+<div class="divide-y divide-[#0E1A35]/10">
+<!-- Row 1 -->
+<div class="py-3.5 flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center shrink-0" style="width: 36px; height: 36px; background: #FFFFFF; border-radius: 10px;">
+<span class="material-symbols-outlined text-[20px] text-[#1E60D5]">currency_rupee</span>
+</div>
+<div>
+<div class="text-[12px] text-[#0E1A35]/45">Salary / CTC</div>
+<div class="text-[14px] font-semibold text-[#0E1A35]">₹4.5–6.5 LPA per year</div>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="py-3.5 flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center shrink-0" style="width: 36px; height: 36px; background: #FFFFFF; border-radius: 10px;">
+<span class="material-symbols-outlined text-[20px] text-[#1E60D5]">work_outline</span>
+</div>
+<div>
+<div class="text-[12px] text-[#0E1A35]/45">Experience required</div>
+<div class="text-[14px] font-semibold text-[#0E1A35]">2–4 years</div>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="py-3.5 flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center shrink-0" style="width: 36px; height: 36px; background: #FFFFFF; border-radius: 10px;">
+<span class="material-symbols-outlined text-[20px] text-[#1E60D5]">location_on</span>
+</div>
+<div>
+<div class="text-[12px] text-[#0E1A35]/45">Job location</div>
+<div class="text-[14px] font-semibold text-[#0E1A35]">Jaipur</div>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="py-3.5 flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center shrink-0" style="width: 36px; height: 36px; background: #FFFFFF; border-radius: 10px;">
+<span class="material-symbols-outlined text-[20px] text-[#1E60D5]">schedule</span>
+</div>
+<div>
+<div class="text-[12px] text-[#0E1A35]/45">Employment type</div>
+<div class="text-[14px] font-semibold text-[#0E1A35]">Full-time</div>
+</div>
+</div>
+<!-- Row 5 -->
+<div class="py-3.5 flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center shrink-0" style="width: 36px; height: 36px; background: #FFFFFF; border-radius: 10px;">
+<span class="material-symbols-outlined text-[20px] text-[#1E60D5]">laptop_mac</span>
+</div>
+<div>
+<div class="text-[12px] text-[#0E1A35]/45">Work mode</div>
+<div class="text-[14px] font-semibold text-[#0E1A35]">On-site</div>
+</div>
+</div>
+<!-- Row 6 -->
+<div class="py-3.5 flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center shrink-0" style="width: 36px; height: 36px; background: #FFFFFF; border-radius: 10px;">
+<span class="material-symbols-outlined text-[20px] text-[#1E60D5]">school</span>
+</div>
+<div>
+<div class="text-[12px] text-[#0E1A35]/45">Education</div>
+<div class="text-[14px] font-semibold text-[#0E1A35]">Graduate</div>
+</div>
+</div>
+<!-- Row 7 -->
+<div class="py-3.5 flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center shrink-0" style="width: 36px; height: 36px; background: #FFFFFF; border-radius: 10px;">
+<span class="material-symbols-outlined text-[20px] text-[#1E60D5]">group</span>
+</div>
+<div>
+<div class="text-[12px] text-[#0E1A35]/45">Vacancies</div>
+<div class="text-[14px] font-semibold text-[#0E1A35]">2 openings</div>
+</div>
+</div>
+<!-- Row 8 -->
+<div class="py-3.5 flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center shrink-0" style="width: 36px; height: 36px; background: #FFFFFF; border-radius: 10px;">
+<span class="material-symbols-outlined text-[20px] text-[#1E60D5]">event</span>
+</div>
+<div>
+<div class="text-[12px] text-[#0E1A35]/45">Application deadline</div>
+<div class="text-[14px] font-semibold text-[#0E1A35]">15 Jan 2027</div>
+</div>
+</div>
+</div>
+<!-- Buttons -->
+<div class="mt-6 space-y-3">
+<a class="w-full pl-6 pr-2 py-2 rounded-full bg-primary text-white text-[14px] font-semibold flex items-center justify-between hover:bg-[#123FA8] transition-colors" href="#apply">
+<span>Apply Now</span>
+<span class="w-10 h-10 rounded-full bg-white text-[#0E1A35] flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</span>
+</a>
+<button class="w-full py-3 rounded-full bg-white border border-[#0E1A35]/15 text-[#0E1A35] text-[14px] font-semibold flex items-center justify-center gap-2 hover:border-[#0E1A35]/40 transition-colors" id="saveJobSideBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+<span>Save job</span>
+</button>
+</div>
+</aside>
+</div>
+</main>
+<!-- SIMILAR JOBS BAND -->
+<section class="w-full bg-[#EEF3FF] py-[88px]" id="similar-jobs">
+<div class="max-w-[1240px] mx-auto px-4 xl:px-0" style="max-width: 1440px; margin-left: auto; margin-right: auto; padding-left: 100px; padding-right: 100px;">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+<h2 class="font-fraunces text-[36px] md:text-[44px] text-[#0E1A35] leading-none">Similar jobs</h2>
+<a class="text-[15px] font-semibold inline-flex items-center gap-1.5 hover:underline" href="#" style="color: #0E1A35; font-size: 14px; font-weight: 600;">
+<span>Browse all jobs</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="divide-y divide-[#0E1A35]/10 border-t border-b border-[#0E1A35]/10">
+<!-- Row 1 -->
+<div class="min-h-[100px] py-5 flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="md:w-[360px]">
+<h3 class="font-fraunces text-[20px] text-[#0E1A35] mb-1">Junior Equity Research Analyst</h3>
+<p class="text-[14px] text-[#0E1A35]/60">Stockbroking firm</p>
+</div>
+<div class="grid grid-cols-3 gap-6 flex-1 max-w-[520px]">
+<div>
+<div class="text-[12px] text-[#0E1A35]/45 mb-0.5">Location</div>
+<div class="text-[14px] font-semibold text-[#0E1A35]">Mumbai</div>
+</div>
+<div>
+<div class="text-[12px] text-[#0E1A35]/45 mb-0.5">CTC</div>
+<div class="text-[14px] font-semibold text-[#0E1A35]">₹3.6–5 LPA</div>
+</div>
+<div>
+<div class="text-[12px] text-[#0E1A35]/45 mb-0.5">Experience</div>
+<div class="text-[14px] font-semibold text-[#0E1A35]">0–2 years</div>
+</div>
+</div>
+<div class="shrink-0">
+<a class="inline-flex items-center justify-center px-6 py-2.5 rounded-full border-2 border-[#0E1A35] text-[14px] font-semibold text-[#0E1A35] hover:bg-[#0E1A35] hover:text-white transition-colors" href="#" style="color: #0E1A35; font-size: 14px; font-weight: 600;">
+              View details
+            </a>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="min-h-[100px] py-5 flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="md:w-[360px]">
+<h3 class="font-fraunces text-[20px] text-[#0E1A35] mb-1">Equity Dealing Intern</h3>
+<p class="text-[14px] text-[#0E1A35]/60">Stockbroking firm</p>
+</div>
+<div class="grid grid-cols-3 gap-6 flex-1 max-w-[520px]">
+<div>
+<div class="text-[12px] text-[#0E1A35]/45 mb-0.5">Location</div>
+<div class="text-[14px] font-semibold text-[#0E1A35]">Ahmedabad</div>
+</div>
+<div>
+<div class="text-[12px] text-[#0E1A35]/45 mb-0.5">CTC</div>
+<div class="text-[14px] font-semibold text-[#0E1A35]">₹1.2–1.8 LPA</div>
+</div>
+<div>
+<div class="text-[12px] text-[#0E1A35]/45 mb-0.5">Experience</div>
+<div class="text-[14px] font-semibold text-[#0E1A35]">Fresher</div>
+</div>
+</div>
+<div class="shrink-0">
+<a class="inline-flex items-center justify-center px-6 py-2.5 rounded-full border-2 border-[#0E1A35] text-[14px] font-semibold text-[#0E1A35] hover:bg-[#0E1A35] hover:text-white transition-colors" href="#" style="color: #0E1A35; font-size: 14px; font-weight: 600;">
+              View details
+            </a>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="min-h-[100px] py-5 flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="md:w-[360px]">
+<h3 class="font-fraunces text-[20px] text-[#0E1A35] mb-1">Accounts &amp; GST Associate</h3>
+<p class="text-[14px] text-[#0E1A35]/60">Chartered accountancy firm</p>
+</div>
+<div class="grid grid-cols-3 gap-6 flex-1 max-w-[520px]">
+<div>
+<div class="text-[12px] text-[#0E1A35]/45 mb-0.5">Location</div>
+<div class="text-[14px] font-semibold text-[#0E1A35]">Jaipur</div>
+</div>
+<div>
+<div class="text-[12px] text-[#0E1A35]/45 mb-0.5">CTC</div>
+<div class="text-[14px] font-semibold text-[#0E1A35]">₹2.8–4 LPA</div>
+</div>
+<div>
+<div class="text-[12px] text-[#0E1A35]/45 mb-0.5">Experience</div>
+<div class="text-[14px] font-semibold text-[#0E1A35]">1–3 years</div>
+</div>
+</div>
+<div class="shrink-0">
+<a class="inline-flex items-center justify-center px-6 py-2.5 rounded-full border-2 border-[#0E1A35] text-[14px] font-semibold text-[#0E1A35] hover:bg-[#0E1A35] hover:text-white transition-colors" href="#" style="color: #0E1A35; font-size: 14px; font-weight: 600;">
+              View details
+            </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer class="w-full bg-[#0E1A35] pt-[80px] pb-10 text-white">
+<div class="max-w-[1240px] mx-auto px-4 xl:px-0" style="max-width: 1440px; margin-left: auto; margin-right: auto; padding-left: 100px; padding-right: 100px;">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-white/15">
+<!-- Column 1 -->
+<div class="md:col-span-5">
+<div class="flex items-center gap-3.5 mb-5">
+<div class="w-12 h-12 rounded-full bg-white flex items-center justify-center shrink-0">
+<svg aria-label="SAFE" class="h-[30px] w-auto" role="img" viewbox="0 0 582 628" xmlns="http://www.w3.org/2000/svg"><path d="M2 315 L536 2 L504 182 L291 308 C225 284 120 280 2 315 Z" fill="#3A86AD"></path><path d="M52 475 L298 332 C395 350 436 430 431 525 C335 442 190 440 52 475 Z" fill="#3A86AD"></path><path d="M320 316 L500 208 L446 461 C430 385 392 338 320 316 Z" fill="#155892"></path><path d="M523 200 L580 167 L493 627 C485 598 470 570 449 547 Z" fill="#3A86AD"></path><text fill="#155892" font-family="Plus Jakarta Sans, sans-serif" font-size="108" font-style="italic" font-weight="600" textlength="290" x="92" y="601">SAFE</text></svg>
+</div>
+<span class="h-6 w-px bg-white/20"></span>
+<span class="font-fraunces text-[22px] leading-none">
+<span class="text-white">Jobs</span><span class="text-[#F2D49A]">360</span>
+</span>
+</div>
+<p class="text-[14px] leading-[1.7] text-white/70 max-w-[380px]">
+            SafeJobs360 is the careers platform of Sodhani Academy of Fintech Enablers Ltd., connecting job seekers with roles in banking, broking, insurance and accounts.
+          </p>
+</div>
+<!-- Column 2: Explore -->
+<div class="md:col-span-2">
+<h3 class="font-fraunces text-[18px] text-[#F2D49A] mb-4">Explore</h3>
+<ul class="space-y-2.5 text-[14px] text-white/75">
+<li><a class="hover:text-white transition-colors" href="#">Home</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Find Jobs</a></li>
+<li><a class="hover:text-white transition-colors" href="#">About Us</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+<!-- Column 3: Job seekers -->
+<div class="md:col-span-2">
+<h3 class="font-fraunces text-[18px] text-[#F2D49A] mb-4">Job seekers</h3>
+<ul class="space-y-2.5 text-[14px] text-white/75">
+<li><a class="hover:text-white transition-colors" href="#">Find jobs</a></li>
+<li><a class="hover:text-white transition-colors" href="#similar-jobs">Similar jobs</a></li>
+<li><a class="hover:text-white transition-colors" href="#">SafeJobs360 home</a></li>
+</ul>
+</div>
+<!-- Column 4: Contact -->
+<div class="md:col-span-3">
+<h3 class="font-fraunces text-[18px] text-[#F2D49A] mb-4">Contact</h3>
+<ul class="space-y-3 text-[14px] text-white/75">
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-white/50">mail</span>
+<a class="hover:text-white transition-colors" href="mailto:info@safefintech.in">info@safefintech.in</a>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-white/50">call</span>
+<a class="hover:text-white transition-colors" href="tel:+919251667818">+91 92516 67818</a>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-white/50">call</span>
+<a class="hover:text-white transition-colors" href="tel:+919057090999">+91 90570 90999</a>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-white/50">language</span>
+<a class="hover:text-white transition-colors" href="https://safefintech.in" rel="noopener noreferrer" target="_blank">safefintech.in</a>
+</li>
+</ul>
+</div>
+</div>
+<!-- Bottom Bar -->
+<div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-white/60">
+<p>© 2026 Sodhani Academy of Fintech Enablers Ltd.</p>
+<div class="flex items-center gap-6">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Terms &amp; Conditions</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Fixed 56px Round Navy Chat Button -->
+<button aria-label="Open chat" class="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-[#0E1A35] text-white shadow-lg flex items-center justify-center hover:bg-[#123FA8] transition-colors z-50" style="position: fixed; right: 24px; bottom: 24px;" type="button">
+<span class="material-symbols-outlined text-[24px]">chat_bubble_outline</span>
+</button>
+<script>
+    (function () {
+      const heroBtn = document.getElementById('saveJobHeroBtn');
+      const sideBtn = document.getElementById('saveJobSideBtn');
+      let saved = false;
+
+      function updateSaveState() {
+        [heroBtn, sideBtn].forEach((btn) => {
+          if (!btn) return;
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const label = btn.querySelector('span:last-child');
+          if (saved) {
+            icon.style.fontVariationSettings = "'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24";
+            label.textContent = 'Saved';
+          } else {
+            icon.style.fontVariationSettings = "'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24";
+            label.textContent = 'Save job';
+          }
+        });
+      }
+
+      [heroBtn, sideBtn].forEach((btn) => {
+        if (btn) {
+          btn.addEventListener('click', () => {
+            saved = !saved;
+            updateSaveState();
+          });
+        }
+      });
+    })();
+  </script>
+</body></html>

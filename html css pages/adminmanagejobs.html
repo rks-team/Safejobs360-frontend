@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeJobs360 - Manage Jobs</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    :root {
+      --ink: #0E1A35;
+      --brand-blue: #1D63EB;
+      --royal: #123FA8;
+      --icon-blue: #1E60D5;
+      --ice: #EEF3FF;
+      --ice-line: #DCE5F7;
+      --gold: #D99A2B;
+      --sand: #F3ECDF;
+      --white: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background-color: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-fraunces {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-[#0E1A35] relative overflow-x-hidden"><div aria-hidden="true" class="hidden lg:block absolute left-0 top-0 bottom-0 w-[232px] bg-[#EEF3FF] border-r border-[#DCE5F7] pointer-events-none z-0"></div>
+<!-- Mobile Backdrop -->
+<div aria-hidden="true" class="fixed inset-0 z-40 hidden bg-[#0E1A35]/40 lg:hidden" id="sidebar-backdrop"></div>
+<!-- Left Sidebar (Light) -->
+<aside class="fixed inset-y-0 left-0 z-50 flex w-[232px] -translate-x-full flex-col justify-between border-r border-[#DCE5F7] bg-[#EEF3FF] px-4 py-6 transition-transform duration-200 lg:translate-x-0" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="flex items-start justify-between px-1">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-2.5 focus:outline-none" href="#">
+<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white">
+<svg aria-label="SAFE" class="h-[27px] w-auto" role="img" viewbox="0 0 582 628" xmlns="http://www.w3.org/2000/svg">
+<path d="M2 315 L536 2 L504 182 L291 308 C225 284 120 280 2 315 Z" fill="#3A86AD"></path>
+<path d="M52 475 L298 332 C395 350 436 430 431 525 C335 442 190 440 52 475 Z" fill="#3A86AD"></path>
+<path d="M320 316 L500 208 L446 461 C430 385 392 338 320 316 Z" fill="#155892"></path>
+<path d="M523 200 L580 167 L493 627 C485 598 470 570 449 547 Z" fill="#3A86AD"></path>
+<text fill="#155892" font-family="Plus Jakarta Sans, sans-serif" font-size="108" font-style="italic" font-weight="600" textlength="290" x="92" y="601">SAFE</text>
+</svg>
+</div>
+<span aria-hidden="true" class="h-6 w-px bg-[#DCE5F7]"></span>
+<span class="font-fraunces text-[21px] leading-none text-[#0E1A35]">Jobs<span class="text-[#123FA8]">360</span></span>
+</a>
+<span class="inline-flex w-fit items-center rounded-full bg-[#0E1A35] px-2.5 py-0.5 text-[11px] font-semibold text-white">Admin</span>
+</div>
+<button aria-label="Close menu" class="flex h-9 w-9 items-center justify-center rounded-full text-[#0E1A35]/75 hover:bg-white lg:hidden" id="sidebar-close" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Navigation -->
+<nav aria-label="Admin Navigation" class="mt-8 flex flex-col gap-1">
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+<span>Overview</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] bg-[#0E1A35] px-3.5 text-[14px] font-semibold text-white whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">work</span>
+<span>Manage Jobs</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Add New Job</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span>Manage Applications</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Manage Users</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Logout -->
+<div class="border-t border-[#DCE5F7] pt-3">
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Right Content Shell -->
+<div class="flex min-h-screen flex-col lg:ml-[232px]">
+<!-- Top Bar -->
+<header class="border-b border-[#0E1A35]/10 bg-white px-5 py-3.5 sm:px-8">
+<div class="flex min-h-[44px] items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<button aria-label="Open menu" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0E1A35] text-white lg:hidden" id="sidebar-open" type="button">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+</button>
+<h1 class="font-fraunces leading-tight text-[#0E1A35] text-[20px] sm:text-[24px] whitespace-nowrap">Admin Dashboard</h1>
+</div>
+<div class="flex items-center gap-3">
+<!-- Desktop Search -->
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-[#0E1A35]/60">search</span>
+<input class="h-[44px] rounded-full border border-[#0E1A35]/20 bg-white pl-10 pr-4 text-[13px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none md:w-[220px] min-[1200px]:w-[310px] text-ellipsis" placeholder="Search jobs, candidates, companies" type="text"/>
+</div>
+<!-- Bell Button -->
+<button aria-label="Notifications" class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span aria-hidden="true" class="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-[#D99A2B]"></span>
+</button>
+<!-- Profile Dropdown -->
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="true" class="flex items-center gap-2.5 rounded-full border border-[#0E1A35]/15 bg-white p-1 lg:pr-3.5" id="profile-menu-btn" type="button">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0E1A35] text-[13px] font-semibold text-white">NS</span>
+<span class="hidden text-[14px] font-semibold text-[#0E1A35] whitespace-nowrap lg:inline">Neha Sharma</span>
+<span class="material-symbols-outlined hidden text-[18px] text-[#0E1A35]/60 lg:inline">keyboard_arrow_down</span>
+</button>
+<div class="absolute right-0 z-30 mt-2 hidden w-44 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" id="profile-dropdown" role="menu">
+<a class="block px-4 py-2 text-[14px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" href="#" role="menuitem">My Account</a>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<a class="block px-4 py-2 text-[14px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" href="#" role="menuitem">Logout</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Mobile Search Row (<768px) -->
+<div class="relative mt-3 md:hidden">
+<span class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-[#0E1A35]/60">search</span>
+<input class="h-[44px] w-full rounded-full border border-[#0E1A35]/20 bg-white pl-10 pr-4 text-[13px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none" placeholder="Search jobs, candidates, companies" type="text"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex flex-1 flex-col gap-[28px] bg-white p-5 sm:p-8">
+<!-- 1. Heading Row -->
+<section aria-label="Page Header" class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+<div>
+<h2 class="font-fraunces text-[30px] leading-tight text-[#0E1A35]">Manage Jobs</h2>
+<p class="mt-1 text-[15px] text-[#0E1A35]/65">Create, monitor and manage all job postings on SAFEJOBS360.</p>
+</div>
+<a class="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-[#1D63EB] px-5 text-[14px] font-semibold text-white hover:bg-[#123FA8] whitespace-nowrap w-fit" href="#">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Add New Job</span>
+</a>
+</section>
+<!-- 2. Summary Panel -->
+<section aria-label="Job Summary" class="overflow-hidden rounded-[20px] border border-[#0E1A35]/10 bg-white">
+<div class="grid grid-cols-1 divide-y divide-[#0E1A35]/10 sm:grid-cols-2 sm:divide-y-0 min-[1200px]:grid-cols-4 min-[1200px]:divide-x">
+<div class="p-[22px] sm:border-b sm:border-r sm:border-[#0E1A35]/10 min-[1200px]:border-b-0 min-[1200px]:border-r-0">
+<div class="flex items-center gap-2 text-[13px] font-medium text-[#0E1A35]/75">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">work</span>
+<span>Total Jobs</span>
+</div>
+<p class="font-fraunces mt-2.5 text-[34px] leading-none text-[#0E1A35]">186</p>
+<p class="mt-2.5 text-[12px] text-[#0E1A35]/60">All job postings</p>
+</div>
+<div class="p-[22px] sm:border-b sm:border-[#0E1A35]/10 min-[1200px]:border-b-0">
+<div class="flex items-center gap-2 text-[13px] font-medium text-[#0E1A35]/75">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">check_circle</span>
+<span>Active Jobs</span>
+</div>
+<p class="font-fraunces mt-2.5 text-[34px] leading-none text-[#0E1A35]">142</p>
+<p class="mt-2.5 text-[12px] text-[#0E1A35]/60">Published and open</p>
+</div>
+<div class="p-[22px] sm:border-r sm:border-[#0E1A35]/10 min-[1200px]:border-r-0">
+<div class="flex items-center gap-2 text-[13px] font-medium text-[#0E1A35]/75">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">edit_note</span>
+<span>Draft Jobs</span>
+</div>
+<p class="font-fraunces mt-2.5 text-[34px] leading-none text-[#0E1A35]">18</p>
+<p class="mt-2.5 text-[12px] text-[#0E1A35]/60">Not published yet</p>
+</div>
+<div class="p-[22px]">
+<div class="flex items-center gap-2 text-[13px] font-medium text-[#0E1A35]/75">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">inventory_2</span>
+<span>Archived Jobs</span>
+</div>
+<p class="font-fraunces mt-2.5 text-[34px] leading-none text-[#0E1A35]">26</p>
+<p class="mt-2.5 text-[12px] text-[#0E1A35]/60">No longer listed</p>
+</div>
+</div>
+</section>
+<!-- 3. Controls -->
+<section aria-label="Filters and Search" class="flex flex-col gap-4">
+<!-- Status Filter Tabs -->
+<div class="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[#0E1A35]/10">
+<button class="relative pb-3 text-[14px] font-semibold text-[#0E1A35] border-b-2 border-[#1D63EB] -mb-px whitespace-nowrap" type="button">
+All <span class="ml-1 text-[#0E1A35]/60">186</span>
+</button>
+<button class="pb-3 text-[14px] font-semibold text-[#0E1A35]/60 hover:text-[#0E1A35] whitespace-nowrap" type="button">
+Published <span class="ml-1">142</span>
+</button>
+<button class="pb-3 text-[14px] font-semibold text-[#0E1A35]/60 hover:text-[#0E1A35] whitespace-nowrap" type="button">
+Draft <span class="ml-1">18</span>
+</button>
+<button class="pb-3 text-[14px] font-semibold text-[#0E1A35]/60 hover:text-[#0E1A35] whitespace-nowrap" type="button">
+Archived <span class="ml-1">26</span>
+</button>
+<button class="pb-3 text-[14px] font-semibold text-[#0E1A35]/60 hover:text-[#0E1A35] whitespace-nowrap" type="button">
+Closed <span class="ml-1">0</span>
+</button>
+</div>
+<!-- Search + Selects -->
+<div class="flex flex-col gap-3 min-[1200px]:flex-row min-[1200px]:items-center">
+<div class="relative flex-1">
+<span class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-[#0E1A35]/60">search</span>
+<input class="h-[44px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white pl-10 pr-4 text-[13px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none" placeholder="Search by job title or company" type="text"/>
+</div>
+<div class="grid grid-cols-1 gap-3 sm:grid-cols-3 min-[1200px]:flex min-[1200px]:shrink-0">
+<select aria-label="Filter by category" class="h-[44px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3 pr-8 text-[13px] font-medium text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none min-[1200px]:w-[160px]">
+<option>All categories</option>
+<option>Wealth Management</option>
+<option>Credit &amp; Risk</option>
+<option>Operations</option>
+<option>Trading</option>
+<option>Finance</option>
+<option>Sales</option>
+<option>Research</option>
+<option>Customer Support</option>
+<option>Insurance</option>
+</select>
+<select aria-label="Filter by location" class="h-[44px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3 pr-8 text-[13px] font-medium text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none min-[1200px]:w-[150px]">
+<option>All locations</option>
+<option>Jaipur</option>
+<option>Jodhpur</option>
+<option>Lucknow</option>
+<option>Ahmedabad</option>
+<option>Mumbai</option>
+<option>Delhi</option>
+<option>Pune</option>
+<option>Bengaluru</option>
+<option>Kota</option>
+<option>Indore</option>
+</select>
+<select aria-label="Sort jobs" class="h-[44px] w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3 pr-8 text-[13px] font-medium text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none min-[1200px]:w-[170px]">
+<option>Sort: Newest</option>
+<option>Sort: Oldest</option>
+<option>Sort: Applications</option>
+</select>
+</div>
+</div>
+</section>
+<!-- 4. Job Table -->
+<section aria-label="Jobs List" class="w-full">
+<!-- Desktop Header -->
+<div class="hidden rounded-t-[12px] bg-[#EEF3FF] px-3 py-3 font-semibold leading-snug text-[#0E1A35] min-[1200px]:grid min-[1200px]:items-end min-[1200px]:gap-x-2 text-[11px] tracking-normal min-[1200px]:grid-cols-[minmax(0,1fr)_98px_76px_70px_82px_62px_70px_80px_90px_90px]">
+<span>Job Title</span>
+<span>Department / Category</span>
+<span>Location</span>
+<span>Employment Type</span>
+<span>CTC / Salary</span>
+<span>Experience</span>
+<span>Applications</span>
+<span>Posted Date</span>
+<span>Status</span>
+<span>Actions</span>
+</div>
+<!-- Rows -->
+<div class="divide-y divide-[#0E1A35]/10 border-b border-[#0E1A35]/10 text-[13px]" id="jobs-table-body">
+<!-- Row 1 -->
+<div class="job-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_98px_76px_70px_82px_62px_70px_80px_90px_90px]" data-apps="64" data-location="Jaipur" data-status="Published" data-title="Relationship Manager">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<div class="min-w-0">
+<p class="font-semibold text-[#0E1A35]">Relationship Manager</p>
+<p class="text-[12px] text-[#0E1A35]/60">Aravali Wealth Partners</p>
+</div>
+<div class="shrink-0 min-[1200px]:order-9">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Published
+</span>
+</div>
+</div>
+<div class="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px] text-[#0E1A35]/80 sm:grid-cols-3 min-[1200px]:contents">
+<span class="min-[1200px]:order-2"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Category: </span>Wealth Management</span>
+<span class="min-[1200px]:order-3 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Jaipur</span>
+<span class="min-[1200px]:order-4 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Type: </span>Full-time</span>
+<span class="min-[1200px]:order-5 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">CTC: </span>₹6–8.5 LPA</span>
+<span class="min-[1200px]:order-6 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Experience: </span>3–5 yrs</span>
+<span class="min-[1200px]:order-7"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applications: </span>64</span>
+<span class="min-[1200px]:order-8 text-xs whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Posted: </span>21 Dec 2026</span>
+</div>
+<div class="mt-3 flex items-center min-[1200px]:order-10 min-[1200px]:mt-0 gap-[3px]">
+<button aria-label="View Job" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Job" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span>
+</button>
+<button aria-label="Edit Job" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="Edit Job" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">edit</span>
+</button>
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span>
+</button>
+<div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-44 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu">
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">visibility_off</span>Unpublish
+</button>
+<button class="action-archive flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">inventory_2</span>Archive
+</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-delete flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>Delete
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="job-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_98px_76px_70px_82px_62px_70px_80px_90px_90px]" data-apps="38" data-location="Jodhpur" data-status="Published" data-title="Credit Underwriter">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<div class="min-w-0">
+<p class="font-semibold text-[#0E1A35]">Credit Underwriter</p>
+<p class="text-[12px] text-[#0E1A35]/60">Marudhara Capital Finance</p>
+</div>
+<div class="shrink-0 min-[1200px]:order-9">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Published
+</span>
+</div>
+</div>
+<div class="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px] text-[#0E1A35]/80 sm:grid-cols-3 min-[1200px]:contents">
+<span class="min-[1200px]:order-2"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Category: </span>Credit &amp; Risk</span>
+<span class="min-[1200px]:order-3 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Jodhpur</span>
+<span class="min-[1200px]:order-4 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Type: </span>Full-time</span>
+<span class="min-[1200px]:order-5 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">CTC: </span>₹5–7 LPA</span>
+<span class="min-[1200px]:order-6 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Experience: </span>2–4 yrs</span>
+<span class="min-[1200px]:order-7"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applications: </span>38</span>
+<span class="min-[1200px]:order-8 text-xs whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Posted: </span>20 Dec 2026</span>
+</div>
+<div class="mt-3 flex items-center min-[1200px]:order-10 min-[1200px]:mt-0 gap-[3px]">
+<button aria-label="View Job" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Job" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span>
+</button>
+<button aria-label="Edit Job" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="Edit Job" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">edit</span>
+</button>
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span>
+</button>
+<div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-44 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu">
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">visibility_off</span>Unpublish
+</button>
+<button class="action-archive flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">inventory_2</span>Archive
+</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-delete flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>Delete
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="job-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_98px_76px_70px_82px_62px_70px_80px_90px_90px]" data-apps="0" data-location="Lucknow" data-status="Draft" data-title="Branch Operations Manager">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<div class="min-w-0">
+<p class="font-semibold text-[#0E1A35]">Branch Operations Manager</p>
+<p class="text-[12px] text-[#0E1A35]/60">Navkiran Small Finance Bank</p>
+</div>
+<div class="shrink-0 min-[1200px]:order-9">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#0E1A35]/15 bg-white px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full border-[1.5px] border-[#0E1A35]/60"></span>Draft
+</span>
+</div>
+</div>
+<div class="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px] text-[#0E1A35]/80 sm:grid-cols-3 min-[1200px]:contents">
+<span class="min-[1200px]:order-2"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Category: </span>Operations</span>
+<span class="min-[1200px]:order-3 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Lucknow</span>
+<span class="min-[1200px]:order-4 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Type: </span>Full-time</span>
+<span class="min-[1200px]:order-5 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">CTC: </span>₹7–9 LPA</span>
+<span class="min-[1200px]:order-6 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Experience: </span>5–8 yrs</span>
+<span class="min-[1200px]:order-7"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applications: </span>0</span>
+<span class="min-[1200px]:order-8 text-xs whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Posted: </span>Not posted</span>
+</div>
+<div class="mt-3 flex items-center min-[1200px]:order-10 min-[1200px]:mt-0 gap-[3px]">
+<button aria-label="View Job" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Job" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span>
+</button>
+<button aria-label="Edit Job" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="Edit Job" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">edit</span>
+</button>
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span>
+</button>
+<div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-44 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu">
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">publish</span>Publish
+</button>
+<button class="action-archive flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">inventory_2</span>Archive
+</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-delete flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>Delete
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="job-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_98px_76px_70px_82px_62px_70px_80px_90px_90px]" data-apps="92" data-location="Ahmedabad" data-status="Published" data-title="Equity Dealer, NISM Certified">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<div class="min-w-0">
+<p class="font-semibold text-[#0E1A35]">Equity Dealer, NISM Certified</p>
+<p class="text-[12px] text-[#0E1A35]/60">Dhanvriksh Broking</p>
+</div>
+<div class="shrink-0 min-[1200px]:order-9">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Published
+</span>
+</div>
+</div>
+<div class="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px] text-[#0E1A35]/80 sm:grid-cols-3 min-[1200px]:contents">
+<span class="min-[1200px]:order-2"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Category: </span>Trading</span>
+<span class="min-[1200px]:order-3 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Ahmedabad</span>
+<span class="min-[1200px]:order-4 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Type: </span>Full-time</span>
+<span class="min-[1200px]:order-5 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">CTC: </span>₹3.6–5 LPA</span>
+<span class="min-[1200px]:order-6 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Experience: </span>1–3 yrs</span>
+<span class="min-[1200px]:order-7"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applications: </span>92</span>
+<span class="min-[1200px]:order-8 text-xs whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Posted: </span>17 Dec 2026</span>
+</div>
+<div class="mt-3 flex items-center min-[1200px]:order-10 min-[1200px]:mt-0 gap-[3px]">
+<button aria-label="View Job" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Job" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span>
+</button>
+<button aria-label="Edit Job" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="Edit Job" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">edit</span>
+</button>
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span>
+</button>
+<div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-44 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu">
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">visibility_off</span>Unpublish
+</button>
+<button class="action-archive flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">inventory_2</span>Archive
+</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-delete flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>Delete
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 5 -->
+<div class="job-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_98px_76px_70px_82px_62px_70px_80px_90px_90px]" data-apps="128" data-location="Mumbai" data-status="Published" data-title="Financial Analyst">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<div class="min-w-0">
+<p class="font-semibold text-[#0E1A35]">Financial Analyst</p>
+<p class="text-[12px] text-[#0E1A35]/60">Suvidha Asset Services</p>
+</div>
+<div class="shrink-0 min-[1200px]:order-9">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Published
+</span>
+</div>
+</div>
+<div class="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px] text-[#0E1A35]/80 sm:grid-cols-3 min-[1200px]:contents">
+<span class="min-[1200px]:order-2"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Category: </span>Finance</span>
+<span class="min-[1200px]:order-3 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Mumbai</span>
+<span class="min-[1200px]:order-4 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Type: </span>Full-time</span>
+<span class="min-[1200px]:order-5 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">CTC: </span>₹6.5–9 LPA</span>
+<span class="min-[1200px]:order-6 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Experience: </span>2–5 yrs</span>
+<span class="min-[1200px]:order-7"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applications: </span>128</span>
+<span class="min-[1200px]:order-8 text-xs whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Posted: </span>11 Dec 2026</span>
+</div>
+<div class="mt-3 flex items-center min-[1200px]:order-10 min-[1200px]:mt-0 gap-[3px]">
+<button aria-label="View Job" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Job" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span>
+</button>
+<button aria-label="Edit Job" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="Edit Job" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">edit</span>
+</button>
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span>
+</button>
+<div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-44 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu">
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">visibility_off</span>Unpublish
+</button>
+<button class="action-archive flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">inventory_2</span>Archive
+</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-delete flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>Delete
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 6 -->
+<div class="job-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_98px_76px_70px_82px_62px_70px_80px_90px_90px]" data-apps="76" data-location="Delhi" data-status="Published" data-title="Business Development Executive">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<div class="min-w-0">
+<p class="font-semibold text-[#0E1A35]">Business Development Executive</p>
+<p class="text-[12px] text-[#0E1A35]/60">Pinkcity Securities</p>
+</div>
+<div class="shrink-0 min-[1200px]:order-9">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Published
+</span>
+</div>
+</div>
+<div class="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px] text-[#0E1A35]/80 sm:grid-cols-3 min-[1200px]:contents">
+<span class="min-[1200px]:order-2"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Category: </span>Sales</span>
+<span class="min-[1200px]:order-3 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Delhi</span>
+<span class="min-[1200px]:order-4 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Type: </span>Full-time</span>
+<span class="min-[1200px]:order-5 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">CTC: </span>₹3.5–5 LPA</span>
+<span class="min-[1200px]:order-6 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Experience: </span>1–3 yrs</span>
+<span class="min-[1200px]:order-7"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applications: </span>76</span>
+<span class="min-[1200px]:order-8 text-xs whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Posted: </span>10 Dec 2026</span>
+</div>
+<div class="mt-3 flex items-center min-[1200px]:order-10 min-[1200px]:mt-0 gap-[3px]">
+<button aria-label="View Job" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Job" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span>
+</button>
+<button aria-label="Edit Job" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="Edit Job" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">edit</span>
+</button>
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span>
+</button>
+<div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-44 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu">
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">visibility_off</span>Unpublish
+</button>
+<button class="action-archive flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">inventory_2</span>Archive
+</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-delete flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>Delete
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 7 -->
+<div class="job-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_98px_76px_70px_82px_62px_70px_80px_90px_90px]" data-apps="54" data-location="Pune" data-status="Published" data-title="Equity Research Analyst">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<div class="min-w-0">
+<p class="font-semibold text-[#0E1A35]">Equity Research Analyst</p>
+<p class="text-[12px] text-[#0E1A35]/60">Dhanvriksh Broking</p>
+</div>
+<div class="shrink-0 min-[1200px]:order-9">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Published
+</span>
+</div>
+</div>
+<div class="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px] text-[#0E1A35]/80 sm:grid-cols-3 min-[1200px]:contents">
+<span class="min-[1200px]:order-2"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Category: </span>Research</span>
+<span class="min-[1200px]:order-3 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Pune</span>
+<span class="min-[1200px]:order-4 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Type: </span>Full-time</span>
+<span class="min-[1200px]:order-5 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">CTC: </span>₹8–12 LPA</span>
+<span class="min-[1200px]:order-6 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Experience: </span>3–6 yrs</span>
+<span class="min-[1200px]:order-7"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applications: </span>54</span>
+<span class="min-[1200px]:order-8 text-xs whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Posted: </span>8 Dec 2026</span>
+</div>
+<div class="mt-3 flex items-center min-[1200px]:order-10 min-[1200px]:mt-0 gap-[3px]">
+<button aria-label="View Job" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Job" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span>
+</button>
+<button aria-label="Edit Job" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="Edit Job" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">edit</span>
+</button>
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span>
+</button>
+<div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-44 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu">
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">visibility_off</span>Unpublish
+</button>
+<button class="action-archive flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">inventory_2</span>Archive
+</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-delete flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>Delete
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 8 -->
+<div class="job-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_98px_76px_70px_82px_62px_70px_80px_90px_90px]" data-apps="143" data-location="Bengaluru" data-status="Published" data-title="Customer Support Executive">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<div class="min-w-0">
+<p class="font-semibold text-[#0E1A35]">Customer Support Executive</p>
+<p class="text-[12px] text-[#0E1A35]/60">Sahyadri Payments</p>
+</div>
+<div class="shrink-0 min-[1200px]:order-9">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Published
+</span>
+</div>
+</div>
+<div class="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px] text-[#0E1A35]/80 sm:grid-cols-3 min-[1200px]:contents">
+<span class="min-[1200px]:order-2"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Category: </span>Customer Support</span>
+<span class="min-[1200px]:order-3 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Bengaluru</span>
+<span class="min-[1200px]:order-4 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Type: </span>Contract</span>
+<span class="min-[1200px]:order-5 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">CTC: </span>₹2.8–3.6 LPA</span>
+<span class="min-[1200px]:order-6 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Experience: </span>0–2 yrs</span>
+<span class="min-[1200px]:order-7"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applications: </span>143</span>
+<span class="min-[1200px]:order-8 text-xs whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Posted: </span>4 Dec 2026</span>
+</div>
+<div class="mt-3 flex items-center min-[1200px]:order-10 min-[1200px]:mt-0 gap-[3px]">
+<button aria-label="View Job" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Job" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span>
+</button>
+<button aria-label="Edit Job" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="Edit Job" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">edit</span>
+</button>
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span>
+</button>
+<div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-44 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu">
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">visibility_off</span>Unpublish
+</button>
+<button class="action-archive flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">inventory_2</span>Archive
+</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-delete flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>Delete
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 9 -->
+<div class="job-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_98px_76px_70px_82px_62px_70px_80px_90px_90px]" data-apps="47" data-location="Kota" data-status="Archived" data-title="Insurance Advisor, Health &amp; Life">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<div class="min-w-0">
+<p class="font-semibold text-[#0E1A35]">Insurance Advisor, Health &amp; Life</p>
+<p class="text-[12px] text-[#0E1A35]/60">Jeevansetu Insurance</p>
+</div>
+<div class="shrink-0 min-[1200px]:order-9">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#F3ECDF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#D99A2B]"></span>Archived
+</span>
+</div>
+</div>
+<div class="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px] text-[#0E1A35]/80 sm:grid-cols-3 min-[1200px]:contents">
+<span class="min-[1200px]:order-2"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Category: </span>Insurance</span>
+<span class="min-[1200px]:order-3 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Kota</span>
+<span class="min-[1200px]:order-4 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Type: </span>Full-time</span>
+<span class="min-[1200px]:order-5 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">CTC: </span>₹2.8–4 LPA</span>
+<span class="min-[1200px]:order-6 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Experience: </span>1–3 yrs</span>
+<span class="min-[1200px]:order-7"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applications: </span>47</span>
+<span class="min-[1200px]:order-8 text-xs whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Posted: </span>28 Nov 2026</span>
+</div>
+<div class="mt-3 flex items-center min-[1200px]:order-10 min-[1200px]:mt-0 gap-[3px]">
+<button aria-label="View Job" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Job" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span>
+</button>
+<button aria-label="Edit Job" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="Edit Job" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">edit</span>
+</button>
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span>
+</button>
+<div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-44 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu">
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">publish</span>Publish
+</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-delete flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>Delete
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 10 -->
+<div class="job-row py-4 min-[1200px]:grid min-[1200px]:min-h-[64px] min-[1200px]:items-center min-[1200px]:gap-x-2 min-[1200px]:px-3 min-[1200px]:py-2.5 min-[1200px]:grid-cols-[minmax(0,1fr)_98px_76px_70px_82px_62px_70px_80px_90px_90px]" data-apps="61" data-location="Indore" data-status="Published" data-title="Home Loan Sales Officer">
+<div class="flex items-start justify-between gap-3 min-[1200px]:contents">
+<div class="min-w-0">
+<p class="font-semibold text-[#0E1A35]">Home Loan Sales Officer</p>
+<p class="text-[12px] text-[#0E1A35]/60">Gharonda Housing Finance</p>
+</div>
+<div class="shrink-0 min-[1200px]:order-9">
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]"></span>Published
+</span>
+</div>
+</div>
+<div class="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px] text-[#0E1A35]/80 sm:grid-cols-3 min-[1200px]:contents">
+<span class="min-[1200px]:order-2"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Category: </span>Sales</span>
+<span class="min-[1200px]:order-3 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Location: </span>Indore</span>
+<span class="min-[1200px]:order-4 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Type: </span>Full-time</span>
+<span class="min-[1200px]:order-5 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">CTC: </span>₹3.6–5 LPA</span>
+<span class="min-[1200px]:order-6 whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Experience: </span>2–5 yrs</span>
+<span class="min-[1200px]:order-7"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Applications: </span>61</span>
+<span class="min-[1200px]:order-8 text-xs whitespace-nowrap"><span class="font-semibold text-[#0E1A35]/60 min-[1200px]:hidden">Posted: </span>19 Nov 2026</span>
+</div>
+<div class="mt-3 flex items-center min-[1200px]:order-10 min-[1200px]:mt-0 gap-[3px]">
+<button aria-label="View Job" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="View Job" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">visibility</span>
+</button>
+<button aria-label="Edit Job" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="Edit Job" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">edit</span>
+</button>
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="row-more-btn flex h-10 w-10 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF] min-[1200px]:h-7 min-[1200px]:w-7" title="More actions" type="button">
+<span class="material-symbols-outlined text-[18px] min-[1200px]:text-[16px]">more_vert</span>
+</button>
+<div class="row-menu absolute right-0 top-full z-30 mt-1.5 hidden w-44 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" role="menu">
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">visibility_off</span>Unpublish
+</button>
+<button class="action-archive flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">inventory_2</span>Archive
+</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="action-delete flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>Delete
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Pagination Row -->
+<section aria-label="Pagination" class="flex flex-wrap items-center justify-between gap-4 text-[13px] text-[#0E1A35]/75">
+<p>Showing 1–10 of 186 jobs</p>
+<div class="flex flex-wrap items-center gap-4">
+<div class="flex items-center gap-2">
+<label class="text-[#0E1A35]/65" for="rows-per-page">Rows per page</label>
+<select class="h-9 rounded-[10px] border border-[#0E1A35]/20 bg-white px-2.5 pr-7 text-[13px] font-semibold text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none py-0 leading-[34px]" id="rows-per-page">
+<option selected="" value="10">10</option>
+<option value="25">25</option>
+<option value="50">50</option>
+<option value="100">100</option>
+</select>
+</div>
+<nav aria-label="Page navigation" class="flex flex-wrap items-center gap-1.5">
+<button class="h-9 rounded-full border border-[#0E1A35]/15 px-3.5 text-[13px] font-semibold text-[#0E1A35]/40 cursor-not-allowed" disabled="" type="button">Previous</button>
+<button aria-current="page" class="flex h-9 w-9 items-center justify-center rounded-full bg-[#0E1A35] text-[13px] font-semibold text-white" type="button">1</button>
+<button class="flex h-9 w-9 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">2</button>
+<button class="flex h-9 w-9 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">3</button>
+<span class="px-1.5 text-[#0E1A35]/50">…</span>
+<button class="flex h-9 w-9 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">19</button>
+<button class="h-9 rounded-full border border-[#0E1A35]/15 bg-white px-3.5 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">Next</button>
+</nav>
+</div>
+</section>
+<!-- 7. Static Previews Section -->
+<div class="border-t border-dashed border-[#0E1A35]/20 pt-6">
+<p class="mb-3 text-[12px] font-semibold text-[#0E1A35]/60">Row menu and confirmation dialogs: open over the page when an admin uses the actions</p>
+<div class="rounded-[28px] bg-[#0E1A35] p-5 min-[1200px]:p-8">
+<div class="grid grid-cols-1 items-start gap-5 min-[1200px]:grid-cols-[200px_1fr_1fr]">
+<!-- Preview A: Row Menu -->
+<div class="rounded-[16px] bg-white py-2">
+<div class="flex h-[44px] items-center gap-3 px-4 text-[13px] font-medium text-[#0E1A35]">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">visibility</span>
+<span>View Job</span>
+</div>
+<div class="flex h-[44px] items-center gap-3 px-4 text-[13px] font-medium text-[#0E1A35]">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">edit</span>
+<span>Edit Job</span>
+</div>
+<div class="flex h-[44px] items-center gap-3 px-4 text-[13px] font-medium text-[#0E1A35]">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">visibility_off</span>
+<span>Unpublish</span>
+</div>
+<div class="flex h-[44px] items-center gap-3 px-4 text-[13px] font-medium text-[#0E1A35]">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">inventory_2</span>
+<span>Archive</span>
+</div>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<div class="flex h-[44px] items-center gap-3 px-4 text-[13px] font-medium text-[#0E1A35]">
+<span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>
+<span>Delete</span>
+</div>
+</div>
+<!-- Preview B: Archive Dialog -->
+<div class="rounded-[24px] bg-white p-6">
+<div class="flex h-11 w-11 items-center justify-center rounded-full bg-[#EEF3FF] text-[#1E60D5]">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+</div>
+<h3 class="font-fraunces mt-4 text-[22px] leading-tight text-[#0E1A35]">Archive this job?</h3>
+<p class="mt-2 text-[14px] leading-relaxed text-[#0E1A35]/70">Relationship Manager, Jaipur will be removed from the website. Its 64 applications are kept and you can publish it again.</p>
+<div class="mt-6 flex flex-wrap items-center justify-end gap-2.5">
+<span class="inline-flex h-10 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35]">Cancel</span>
+<span class="inline-flex h-10 items-center justify-center rounded-full bg-[#1D63EB] px-5 text-[13px] font-semibold text-white">Archive Job</span>
+</div>
+</div>
+<!-- Preview C: Delete Dialog -->
+<div class="rounded-[24px] bg-white p-6">
+<div class="flex h-11 w-11 items-center justify-center rounded-full bg-[#F3ECDF] text-[#0E1A35]">
+<span class="material-symbols-outlined text-[22px]">delete</span>
+</div>
+<h3 class="font-fraunces mt-4 text-[22px] leading-tight text-[#0E1A35]">Delete this job?</h3>
+<p class="mt-2 text-[14px] leading-relaxed text-[#0E1A35]/70">Relationship Manager, Jaipur and its 64 applications will be permanently removed. This cannot be undone.</p>
+<div class="mt-6 flex flex-wrap items-center justify-end gap-2.5">
+<span class="inline-flex h-10 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35]">Cancel</span>
+<span class="inline-flex h-10 items-center justify-center rounded-full bg-[#0E1A35] px-5 text-[13px] font-semibold text-white">Delete Job</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-auto border-t border-[#0E1A35]/10 pt-5 text-[13px] text-[#0E1A35]/60">
+<p>© 2026 Sodhani Academy of Fintech Enablers Ltd.</p>
+</footer>
+</main>
+</div>
+<!-- 5. Working Confirmation Dialogs Overlay -->
+<div class="fixed inset-0 z-[60] hidden items-center justify-center bg-[#0E1A35]/55 p-4" id="dialog-overlay">
+<!-- Archive Dialog -->
+<div aria-labelledby="archive-dialog-title" aria-modal="true" class="hidden w-full max-w-[440px] rounded-[24px] bg-white p-6" id="archive-dialog" role="dialog">
+<div class="flex h-11 w-11 items-center justify-center rounded-full bg-[#EEF3FF] text-[#1E60D5]">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+</div>
+<h3 class="font-fraunces mt-4 text-[22px] leading-tight text-[#0E1A35]" id="archive-dialog-title">Archive this job?</h3>
+<p class="mt-2 text-[14px] leading-relaxed text-[#0E1A35]/70" id="archive-dialog-desc"></p>
+<div class="mt-6 flex flex-wrap items-center justify-end gap-2.5">
+<button class="dialog-cancel inline-flex h-10 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">Cancel</button>
+<button class="dialog-confirm inline-flex h-10 items-center justify-center rounded-full bg-[#1D63EB] px-5 text-[13px] font-semibold text-white hover:bg-[#123FA8]" type="button">Archive Job</button>
+</div>
+</div>
+<!-- Delete Dialog -->
+<div aria-labelledby="delete-dialog-title" aria-modal="true" class="hidden w-full max-w-[440px] rounded-[24px] bg-white p-6" id="delete-dialog" role="dialog">
+<div class="flex h-11 w-11 items-center justify-center rounded-full bg-[#F3ECDF] text-[#0E1A35]">
+<span class="material-symbols-outlined text-[22px]">delete</span>
+</div>
+<h3 class="font-fraunces mt-4 text-[22px] leading-tight text-[#0E1A35]" id="delete-dialog-title">Delete this job?</h3>
+<p class="mt-2 text-[14px] leading-relaxed text-[#0E1A35]/70" id="delete-dialog-desc"></p>
+<div class="mt-6 flex flex-wrap items-center justify-end gap-2.5">
+<button class="dialog-cancel inline-flex h-10 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">Cancel</button>
+<button class="dialog-confirm inline-flex h-10 items-center justify-center rounded-full bg-[#0E1A35] px-5 text-[13px] font-semibold text-white" type="button">Delete Job</button>
+</div>
+</div>
+</div>
+<script>
+    (function () {
+      const profileBtn = document.getElementById('profile-menu-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      const sidebar = document.getElementById('sidebar');
+      const sidebarOpen = document.getElementById('sidebar-open');
+      const sidebarClose = document.getElementById('sidebar-close');
+      const backdrop = document.getElementById('sidebar-backdrop');
+
+      if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = !profileDropdown.classList.contains('hidden');
+          profileDropdown.classList.toggle('hidden', isOpen);
+          profileBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!profileDropdown.contains(e.target) && !profileBtn.contains(e.target)) {
+            profileDropdown.classList.add('hidden');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      function openDrawer() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+
+      function closeDrawer() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      if (sidebarOpen) sidebarOpen.addEventListener('click', openDrawer);
+      if (sidebarClose) sidebarClose.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+      // Row action menus
+      function closeAllRowMenus() {
+        document.querySelectorAll('.row-menu').forEach(function (menu) {
+          menu.classList.add('hidden');
+        });
+        document.querySelectorAll('.row-more-btn').forEach(function (btn) {
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      document.querySelectorAll('.row-more-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const menu = btn.nextElementSibling;
+          const isOpen = !menu.classList.contains('hidden');
+          closeAllRowMenus();
+          if (!isOpen) {
+            menu.classList.remove('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.row-menu') && !e.target.closest('.row-more-btn')) {
+          closeAllRowMenus();
+        }
+      });
+
+      // Confirmation dialogs
+      const dialogOverlay = document.getElementById('dialog-overlay');
+      const archiveDialog = document.getElementById('archive-dialog');
+      const deleteDialog = document.getElementById('delete-dialog');
+      const archiveDesc = document.getElementById('archive-dialog-desc');
+      const deleteDesc = document.getElementById('delete-dialog-desc');
+
+      function openDialog(type, title, location, apps) {
+        closeAllRowMenus();
+        dialogOverlay.classList.remove('hidden');
+        dialogOverlay.classList.add('flex');
+        if (type === 'archive') {
+          archiveDesc.textContent = title + ', ' + location + ' will be removed from the website. Its ' + apps + ' applications are kept and you can publish it again.';
+          archiveDialog.classList.remove('hidden');
+          deleteDialog.classList.add('hidden');
+        } else {
+          deleteDesc.textContent = title + ', ' + location + ' and its ' + apps + ' applications will be permanently removed. This cannot be undone.';
+          deleteDialog.classList.remove('hidden');
+          archiveDialog.classList.add('hidden');
+        }
+      }
+
+      function closeDialogs() {
+        dialogOverlay.classList.add('hidden');
+        dialogOverlay.classList.remove('flex');
+        archiveDialog.classList.add('hidden');
+        deleteDialog.classList.add('hidden');
+      }
+
+      document.querySelectorAll('.action-archive').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const row = btn.closest('.job-row');
+          openDialog('archive', row.dataset.title, row.dataset.location, row.dataset.apps);
+        });
+      });
+
+      document.querySelectorAll('.action-delete').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const row = btn.closest('.job-row');
+          openDialog('delete', row.dataset.title, row.dataset.location, row.dataset.apps);
+        });
+      });
+
+      document.querySelectorAll('.dialog-cancel, .dialog-confirm').forEach(function (btn) {
+        btn.addEventListener('click', closeDialogs);
+      });
+
+      dialogOverlay.addEventListener('click', function (e) {
+        if (e.target === dialogOverlay) {
+          closeDialogs();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeAllRowMenus();
+          closeDialogs();
+        }
+      });
+    })();
+  </script>
+</body></html>

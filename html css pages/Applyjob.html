@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeJobs360 - Apply</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1D63EB",
+            "background-light": "#f6f6f8",
+            "background-dark": "#101622",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #0E1A35;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-fraunces {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#0E1A35] min-h-screen flex flex-col">
+<!-- 1. HEADER -->
+<header class="w-full h-16 bg-[#EEF3FF] border-b border-[#DCE5F7] sticky top-0 z-40">
+<div class="mx-auto h-full flex items-center justify-between max-w-[1440px] px-[100px]">
+<!-- Left: Logo + Divider + Wordmark -->
+<a class="flex items-center gap-3.5 shrink-0" href="#">
+<svg aria-label="SAFE" class="h-10 w-auto" role="img" viewbox="0 0 582 628" xmlns="http://www.w3.org/2000/svg"><path d="M2 315 L536 2 L504 182 L291 308 C225 284 120 280 2 315 Z" fill="#3A86AD"></path><path d="M52 475 L298 332 C395 350 436 430 431 525 C335 442 190 440 52 475 Z" fill="#3A86AD"></path><path d="M320 316 L500 208 L446 461 C430 385 392 338 320 316 Z" fill="#155892"></path><path d="M523 200 L580 167 L493 627 C485 598 470 570 449 547 Z" fill="#3A86AD"></path><text fill="#155892" font-family="Plus Jakarta Sans, sans-serif" font-size="108" font-style="italic" font-weight="600" textlength="290" x="92" y="601">SAFE</text></svg>
+<span class="h-6 w-px bg-[#0E1A35]/15"></span>
+<span class="font-fraunces text-[22px] leading-none">
+<span class="text-[#0E1A35]">Jobs</span><span class="text-[#123FA8]">360</span>
+</span>
+</a>
+<!-- Centre: White pill nav -->
+<nav class="hidden md:flex items-center bg-white rounded-full p-1 shadow-sm text-[14px] font-semibold">
+<a class="px-4 py-1.5 rounded-full text-[#0E1A35]/70 hover:text-primary transition-colors" href="#">Home</a>
+<a class="px-4 py-1.5 rounded-full bg-[#EEF3FF] text-[#0E1A35]" href="#">Find Jobs</a>
+<a class="px-4 py-1.5 rounded-full text-[#0E1A35]/70 hover:text-primary transition-colors" href="#">About Us</a>
+<a class="px-4 py-1.5 rounded-full text-[#0E1A35]/70 hover:text-primary transition-colors" href="#">Contact</a>
+</nav>
+<!-- Right: Login + Register -->
+<div class="flex items-center gap-5 shrink-0">
+<a class="text-[14px] font-semibold text-[#0E1A35] hover:text-primary transition-colors" href="#">Login</a>
+<a class="px-5 py-2 rounded-full bg-primary text-white text-[14px] font-semibold hover:opacity-95 transition-opacity" href="#">Register</a>
+</div>
+</div>
+</header>
+<!-- 2. TITLE BAND -->
+<section class="w-full bg-[#0B1630] h-[316px] flex items-center">
+<div class="w-full mx-auto max-w-[1440px] px-[100px]">
+<a class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-white/75 hover:text-white transition-colors" href="#">
+<span>← Back to job details</span>
+</a>
+<div class="w-[56px] h-[3px] bg-[#D99A2B] mt-5 mb-5"></div>
+<h1 class="font-fraunces text-[50px] leading-[1.1] text-white">Apply for this position</h1>
+<p class="font-fraunces text-[24px] leading-[1.3] text-white/90 mt-3">Credit Officer, MSME Loans</p>
+<p class="text-[15px] text-white/60 mt-2">Non-banking finance company, Bhilwara</p>
+</div>
+</section>
+<!-- 3. MAIN -->
+<main class="w-full bg-white pt-16 pb-24 flex-1">
+<div class="mx-auto flex flex-col lg:flex-row items-start max-w-[1440px] px-[100px] gap-12">
+<!-- FORM COLUMN (808px) -->
+<form class="flex-1 min-w-0" id="applyForm" onsubmit="event.preventDefault();">
+<!-- Notice Box -->
+<div class="bg-[#FBF7EF] border border-[#E9DEC7] rounded-[16px] p-4 flex items-start gap-3">
+<span class="material-symbols-outlined text-[#9A6A12] text-[20px] mt-0.5 shrink-0" data-icon="info">info</span>
+<p class="text-[14px] leading-[1.55] text-[#0E1A35]/80">
+<strong class="font-semibold text-[#0E1A35]">Preview listing.</strong> You can fill in this form, but preview jobs can't receive applications yet, so nothing will be sent to an employer.
+          </p>
+</div>
+<!-- Section 1: Personal information -->
+<div class="pt-10 pb-10 border-b border-[#0E1A35]/10 flex flex-col md:flex-row gap-8 md:gap-[38px]">
+<div class="shrink-0 w-[190px]">
+<div class="w-9 h-9 rounded-full bg-[#0E1A35] flex items-center justify-center font-fraunces text-[16px] text-[#F2D49A] mb-3">1</div>
+<h2 class="font-fraunces text-[21px] leading-[1.25] text-[#0E1A35]">Personal information</h2>
+<p class="text-[14px] text-[#0E1A35]/60 mt-1.5 leading-[1.5]">How the employer will contact you.</p>
+</div>
+<div class="space-y-5 flex-1 min-w-0">
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35] mb-1.5" for="fullName">Full name</label>
+<input class="w-full h-12 px-4 rounded-[12px] border border-[#0E1A35]/20 bg-white text-[15px] text-[#0E1A35] focus:border-primary focus:ring-1 focus:ring-primary outline-none" id="fullName" type="text" value="Priya Sharma"/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35] mb-1.5" for="email">Email address</label>
+<input class="w-full h-12 px-4 rounded-[12px] border border-[#0E1A35]/20 bg-white text-[15px] text-[#0E1A35] focus:border-primary focus:ring-1 focus:ring-primary outline-none" id="email" type="email" value="priya.test@example.com"/>
+</div>
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35] mb-1.5" for="mobile">Mobile number</label>
+<div class="flex h-12 rounded-[12px] border border-[#0E1A35]/20 overflow-hidden focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
+<span class="px-3.5 bg-[#EEF3FF] text-[15px] font-medium text-[#0E1A35] flex items-center border-r border-[#0E1A35]/15">+91</span>
+<input class="w-full h-full px-3.5 bg-white text-[15px] text-[#0E1A35] border-0 focus:ring-0 outline-none" id="mobile" type="tel" value="9876543210"/>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35] mb-1.5" for="location">Current location</label>
+<input class="w-full h-12 px-4 rounded-[12px] border border-[#0E1A35]/20 bg-white text-[15px] text-[#0E1A35] placeholder:text-[#0E1A35]/40 focus:border-primary focus:ring-1 focus:ring-primary outline-none" id="location" placeholder="City or town, e.g. Jaipur…" type="text"/>
+</div>
+</div>
+</div>
+<!-- Section 2: Professional information -->
+<div class="pt-10 pb-10 border-b border-[#0E1A35]/10 flex flex-col md:flex-row gap-8 md:gap-[38px]">
+<div class="shrink-0 w-[190px]">
+<div class="w-9 h-9 rounded-full bg-[#0E1A35] flex items-center justify-center font-fraunces text-[16px] text-[#F2D49A] mb-3">2</div>
+<h2 class="font-fraunces text-[21px] leading-[1.25] text-[#0E1A35]">Professional information</h2>
+<p class="text-[14px] text-[#0E1A35]/60 mt-1.5 leading-[1.5]">Your experience and what you expect from this role.</p>
+</div>
+<div class="space-y-5 flex-1 min-w-0">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35] mb-1.5" for="experience">Total work experience</label>
+<div class="relative">
+<select class="w-full h-12 pl-4 pr-10 rounded-[12px] border border-[#0E1A35]/20 bg-white text-[15px] appearance-none focus:border-primary focus:ring-1 focus:ring-primary outline-none text-[#0E1A35]" id="experience" style="appearance: none; -webkit-appearance: none; background-image: none;">
+<option value="">Choose…</option>
+<option value="0-1">0–1 years</option>
+<option value="1-3">1–3 years</option>
+<option value="3-5">3–5 years</option>
+<option value="5+">5+ years</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#0E1A35]/50 text-[20px]" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35] mb-1.5" for="noticePeriod">Notice period</label>
+<div class="relative">
+<select class="w-full h-12 pl-4 pr-10 rounded-[12px] border border-[#0E1A35]/20 bg-white text-[15px] appearance-none focus:border-primary focus:ring-1 focus:ring-primary outline-none text-[#0E1A35]" id="noticePeriod" style="appearance: none; -webkit-appearance: none; background-image: none;">
+<option value="">Choose…</option>
+<option value="immediate">Immediate</option>
+<option value="15">15 days</option>
+<option value="30">30 days</option>
+<option value="60">60 days</option>
+<option value="90">90 days</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#0E1A35]/50 text-[20px]" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35]" for="currentCtc">Current CTC</label>
+<p class="text-[12px] text-[#0E1A35]/45 mt-0.5 mb-1.5">In lakhs per year</p>
+<div class="flex h-12 rounded-[12px] border border-[#0E1A35]/20 bg-white overflow-hidden focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
+<span class="pl-3.5 pr-1 text-[15px] text-[#0E1A35]/60 flex items-center">₹</span>
+<input class="w-full h-full px-1.5 bg-white text-[15px] text-[#0E1A35] placeholder:text-[#0E1A35]/40 border-0 focus:ring-0 outline-none" id="currentCtc" placeholder="3.5…" type="text"/>
+<span class="pr-3.5 pl-1 text-[13px] font-medium text-[#0E1A35]/45 flex items-center">LPA</span>
+</div>
+</div>
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35]" for="expectedCtc">Expected CTC</label>
+<p class="text-[12px] text-[#0E1A35]/45 mt-0.5 mb-1.5">This job offers ₹3–4.2 LPA</p>
+<div class="flex h-12 rounded-[12px] border border-[#0E1A35]/20 bg-white overflow-hidden focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
+<span class="pl-3.5 pr-1 text-[15px] text-[#0E1A35]/60 flex items-center">₹</span>
+<input class="w-full h-full px-1.5 bg-white text-[15px] text-[#0E1A35] placeholder:text-[#0E1A35]/40 border-0 focus:ring-0 outline-none" id="expectedCtc" placeholder="4.5…" type="text"/>
+<span class="pr-3.5 pl-1 text-[13px] font-medium text-[#0E1A35]/45 flex items-center">LPA</span>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35]" for="designation">Current designation</label>
+<p class="text-[12px] text-[#0E1A35]/45 mt-0.5 mb-1.5">Your current or most recent job title</p>
+<input class="w-full h-12 px-4 rounded-[12px] border border-[#0E1A35]/20 bg-white text-[15px] text-[#0E1A35] placeholder:text-[#0E1A35]/40 focus:border-primary focus:ring-1 focus:ring-primary outline-none" id="designation" placeholder="e.g. Relationship Executive…" type="text"/>
+</div>
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35]" for="skillsInput">Key skills</label>
+<p class="text-[12px] text-[#0E1A35]/45 mt-0.5 mb-1.5">Press Enter after each skill, up to 15.</p>
+<div class="flex flex-wrap gap-2 mb-2 hidden" id="selectedSkills"></div>
+<input class="w-full h-12 px-4 rounded-[12px] border border-[#0E1A35]/20 bg-white text-[15px] text-[#0E1A35] placeholder:text-[#0E1A35]/40 focus:border-primary focus:ring-1 focus:ring-primary outline-none" id="skillsInput" placeholder="Type a skill and press Enter…" type="text"/>
+<div class="mt-3 flex flex-wrap items-center gap-2">
+<span class="text-[13px] text-[#0E1A35]/60 mr-1">Skills this job asks for:</span>
+<button class="px-3.5 py-1 rounded-full border border-primary/40 text-primary text-[13px] font-medium hover:bg-[#EEF3FF] transition-colors" onclick="addSkill('Credit appraisal')" type="button">+ Credit appraisal</button>
+<button class="px-3.5 py-1 rounded-full border border-primary/40 text-primary text-[13px] font-medium hover:bg-[#EEF3FF] transition-colors" onclick="addSkill('KYC')" type="button">+ KYC</button>
+<button class="px-3.5 py-1 rounded-full border border-primary/40 text-primary text-[13px] font-medium hover:bg-[#EEF3FF] transition-colors" onclick="addSkill('Hindi')" type="button">+ Hindi</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3: Resume -->
+<div class="pt-10 pb-10 border-b border-[#0E1A35]/10 flex flex-col md:flex-row gap-8 md:gap-[38px]">
+<div class="shrink-0 w-[190px]">
+<div class="w-9 h-9 rounded-full bg-[#0E1A35] flex items-center justify-center font-fraunces text-[16px] text-[#F2D49A] mb-3">3</div>
+<h2 class="font-fraunces text-[21px] leading-[1.25] text-[#0E1A35]">Resume</h2>
+<p class="text-[14px] text-[#0E1A35]/60 mt-1.5 leading-[1.5]">The employer reads this first. A one or two page PDF works best.</p>
+</div>
+<div class="flex-1 min-w-0">
+<label class="block text-[14px] font-semibold text-[#0E1A35] mb-1.5">Upload resume</label>
+<input accept=".pdf,.doc,.docx" class="hidden" id="resumeInput" type="file"/>
+<div class="h-[188px] rounded-[16px] border border-dashed border-[#0E1A35]/25 bg-white hover:bg-[#EEF3FF]/40 transition-colors flex flex-col items-center justify-center text-center px-6 cursor-pointer" id="dropZone" onclick="document.getElementById('resumeInput').click()">
+<div class="w-12 h-12 rounded-full bg-[#EEF3FF] flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-[#1E60D5] text-[24px]" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<p class="text-[15px] text-[#0E1A35]">
+<span class="text-primary underline font-medium">Choose a file</span> or drag it here
+              </p>
+<p class="text-[13px] text-[#0E1A35]/45 mt-1.5" id="resumeFileName">PDF, DOC or DOCX, up to 5 MB</p>
+</div>
+</div>
+</div>
+<!-- Section 4: Cover letter -->
+<div class="pt-10 pb-10 border-b border-[#0E1A35]/10 flex flex-col md:flex-row gap-8 md:gap-[38px]">
+<div class="shrink-0 w-[190px]">
+<div class="w-9 h-9 rounded-full bg-[#0E1A35] flex items-center justify-center font-fraunces text-[16px] text-[#F2D49A] mb-3">4</div>
+<h2 class="font-fraunces text-[21px] leading-[1.25] text-[#0E1A35]">Cover letter</h2>
+<p class="text-[14px] text-[#0E1A35]/60 mt-1.5 leading-[1.5]">Optional. Say in a few lines why you suit this role.</p>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1.5">
+<label class="text-[14px] font-semibold text-[#0E1A35]" for="coverLetter">Why are you a good fit?</label>
+<span class="text-[12px] text-[#0E1A35]/45">Optional</span>
+</div>
+<textarea class="w-full h-[180px] p-4 rounded-[12px] border border-[#0E1A35]/20 bg-white text-[15px] text-[#0E1A35] placeholder:text-[#0E1A35]/40 focus:border-primary focus:ring-1 focus:ring-primary outline-none resize-none" id="coverLetter" maxlength="2000" placeholder="Mention the experience, certifications or results that match this job…"></textarea>
+<div class="flex justify-end mt-1.5">
+<span class="text-[12px] text-[#0E1A35]/45" id="charCount">0 / 2,000</span>
+</div>
+</div>
+</div>
+<!-- Section 5: Declaration -->
+<div class="pt-10 pb-10 border-b border-[#0E1A35]/10 flex flex-col md:flex-row gap-8 md:gap-[38px]">
+<div class="shrink-0 w-[190px]">
+<div class="w-9 h-9 rounded-full bg-[#0E1A35] flex items-center justify-center font-fraunces text-[16px] text-[#F2D49A] mb-3">5</div>
+<h2 class="font-fraunces text-[21px] leading-[1.25] text-[#0E1A35]">Declaration</h2>
+<p class="text-[14px] text-[#0E1A35]/60 mt-1.5 leading-[1.5]">Check your answers before you send them.</p>
+</div>
+<div class="flex-1 min-w-0">
+<label class="bg-[#EEF3FF] rounded-[16px] p-5 flex items-start gap-3.5 cursor-pointer">
+<input class="mt-0.5 w-5 h-5 border-[#0E1A35]/25 bg-white text-primary focus:ring-primary rounded-[5px] border" type="checkbox"/>
+<span class="text-[14px] leading-[1.55] text-[#0E1A35]/80">
+                I confirm that the information in this application is accurate and complete. I understand that false information can lead to my application being rejected.
+              </span>
+</label>
+</div>
+</div>
+<!-- Bottom Action Row -->
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+<a class="text-[14px] font-semibold text-[#0E1A35]/70 hover:text-[#0E1A35] transition-colors" href="#">Cancel and go back</a>
+<button class="inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full bg-primary text-white text-[15px] font-semibold hover:opacity-95 transition-opacity" type="submit">
+<span>Submit application</span>
+<span class="w-10 h-10 rounded-full bg-white flex items-center justify-center">
+<span class="material-symbols-outlined text-[#0E1A35] text-[20px]" data-icon="arrow_forward">arrow_forward</span>
+</span>
+</button>
+</div>
+</form>
+<!-- SUMMARY PANEL (376px, top-aligned) -->
+<aside class="shrink-0 w-[330px]">
+<div class="bg-[#EEF3FF] rounded-[28px] p-7">
+<p class="text-[13px] text-[#0E1A35]/45">You're applying for</p>
+<h3 class="font-fraunces text-[22px] leading-[1.25] text-[#0E1A35] mt-1.5">Credit Officer, MSME Loans</h3>
+<p class="text-[14px] text-[#0E1A35]/60 mt-1">Non-banking finance company</p>
+<hr class="border-[#0E1A35]/10 my-5"/>
+<div class="grid grid-cols-2 gap-y-4 gap-x-4">
+<div>
+<p class="text-[12px] text-[#0E1A35]/45">Location</p>
+<p class="text-[14px] font-semibold text-[#0E1A35] mt-0.5">Bhilwara</p>
+</div>
+<div>
+<p class="text-[12px] text-[#0E1A35]/45">CTC</p>
+<p class="text-[14px] font-semibold text-[#0E1A35] mt-0.5">₹3–4.2 LPA</p>
+</div>
+<div>
+<p class="text-[12px] text-[#0E1A35]/45">Experience</p>
+<p class="text-[14px] font-semibold text-[#0E1A35] mt-0.5">1–3 years</p>
+</div>
+<div>
+<p class="text-[12px] text-[#0E1A35]/45">Employment type</p>
+<p class="text-[14px] font-semibold text-[#0E1A35] mt-0.5">Full-time</p>
+</div>
+</div>
+<div class="mt-6">
+<a class="text-[14px] font-semibold text-primary hover:underline" href="#">View full job details</a>
+</div>
+</div>
+<div class="mt-4 px-2 text-[13px] text-[#0E1A35]/60 leading-[1.5]">
+<p>Applying as <strong class="font-semibold text-[#0E1A35]">Priya Sharma</strong></p>
+<p>priya.test@example.com</p>
+</div>
+</aside>
+</div>
+</main>
+<!-- 4. FOOTER -->
+<footer class="w-full bg-[#0E1A35] pt-20 pb-10 text-white">
+<div class="mx-auto max-w-[1440px] px-[100px]">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14">
+<!-- Column 1 -->
+<div class="md:col-span-5">
+<div class="flex items-center gap-3.5 mb-5">
+<div class="w-12 h-12 rounded-full bg-white flex items-center justify-center shrink-0">
+<svg aria-label="SAFE" class="h-[30px] w-auto" role="img" viewbox="0 0 582 628" xmlns="http://www.w3.org/2000/svg"><path d="M2 315 L536 2 L504 182 L291 308 C225 284 120 280 2 315 Z" fill="#3A86AD"></path><path d="M52 475 L298 332 C395 350 436 430 431 525 C335 442 190 440 52 475 Z" fill="#3A86AD"></path><path d="M320 316 L500 208 L446 461 C430 385 392 338 320 316 Z" fill="#155892"></path><path d="M523 200 L580 167 L493 627 C485 598 470 570 449 547 Z" fill="#3A86AD"></path><text fill="#155892" font-family="Plus Jakarta Sans, sans-serif" font-size="108" font-style="italic" font-weight="600" textlength="290" x="92" y="601">SAFE</text></svg>
+</div>
+<span class="h-6 w-px bg-white/20"></span>
+<span class="font-fraunces text-[22px] leading-none">
+<span class="text-white">Jobs</span><span class="text-[#F2D49A]">360</span>
+</span>
+</div>
+<p class="text-[14px] leading-[1.65] text-white/70 max-w-[380px]">
+            SafeJobs360 is the careers platform of Sodhani Academy of Fintech Enablers Ltd., connecting job seekers with roles in banking, broking, insurance and accounts.
+          </p>
+</div>
+<!-- Column 2: Explore -->
+<div class="md:col-span-2">
+<h4 class="font-fraunces text-[16px] text-[#F2D49A] mb-4">Explore</h4>
+<ul class="space-y-2.5 text-[14px] text-white/75">
+<li><a class="hover:text-white transition-colors" href="#">Home</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Find Jobs</a></li>
+<li><a class="hover:text-white transition-colors" href="#">About Us</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+<!-- Column 3: Job seekers -->
+<div class="md:col-span-2">
+<h4 class="font-fraunces text-[16px] text-[#F2D49A] mb-4">Job seekers</h4>
+<ul class="space-y-2.5 text-[14px] text-white/75">
+<li><a class="hover:text-white transition-colors" href="#">Find jobs</a></li>
+<li><a class="hover:text-white transition-colors" href="#">SafeJobs360 home</a></li>
+</ul>
+</div>
+<!-- Column 4: Contact -->
+<div class="md:col-span-3">
+<h4 class="font-fraunces text-[16px] text-[#F2D49A] mb-4">Contact</h4>
+<ul class="space-y-2.5 text-[14px] text-white/75">
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-white/50 text-[18px]" data-icon="mail">mail</span>
+<a class="hover:text-white transition-colors" href="mailto:info@safefintech.in">info@safefintech.in</a>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-white/50 text-[18px]" data-icon="call">call</span>
+<span>+91 92516 67818</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-white/50 text-[18px]" data-icon="call">call</span>
+<span>+91 90570 90999</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-white/50 text-[18px]" data-icon="language">language</span>
+<a class="hover:text-white transition-colors" href="#">safefintech.in</a>
+</li>
+</ul>
+</div>
+</div>
+<div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-white/55">
+<p>© 2026 Sodhani Academy of Fintech Enablers Ltd.</p>
+<div class="flex items-center gap-6">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Terms &amp; Conditions</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- 5. Fixed 56px round navy chat button -->
+<button aria-label="Chat" class="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-[#0E1A35] text-white shadow-lg flex items-center justify-center hover:opacity-95 transition-opacity z-50" type="button">
+<span class="material-symbols-outlined text-[24px]" data-icon="chat_bubble_outline">chat_bubble_outline</span>
+</button>
+<script>
+    // Cover letter character counter
+    const coverLetter = document.getElementById('coverLetter');
+    const charCount = document.getElementById('charCount');
+    coverLetter.addEventListener('input', () => {
+      charCount.textContent = `${coverLetter.value.length.toLocaleString()} / 2,000`;
+    });
+
+    // Resume file selection display
+    const resumeInput = document.getElementById('resumeInput');
+    const resumeFileName = document.getElementById('resumeFileName');
+    resumeInput.addEventListener('change', () => {
+      if (resumeInput.files && resumeInput.files[0]) {
+        resumeFileName.textContent = resumeInput.files[0].name;
+      }
+    });
+
+    // Key skills management
+    const skills = [];
+    const skillsInput = document.getElementById('skillsInput');
+    const selectedSkills = document.getElementById('selectedSkills');
+
+    function renderSkills() {
+      if (skills.length === 0) {
+        selectedSkills.classList.add('hidden');
+        selectedSkills.innerHTML = '';
+        return;
+      }
+      selectedSkills.classList.remove('hidden');
+      selectedSkills.innerHTML = skills.map((skill, idx) => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF3FF] text-[#0E1A35] text-[13px] font-medium">
+          ${skill}
+          <button type="button" onclick="removeSkill(${idx})" class="text-[#0E1A35]/50 hover:text-[#0E1A35]">×</button>
+        </span>
+      `).join('');
+    }
+
+    function addSkill(val) {
+      const trimmed = val.trim();
+      if (!trimmed || skills.includes(trimmed) || skills.length >= 15) return;
+      skills.push(trimmed);
+      renderSkills();
+    }
+
+    function removeSkill(idx) {
+      skills.splice(idx, 1);
+      renderSkills();
+    }
+
+    skillsInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addSkill(skillsInput.value);
+        skillsInput.value = '';
+      }
+    });
+  </script>
+</body></html>
