@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeJobs360 - Account Settings</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1D63EB",
+            "background-light": "#f6f6f8",
+            "background-dark": "#101622",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --ink: #0E1A35;
+      --brand-blue: #1D63EB;
+      --royal: #123FA8;
+      --icon-blue: #1E60D5;
+      --ice: #EEF3FF;
+      --ice-line: #DCE5F7;
+      --gold: #D99A2B;
+      --gold-light: #F2D49A;
+      --ivory: #FBF7EF;
+      --sand: #F3ECDF;
+      --white: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background-color: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-fraunces {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+
+    .material-symbols-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+
+    .text-ink { color: var(--ink); }
+    .text-ink-65 { color: rgba(14, 26, 53, 0.65); }
+    .text-ink-60 { color: rgba(14, 26, 53, 0.60); }
+    .bg-ink { background-color: var(--ink); }
+    .bg-ice { background-color: var(--ice); }
+    .bg-ivory { background-color: var(--ivory); }
+    .bg-sand { background-color: var(--sand); }
+    .bg-brand-blue { background-color: var(--brand-blue); }
+    .text-brand-blue { color: var(--brand-blue); }
+    .text-icon-blue { color: var(--icon-blue); }
+    .text-royal { color: var(--royal); }
+    .bg-royal { background-color: var(--royal); }
+    .bg-gold { background-color: var(--gold); }
+    .text-gold-light { color: var(--gold-light); }
+    .border-ice-line { border-color: var(--ice-line); }
+    .border-ink-10 { border-color: rgba(14, 26, 53, 0.10); }
+    .border-ink-15 { border-color: rgba(14, 26, 53, 0.15); }
+    .divide-ink-10 > :not([hidden]) ~ :not([hidden]) {
+      border-color: rgba(14, 26, 53, 0.10);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-ink">
+<div class="flex min-h-screen w-full lg:bg-[linear-gradient(to_right,#0E1A35_248px,#FFFFFF_248px)]">
+<!-- Mobile Backdrop -->
+<div aria-hidden="true" class="fixed inset-0 z-40 hidden bg-black/40 lg:hidden" id="sidebar-backdrop"></div>
+<!-- Left Sidebar -->
+<aside class="fixed inset-y-0 left-0 z-50 flex w-[248px] shrink-0 -translate-x-full flex-col justify-between bg-ink px-4 py-6 transition-transform duration-200 lg:top-0 lg:h-screen lg:translate-x-0" id="sidebar" style="max-height: 100vh;">
+<div class="flex flex-col">
+<!-- Brand Header -->
+<div class="flex items-center justify-between px-2">
+<a class="flex items-center gap-3 focus:outline-none" href="#">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white">
+<svg aria-label="SAFE" class="h-[30px] w-auto" role="img" viewbox="0 0 582 628" xmlns="http://www.w3.org/2000/svg">
+<path d="M2 315 L536 2 L504 182 L291 308 C225 284 120 280 2 315 Z" fill="#3A86AD"></path>
+<path d="M52 475 L298 332 C395 350 436 430 431 525 C335 442 190 440 52 475 Z" fill="#3A86AD"></path>
+<path d="M320 316 L500 208 L446 461 C430 385 392 338 320 316 Z" fill="#155892"></path>
+<path d="M523 200 L580 167 L493 627 C485 598 470 570 449 547 Z" fill="#3A86AD"></path>
+<text fill="#155892" font-family="Plus Jakarta Sans, sans-serif" font-size="108" font-style="italic" font-weight="600" textlength="290" x="92" y="601">SAFE</text>
+</svg>
+</div>
+<span aria-hidden="true" class="h-6 w-px bg-white/20"></span>
+<span class="font-fraunces text-[22px] leading-none text-white">Jobs<span class="text-gold-light">360</span></span>
+</a>
+<button aria-label="Close menu" class="flex h-9 w-9 items-center justify-center rounded-full text-white/75 hover:bg-white/10 lg:hidden" id="sidebar-close" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Navigation -->
+<nav aria-label="Main Navigation" class="mt-10 flex flex-col gap-1">
+<a class="flex h-[46px] items-center gap-3 rounded-full px-4 text-[14px] font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+<span>Dashboard</span>
+</a>
+<a class="flex h-[46px] items-center gap-3 rounded-full px-4 text-[14px] font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[20px]">search</span>
+<span>Browse Jobs</span>
+</a>
+<a class="flex h-[46px] items-center gap-3 rounded-full px-4 text-[14px] font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span>My Applications</span>
+</a>
+<a class="flex h-[46px] items-center gap-3 rounded-full px-4 text-[14px] font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+<span>Saved Jobs</span>
+</a>
+<a class="flex h-[46px] items-center gap-3 rounded-full px-4 text-[14px] font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white" href="#"><span class="material-symbols-outlined text-[20px]">person</span><span>My Profile</span></a>
+<a class="flex h-[46px] items-center gap-3 rounded-full bg-white px-4 text-[14px] font-semibold text-ink" href="#"><span class="material-symbols-outlined text-[20px] text-brand-blue">settings</span><span>Account Settings</span></a>
+</nav>
+</div>
+<!-- Bottom Logout -->
+<div class="border-t border-white/10 pt-3">
+<a class="flex h-[46px] items-center gap-3 rounded-full px-4 text-[14px] font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Right Content Shell -->
+<div class="flex min-w-0 flex-1 flex-col lg:ml-[248px]">
+<!-- Top Bar -->
+<header class="flex h-20 w-full items-center justify-between border-b border-ice-line bg-ice px-5 sm:px-8">
+<div class="flex items-center gap-3.5">
+<button aria-label="Open menu" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-white lg:hidden" id="sidebar-open" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+<div>
+<h1 class="font-fraunces text-[22px] leading-tight text-ink sm:text-[26px]">Welcome back, Rahul!</h1>
+<p class="mt-0.5 hidden text-[13px] text-ink-60 sm:block">Tuesday, 22 December 2026</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<!-- Notification Button -->
+<button aria-label="Notifications" class="relative flex h-11 w-11 items-center justify-center rounded-full border border-ink-10 bg-white text-ink transition-colors hover:bg-white/80" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span aria-hidden="true" class="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-gold"></span>
+</button>
+<!-- Profile Dropdown -->
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="true" class="flex items-center gap-2.5 rounded-full border border-ink-10 bg-white p-1 sm:pr-3.5" id="profile-menu-btn" type="button">
+<img alt="Rahul Mehta" class="h-9 w-9 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB_HMCViUyw1Vo2UUgvI4sY09MoxEVhmICPuNOkwV3z74xoAIA79-f2AZ9LjR9HwvOv8yvE9RZaZje10G5UGeb-fKISzLCRCOGbInBUpNVdr2AAlqap1lJYdxkL6nyaSlHw_aFuOx7t99PwhQU7IwX5HVxPqOgAkadwd1BaKaWoJGrHoANgzw6tMTgI2_Om3HRLtg8-iHLkEeZAjHppSvPKPDj9ob5vw6gZNszBCHgPGVcc9m--JCiGZ-S4B6SLHE"/>
+<span class="hidden text-[14px] font-semibold text-ink sm:inline">Rahul Mehta</span>
+<span class="material-symbols-outlined hidden text-[18px] text-ink-60 sm:inline">keyboard_arrow_down</span>
+</button>
+<div class="absolute right-0 z-30 mt-2 hidden w-48 rounded-2xl border border-ink-10 bg-white py-1.5" id="profile-dropdown" role="menu">
+<a class="block px-4 py-2 text-[14px] font-medium text-ink hover:bg-ice" href="#" role="menuitem">My Profile</a>
+<a class="block px-4 py-2 text-[14px] font-medium text-ink hover:bg-ice" href="#" role="menuitem">Account Settings</a>
+<div class="my-1 border-t border-ink-10"></div>
+<a class="block px-4 py-2 text-[14px] font-medium text-ink hover:bg-ice" href="#" role="menuitem">Logout</a>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex flex-1 flex-col bg-white px-5 py-8 sm:px-8"><div class="flex flex-col gap-6">
+<!-- A. HEADING -->
+<div>
+<h2 class="font-fraunces text-[34px] leading-tight text-ink">Account Settings</h2>
+<p class="mt-1.5 text-[15px] text-ink-65">Manage your account, security and notification preferences.</p>
+</div>
+<!-- B. TWO-COLUMN GRID -->
+<div class="grid grid-cols-1 gap-6 min-[1200px]:grid-cols-2">
+<!-- Card A: Personal Account Information -->
+<section class="flex flex-col rounded-[24px] border border-[#0E1A35]/10 bg-white p-7">
+<h3 class="font-fraunces text-[21px] leading-snug text-ink">Personal Account Information</h3>
+<p class="mt-1 text-[13px] text-ink-60">Used to sign in and to contact you about your applications.</p>
+<div class="mt-5 divide-y divide-[#0E1A35]/10">
+<div class="pb-4">
+<p class="text-[13px] text-ink-60">Full Name</p>
+<p class="mt-1 text-[15px] font-semibold text-ink">Rahul Mehta</p>
+</div>
+<div class="py-4">
+<p class="text-[13px] text-ink-60">Email Address</p>
+<p class="mt-1 text-[15px] font-semibold text-ink">rahul.mehta@example.com</p>
+</div>
+<div class="pt-4">
+<p class="text-[13px] text-ink-60">Phone Number</p>
+<p class="mt-1 text-[15px] font-semibold text-ink">+91 98765 43210</p>
+</div>
+</div>
+<div class="mt-auto pt-6">
+<button class="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[14px] font-semibold text-ink transition-colors hover:bg-ice" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+<span>Edit Account Information</span>
+</button>
+</div>
+</section>
+<!-- Card B: Change Password -->
+<section class="flex flex-col rounded-[24px] border border-[#0E1A35]/10 bg-white p-7">
+<h3 class="font-fraunces text-[21px] leading-snug text-ink">Change Password</h3>
+<p class="mt-1 text-[13px] text-ink-60">Use at least 8 characters with a number and a symbol.</p>
+<div class="mt-5 space-y-4">
+<div>
+<label class="mb-1.5 block text-[14px] font-semibold text-ink" for="current-password">Current Password</label>
+<div class="relative">
+<input class="h-12 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white pl-4 pr-11 text-[15px] text-ink placeholder:text-ink-60 focus:border-brand-blue focus:outline-none focus:ring-0" id="current-password" placeholder="Enter current password" type="password"/>
+<button aria-label="Show password" class="password-toggle-btn absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-ink-60 hover:text-ink" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<div>
+<label class="mb-1.5 block text-[14px] font-semibold text-ink" for="new-password">New Password</label>
+<div class="relative">
+<input class="h-12 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white pl-4 pr-11 text-[15px] text-ink placeholder:text-ink-60 focus:border-brand-blue focus:outline-none focus:ring-0" id="new-password" placeholder="Enter new password" type="password"/>
+<button aria-label="Show password" class="password-toggle-btn absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-ink-60 hover:text-ink" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<div>
+<label class="mb-1.5 block text-[14px] font-semibold text-ink" for="confirm-password">Confirm New Password</label>
+<div class="relative">
+<input class="h-12 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white pl-4 pr-11 text-[15px] text-ink placeholder:text-ink-60 focus:border-brand-blue focus:outline-none focus:ring-0" id="confirm-password" placeholder="Re-enter new password" type="password"/>
+<button aria-label="Show password" class="password-toggle-btn absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-ink-60 hover:text-ink" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-6">
+<button class="inline-flex h-11 items-center justify-center rounded-full bg-brand-blue px-6 text-[14px] font-semibold text-white transition-opacity hover:opacity-90" type="button">Update Password</button>
+</div>
+</section>
+<!-- Card C: Notification Preferences -->
+<section class="flex flex-col rounded-[24px] border border-[#0E1A35]/10 bg-white p-7">
+<h3 class="font-fraunces text-[21px] leading-snug text-ink">Notification Preferences</h3>
+<p class="mt-1 text-[13px] text-ink-60">Choose what we send you.</p>
+<div class="mt-5 divide-y divide-[#0E1A35]/10">
+<div class="flex items-center justify-between gap-4 pb-4">
+<div>
+<p class="text-[15px] font-semibold text-ink">Email notifications</p>
+<p class="mt-0.5 text-[13px] text-ink-60">Receive account updates by email</p>
+</div>
+<button aria-checked="true" aria-label="Email notifications" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-brand-blue transition-colors" role="switch" type="button">
+<span class="inline-block h-5 w-5 translate-x-5 rounded-full bg-white transition-transform"></span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-4 py-4">
+<div>
+<p class="text-[15px] font-semibold text-ink">Application status updates</p>
+<p class="mt-0.5 text-[13px] text-ink-60">When a recruiter changes your status</p>
+</div>
+<button aria-checked="true" aria-label="Application status updates" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-brand-blue transition-colors" role="switch" type="button">
+<span class="inline-block h-5 w-5 translate-x-5 rounded-full bg-white transition-transform"></span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-4 py-4">
+<div>
+<p class="text-[15px] font-semibold text-ink">Interview notifications</p>
+<p class="mt-0.5 text-[13px] text-ink-60">Invites, changes and reminders</p>
+</div>
+<button aria-checked="true" aria-label="Interview notifications" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-brand-blue transition-colors" role="switch" type="button">
+<span class="inline-block h-5 w-5 translate-x-5 rounded-full bg-white transition-transform"></span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-4 py-4">
+<div>
+<p class="text-[15px] font-semibold text-ink">Recommended job alerts</p>
+<p class="mt-0.5 text-[13px] text-ink-60">New jobs that match your profile</p>
+</div>
+<button aria-checked="true" aria-label="Recommended job alerts" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-brand-blue transition-colors" role="switch" type="button">
+<span class="inline-block h-5 w-5 translate-x-5 rounded-full bg-white transition-transform"></span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-4 pt-4">
+<div>
+<p class="text-[15px] font-semibold text-ink">Marketing and promotional emails</p>
+<p class="mt-0.5 text-[13px] text-ink-60">Courses, events and offers</p>
+</div>
+<button aria-checked="false" aria-label="Marketing and promotional emails" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-[#0E1A35]/20 transition-colors" role="switch" type="button">
+<span class="inline-block h-5 w-5 translate-x-0.5 rounded-full bg-white transition-transform"></span>
+</button>
+</div>
+</div>
+</section>
+<!-- Card D: Privacy Preferences -->
+<section class="flex flex-col rounded-[24px] border border-[#0E1A35]/10 bg-white p-7">
+<h3 class="font-fraunces text-[21px] leading-snug text-ink">Privacy Preferences</h3>
+<p class="mt-1 text-[13px] text-ink-60">Control what recruiters can see.</p>
+<div class="mt-5 divide-y divide-[#0E1A35]/10">
+<div class="flex flex-col gap-3 pb-4 sm:flex-row sm:items-center sm:justify-between">
+<div>
+<p class="text-[15px] font-semibold text-ink">Profile visibility</p>
+<p class="mt-0.5 text-[13px] text-ink-60">Who can view your profile</p>
+</div>
+<select aria-label="Profile visibility" class="h-11 w-full shrink-0 rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[14px] font-medium text-ink focus:border-brand-blue focus:outline-none focus:ring-0 sm:w-[180px]">
+<option selected="" value="verified">Verified recruiters</option>
+<option value="everyone">Everyone</option>
+<option value="only-me">Only me</option>
+</select>
+</div>
+<div class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+<div>
+<p class="text-[15px] font-semibold text-ink">Resume visibility</p>
+<p class="mt-0.5 text-[13px] text-ink-60">Who can open your resume</p>
+</div>
+<select aria-label="Resume visibility" class="h-11 w-full shrink-0 rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[14px] font-medium text-ink focus:border-brand-blue focus:outline-none focus:ring-0 sm:w-[180px]">
+<option selected="" value="applied">Jobs I apply to</option>
+<option value="verified">Verified recruiters</option>
+<option value="only-me">Only me</option>
+</select>
+</div>
+<div class="flex items-center justify-between gap-4 pt-4">
+<div>
+<p class="text-[15px] font-semibold text-ink">Allow recruiters to contact me</p>
+<p class="mt-0.5 text-[13px] text-ink-60">Recruiters can message you about jobs</p>
+</div>
+<button aria-checked="true" aria-label="Allow recruiters to contact me" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-brand-blue transition-colors" role="switch" type="button">
+<span class="inline-block h-5 w-5 translate-x-5 rounded-full bg-white transition-transform"></span>
+</button>
+</div>
+</div>
+</section>
+</div>
+<!-- C. SAVE BAR -->
+<div class="flex flex-col justify-between gap-4 rounded-[20px] bg-ice px-6 py-[18px] sm:flex-row sm:items-center">
+<p class="text-[14px] text-ink">Changes to notifications and privacy apply after you save.</p>
+<button class="inline-flex h-11 w-full shrink-0 items-center justify-center rounded-full bg-brand-blue px-6 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 sm:w-auto" type="button">Save Changes</button>
+</div>
+<!-- D. FULL-WIDTH CARD: Account Management -->
+<section class="rounded-[24px] border border-[#0E1A35]/10 bg-white p-7">
+<h3 class="font-fraunces text-[21px] leading-snug text-ink">Account Management</h3>
+<p class="mt-1 text-[13px] text-ink-60">Download a copy of your data, or close your account.</p>
+<div class="mt-5 divide-y divide-[#0E1A35]/10">
+<div class="flex flex-col gap-4 pb-5 sm:flex-row sm:items-center sm:justify-between">
+<div class="flex items-start gap-4">
+<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ice text-icon-blue">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</div>
+<div>
+<p class="text-[15px] font-semibold text-ink">Download my data</p>
+<p class="mt-0.5 text-[13px] text-ink-60">Get your profile, resume and application history as a ZIP file.</p>
+</div>
+</div>
+<button class="inline-flex h-11 w-full shrink-0 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[14px] font-semibold text-ink transition-colors hover:bg-ice sm:w-[176px]" type="button">Download Data</button>
+</div>
+<div class="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+<div class="flex items-start gap-4">
+<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ice text-icon-blue">
+<span class="material-symbols-outlined text-[20px]">pause</span>
+</div>
+<div>
+<p class="text-[15px] font-semibold text-ink">Deactivate account</p>
+<p class="mt-0.5 text-[13px] text-ink-60">Hide your profile until you sign in again. Your data is kept.</p>
+</div>
+</div>
+<button class="inline-flex h-11 w-full shrink-0 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[14px] font-semibold text-ink transition-colors hover:bg-ice sm:w-[176px]" id="open-deactivate-btn" type="button">Deactivate</button>
+</div>
+<div class="flex flex-col gap-4 pt-5 sm:flex-row sm:items-center sm:justify-between">
+<div class="flex items-start gap-4">
+<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ice text-icon-blue">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</div>
+<div>
+<p class="text-[15px] font-semibold text-ink">Delete account</p>
+<p class="mt-0.5 text-[13px] text-ink-60">Permanently remove your profile, resume and applications.</p>
+</div>
+</div>
+<button class="inline-flex h-11 w-full shrink-0 items-center justify-center rounded-full bg-ink px-5 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 sm:w-[176px]" id="open-delete-btn" type="button">Delete Account</button>
+</div>
+</div>
+</section>
+<!-- F. BOTTOM PREVIEW SECTION -->
+<div class="mt-2 border-t border-dashed border-[#0E1A35]/20 pt-6">
+<p class="mb-4 text-[12px] font-semibold text-ink-60">Confirmation dialogs: open over the page when a user chooses Deactivate or Delete Account</p>
+<div class="rounded-[28px] bg-ink p-5 sm:p-10">
+<div class="grid grid-cols-1 gap-6 min-[1200px]:grid-cols-2">
+<!-- Preview Dialog 1 -->
+<div class="flex flex-col rounded-[24px] bg-white p-7" id="preview-dialog-deactivate">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-ice text-icon-blue">
+<span class="material-symbols-outlined text-[24px]">pause</span>
+</div>
+<h4 class="mt-4 font-fraunces text-[24px] leading-snug text-ink">Deactivate your account?</h4>
+<p class="mt-2 text-[14px] leading-relaxed text-ink-65">Recruiters will not see your profile or resume, and job alerts will stop. Sign in at any time to turn your account back on.</p>
+<div class="mt-auto flex flex-col gap-3 pt-6 sm:flex-row sm:justify-end">
+<button class="inline-flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[14px] font-semibold text-ink transition-colors hover:bg-ice sm:w-auto" type="button">Keep My Account</button>
+<button class="inline-flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-brand-blue px-5 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 sm:w-auto" type="button">Deactivate Account</button>
+</div>
+</div>
+<!-- Preview Dialog 2 -->
+<div class="flex flex-col rounded-[24px] bg-white p-7" id="preview-dialog-delete">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-sand text-ink">
+<span class="material-symbols-outlined text-[24px]">delete</span>
+</div>
+<h4 class="mt-4 font-fraunces text-[24px] leading-snug text-ink">Delete your account permanently?</h4>
+<p class="mt-2 text-[14px] leading-relaxed text-ink-65">Your profile, resume, saved jobs and all applications will be removed. This cannot be undone.</p>
+<div class="mt-4">
+<label class="mb-1.5 block text-[13px] font-semibold text-ink" for="preview-delete-confirm">Type DELETE to confirm</label>
+<input class="h-12 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-4 text-[15px] text-ink placeholder:text-ink-60 focus:border-brand-blue focus:outline-none focus:ring-0" id="preview-delete-confirm" placeholder="DELETE" type="text"/>
+</div>
+<div class="mt-auto flex flex-col gap-3 pt-6 sm:flex-row sm:justify-end">
+<button class="inline-flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[14px] font-semibold text-ink transition-colors hover:bg-ice sm:w-auto" type="button">Keep My Account</button>
+<button class="inline-flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-ink px-5 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 sm:w-auto" type="button">Delete Permanently</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- E. REAL WORKING DIALOGS -->
+<div aria-labelledby="modal-deactivate-title" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0E1A35]/55 p-4" id="modal-deactivate" role="dialog">
+<div class="w-full max-w-[480px] rounded-[24px] bg-white p-7">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-ice text-icon-blue">
+<span class="material-symbols-outlined text-[24px]">pause</span>
+</div>
+<h4 class="mt-4 font-fraunces text-[24px] leading-snug text-ink" id="modal-deactivate-title">Deactivate your account?</h4>
+<p class="mt-2 text-[14px] leading-relaxed text-ink-65">Recruiters will not see your profile or resume, and job alerts will stop. Sign in at any time to turn your account back on.</p>
+<div class="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-end">
+<button class="modal-close-btn inline-flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[14px] font-semibold text-ink transition-colors hover:bg-ice sm:w-auto" type="button">Keep My Account</button>
+<button class="inline-flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-brand-blue px-5 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 sm:w-auto" type="button">Deactivate Account</button>
+</div>
+</div>
+</div>
+<div aria-labelledby="modal-delete-title" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0E1A35]/55 p-4" id="modal-delete" role="dialog">
+<div class="w-full max-w-[480px] rounded-[24px] bg-white p-7">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-sand text-ink">
+<span class="material-symbols-outlined text-[24px]">delete</span>
+</div>
+<h4 class="mt-4 font-fraunces text-[24px] leading-snug text-ink" id="modal-delete-title">Delete your account permanently?</h4>
+<p class="mt-2 text-[14px] leading-relaxed text-ink-65">Your profile, resume, saved jobs and all applications will be removed. This cannot be undone.</p>
+<div class="mt-4">
+<label class="mb-1.5 block text-[13px] font-semibold text-ink" for="modal-delete-input">Type DELETE to confirm</label>
+<input class="h-12 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-4 text-[15px] text-ink placeholder:text-ink-60 focus:border-brand-blue focus:outline-none focus:ring-0" id="modal-delete-input" placeholder="DELETE" type="text"/>
+</div>
+<div class="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-end">
+<button class="modal-close-btn inline-flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[14px] font-semibold text-ink transition-colors hover:bg-ice sm:w-auto" type="button">Keep My Account</button>
+<button class="inline-flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-ink px-5 text-[14px] font-semibold text-white transition-opacity disabled:opacity-40 sm:w-auto" disabled="" id="modal-delete-confirm-btn" type="button">Delete Permanently</button>
+</div>
+</div>
+</div>
+<!-- FOOTER LINE -->
+<footer class="mt-10 flex flex-col justify-between gap-3 border-t border-ink-10 pt-6 text-[13px] text-ink-60 sm:flex-row sm:items-center">
+<p>© 2026 Sodhani Academy of Fintech Enablers Ltd.</p>
+<div class="flex items-center gap-6">
+<a class="hover:text-ink" href="#">Privacy Policy</a>
+<a class="hover:text-ink" href="#">Terms &amp; Conditions</a>
+</div>
+</footer>
+<script>
+  (function () {
+    document.querySelectorAll('.password-toggle-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var input = btn.parentElement.querySelector('input');
+        var icon = btn.querySelector('.material-symbols-outlined');
+        if (!input || !icon) return;
+        var isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+        icon.textContent = isPassword ? 'visibility_off' : 'visibility';
+        btn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+      });
+    });
+
+    document.querySelectorAll('button[role="switch"]').forEach(function (sw) {
+      sw.addEventListener('click', function () {
+        var checked = sw.getAttribute('aria-checked') === 'true';
+        var next = !checked;
+        sw.setAttribute('aria-checked', String(next));
+        sw.classList.toggle('bg-brand-blue', next);
+        sw.classList.toggle('bg-[#0E1A35]/20', !next);
+        var knob = sw.querySelector('span');
+        if (knob) {
+          knob.classList.toggle('translate-x-5', next);
+          knob.classList.toggle('translate-x-0.5', !next);
+        }
+      });
+    });
+
+    var modalDeactivate = document.getElementById('modal-deactivate');
+    var modalDelete = document.getElementById('modal-delete');
+    var openDeactivateBtn = document.getElementById('open-deactivate-btn');
+    var openDeleteBtn = document.getElementById('open-delete-btn');
+    var deleteInput = document.getElementById('modal-delete-input');
+    var deleteConfirmBtn = document.getElementById('modal-delete-confirm-btn');
+
+    function openModal(modal) {
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal(modal) {
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    if (openDeactivateBtn) {
+      openDeactivateBtn.addEventListener('click', function () { openModal(modalDeactivate); });
+    }
+    if (openDeleteBtn) {
+      openDeleteBtn.addEventListener('click', function () { openModal(modalDelete); });
+    }
+
+    [modalDeactivate, modalDelete].forEach(function (modal) {
+      if (!modal) return;
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal(modal);
+      });
+      modal.querySelectorAll('.modal-close-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { closeModal(modal); });
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeModal(modalDeactivate);
+        closeModal(modalDelete);
+      }
+    });
+
+    if (deleteInput && deleteConfirmBtn) {
+      deleteInput.addEventListener('input', function () {
+        deleteConfirmBtn.disabled = deleteInput.value !== 'DELETE';
+      });
+    }
+  })();
+</script></main>
+</div>
+</div>
+<script>
+    (function () {
+      const profileBtn = document.getElementById('profile-menu-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      const sidebar = document.getElementById('sidebar');
+      const sidebarOpen = document.getElementById('sidebar-open');
+      const sidebarClose = document.getElementById('sidebar-close');
+      const backdrop = document.getElementById('sidebar-backdrop');
+
+      if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = !profileDropdown.classList.contains('hidden');
+          profileDropdown.classList.toggle('hidden', isOpen);
+          profileBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!profileDropdown.contains(e.target) && !profileBtn.contains(e.target)) {
+            profileDropdown.classList.add('hidden');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      function openDrawer() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+
+      function closeDrawer() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      if (sidebarOpen) sidebarOpen.addEventListener('click', openDrawer);
+      if (sidebarClose) sidebarClose.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+      const skillsList = document.getElementById('skills-list');
+      const skillInput = document.getElementById('skill-input');
+      const addSkillBtn = document.getElementById('add-skill-btn');
+
+      if (skillsList) {
+        skillsList.addEventListener('click', function (e) {
+          const btn = e.target.closest('.remove-skill-btn');
+          if (btn) {
+            const tag = btn.closest('span');
+            if (tag) tag.remove();
+          }
+        });
+      }
+
+      function addSkill() {
+        if (!skillInput || !skillsList) return;
+        const val = skillInput.value.trim();
+        if (!val) return;
+        const tag = document.createElement('span');
+        tag.className = 'inline-flex h-9 items-center gap-2 rounded-full bg-ice px-3.5 text-[13px] font-semibold text-ink';
+        const label = document.createElement('span');
+        label.textContent = val;
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'remove-skill-btn flex h-4 w-4 items-center justify-center rounded-full text-ink-60 hover:text-ink';
+        removeBtn.setAttribute('aria-label', 'Remove ' + val);
+        removeBtn.textContent = '×';
+        tag.appendChild(label);
+        tag.appendChild(removeBtn);
+        skillsList.appendChild(tag);
+        skillInput.value = '';
+      }
+
+      if (addSkillBtn) {
+        addSkillBtn.addEventListener('click', addSkill);
+      }
+
+      if (skillInput) {
+        skillInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addSkill();
+          }
+        });
+      }
+    })();
+  </script>
+</body></html>
