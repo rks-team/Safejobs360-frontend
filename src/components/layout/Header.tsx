@@ -80,19 +80,13 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Right: login + register */}
+        {/* Right: one button for the login and register page */}
         <div className="flex shrink-0 items-center gap-3 sm:gap-6">
           <Link
             to="/login"
-            className="text-[14px] font-semibold transition-colors hover:text-brand"
+            className="whitespace-nowrap rounded-full bg-brand px-4 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-brand-deep sm:px-5"
           >
-            Login
-          </Link>
-          <Link
-            to="/register"
-            className="rounded-full bg-brand px-4 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-brand-deep sm:px-5"
-          >
-            Register
+            Login / Register
           </Link>
           <button
             type="button"

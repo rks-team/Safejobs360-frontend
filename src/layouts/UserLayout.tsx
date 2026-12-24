@@ -11,6 +11,7 @@ import {
   Search,
   User,
   X,
+  Settings,
 } from "lucide-react";
 import { SafeLogo } from "@/components/layout/Header";
 import { cn } from "@/lib/utils";
@@ -29,7 +30,7 @@ const sidebarLinks = [
   { label: "My Applications", to: "/my-applications", icon: FileText },
   { label: "Saved Jobs", to: "/saved-jobs", icon: Bookmark },
   { label: "My Profile", to: "/my-profile", icon: User },
-  // { label: "Account Settings", to: "/account-settings", icon: Settings },
+  { label: "Account Settings", to: "/account-settings", icon: Settings },
 ];
 
 const sidebarItem =
@@ -158,9 +159,9 @@ function ProfileMenu() {
           <Link to="/my-profile" onClick={() => setOpen(false)} className={item}>
             My Profile
           </Link>
-          {/* <Link to="/account-settings" onClick={() => setOpen(false)} className={item}>
+          <Link to="/account-settings" onClick={() => setOpen(false)} className={item}>
             Account Settings
-          </Link> */}
+          </Link>
           <div className="my-1 border-t border-ink/10" />
           <Link to="/login" onClick={() => setOpen(false)} className={item}>
             Logout
