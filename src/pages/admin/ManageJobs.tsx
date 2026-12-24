@@ -25,7 +25,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import { adminPaths } from "@/routes/adminPaths";
+import { barColors, SegmentBar, type Segment } from "@/pages/admin/SegmentBar";
+import { adminPaths, getJobPath } from "@/routes/adminPaths";
 
 /* -------------------------------------------------------------------------- */
 /* Sample data. TODO: replace with the admin API                              */
@@ -223,8 +224,6 @@ type SortBy = "newest" | "oldest" | "applications";
 const formatToday = () =>
   new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
-const notConnected = (feature: string) => toast.info(`${feature} isn't connected yet.`);
-
 /* -------------------------------------------------------------------------- */
 /* Summary                                                                    */
 /* -------------------------------------------------------------------------- */
@@ -237,22 +236,54 @@ const summaryCellBorders = [
   "",
 ];
 
+const statusColors: Record<JobStatus, string> = {
+  Published: barColors.brand,
+  Draft: barColors.muted,
+  Archived: barColors.gold,
+  Closed: barColors.ink,
+};
+
 function Summary({ counts }: { counts: Record<StatusFilter, number> }) {
-  const cells: { label: string; value: number; note: string; icon: LucideIcon }[] = [
+  const getSegment = (status: JobStatus): Segment => ({
+    name: status,
+    value: counts[status],
+    color: statusColors[status],
+  });
+  const cells: {
+    label: string;
+    value: number;
+    note: string;
+    icon: LucideIcon;
+    segments: Segment[];
+  }[] = [
     {
       label: "Total Jobs",
       value: counts.All,
       note: "All job postings",
       icon: BriefcaseBusiness,
+      segments: statuses.map(getSegment),
     },
     {
       label: "Active Jobs",
       value: counts.Published,
       note: "Published and open",
       icon: CircleCheck,
+      segments: [getSegment("Published")],
     },
-    { label: "Draft Jobs", value: counts.Draft, note: "Not published yet", icon: FilePen },
-    { label: "Archived Jobs", value: counts.Archived, note: "No longer listed", icon: Archive },
+    {
+      label: "Draft Jobs",
+      value: counts.Draft,
+      note: "Not published yet",
+      icon: FilePen,
+      segments: [getSegment("Draft")],
+    },
+    {
+      label: "Archived Jobs",
+      value: counts.Archived,
+      note: "No longer listed",
+      icon: Archive,
+      segments: [getSegment("Archived")],
+    },
   ];
 
   return (
@@ -260,7 +291,7 @@ function Summary({ counts }: { counts: Record<StatusFilter, number> }) {
       aria-label="Job Summary"
       className="grid grid-cols-1 overflow-hidden rounded-[20px] border border-ink/10 bg-white sm:grid-cols-2 min-[1200px]:grid-cols-4"
     >
-      {cells.map(({ label, value, note, icon: Icon }, i) => (
+      {cells.map(({ label, value, note, icon: Icon, segments }, i) => (
         <div key={label} className={cn("border-ink/10 p-[22px]", summaryCellBorders[i])}>
           <div className="flex items-center gap-2 text-[13px] font-medium text-ink/75">
             <Icon aria-hidden="true" className="h-4 w-4 text-brand-icon" />
@@ -270,6 +301,7 @@ function Summary({ counts }: { counts: Record<StatusFilter, number> }) {
             {value}
           </p>
           <p className="mt-2.5 text-[12px] text-ink/60">{note}</p>
+          <SegmentBar segments={segments} total={counts.All} className="mt-3" />
         </div>
       ))}
     </section>
@@ -483,24 +515,22 @@ function JobRow({ job, ...actions }: { job: Job } & JobActions) {
         </Detail>
       </div>
       <div className="mt-3 flex items-center gap-[3px] min-[1200px]:order-10 min-[1200px]:mt-0">
-        <button
-          type="button"
+        <Link
+          to={getJobPath(job.id)}
           title="View Job"
           aria-label={`View ${job.title}`}
-          onClick={() => notConnected("View Job")}
           className={iconButton}
         >
           <Eye className={iconButtonIcon} />
-        </button>
-        <button
-          type="button"
+        </Link>
+        <Link
+          to={`${getJobPath(job.id)}?edit=true`}
           title="Edit Job"
           aria-label={`Edit ${job.title}`}
-          onClick={() => notConnected("Edit Job")}
           className={iconButton}
         >
           <Pencil className={iconButtonIcon} />
-        </button>
+        </Link>
         <RowMenu job={job} {...actions} />
       </div>
     </div>

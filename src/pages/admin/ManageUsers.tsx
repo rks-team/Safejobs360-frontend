@@ -26,6 +26,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { barColors, SegmentBar, type Segment } from "@/pages/admin/SegmentBar";
 
 /* -------------------------------------------------------------------------- */
 /* Sample data. TODO: replace with the admin API                              */
@@ -265,9 +266,12 @@ function StatusBadge({ status }: { status: Status }) {
 
 function CompletionBar({ value, className }: { value: number; className: string }) {
   return (
-    <span aria-hidden="true" className={cn("h-1.5 overflow-hidden rounded-full", className)}>
-      <span className="block h-full rounded-full bg-brand" style={{ width: `${value}%` }} />
-    </span>
+    <SegmentBar
+      segments={[{ name: "Profile completion", value, color: barColors.brand }]}
+      total={100}
+      showTooltip={false}
+      className={cn("h-1.5", className)}
+    />
   );
 }
 
@@ -302,12 +306,24 @@ const primaryButton = "bg-brand text-white hover:bg-brand-deep";
 /* Summary                                                                    */
 /* -------------------------------------------------------------------------- */
 
+const statusColors: Record<Status, string> = {
+  Active: barColors.brand,
+  Inactive: barColors.muted,
+  Suspended: barColors.gold,
+};
+
 function Summary({ counts }: { counts: Record<Status | "All", number> }) {
+  const getSegment = (status: Status): Segment => ({
+    name: status,
+    value: counts[status],
+    color: statusColors[status],
+  });
   const cells: {
     label: string;
     value: number;
     note: string;
     icon: LucideIcon;
+    segments: Segment[];
     className: string; // borders for one column, then two, then a single row from 1200px
   }[] = [
     {
@@ -315,6 +331,7 @@ function Summary({ counts }: { counts: Record<Status | "All", number> }) {
       value: counts.All,
       note: "All candidate accounts",
       icon: Users,
+      segments: statuses.map(getSegment),
       className: "border-b sm:border-r min-[1200px]:border-b-0",
     },
     {
@@ -322,6 +339,7 @@ function Summary({ counts }: { counts: Record<Status | "All", number> }) {
       value: counts.Active,
       note: "Can sign in and apply",
       icon: CircleCheck,
+      segments: [getSegment("Active")],
       className: "border-b min-[1200px]:border-b-0 min-[1200px]:border-r",
     },
     {
@@ -329,6 +347,7 @@ function Summary({ counts }: { counts: Record<Status | "All", number> }) {
       value: counts.Inactive,
       note: "Account switched off",
       icon: UserX,
+      segments: [getSegment("Inactive")],
       className: "border-b sm:border-b-0 sm:border-r",
     },
     {
@@ -336,6 +355,7 @@ function Summary({ counts }: { counts: Record<Status | "All", number> }) {
       value: newRegistrations,
       note: "Joined this week",
       icon: UserPlus,
+      segments: [{ name: "New", value: newRegistrations, color: barColors.brandDeep }],
       className: "",
     },
   ];
@@ -345,7 +365,7 @@ function Summary({ counts }: { counts: Record<Status | "All", number> }) {
       aria-label="User Summary"
       className="grid grid-cols-1 overflow-hidden rounded-[20px] border border-ink/10 bg-white sm:grid-cols-2 min-[1200px]:grid-cols-4"
     >
-      {cells.map(({ label, value, note, icon: Icon, className }) => (
+      {cells.map(({ label, value, note, icon: Icon, segments, className }) => (
         <div key={label} className={cn("border-ink/10 p-[22px]", className)}>
           <div className="flex items-center gap-2 text-[13px] font-medium text-ink/75">
             <Icon aria-hidden="true" className="h-[17px] w-[17px] shrink-0 text-brand-icon" />
@@ -355,6 +375,7 @@ function Summary({ counts }: { counts: Record<Status | "All", number> }) {
             {formatNumber(value)}
           </p>
           <p className="mt-2.5 text-[12px] text-ink/60">{note}</p>
+          <SegmentBar segments={segments} total={counts.All} className="mt-3" />
         </div>
       ))}
     </section>

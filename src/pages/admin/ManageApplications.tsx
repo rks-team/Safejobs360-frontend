@@ -27,6 +27,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { barColors, SegmentBar, type Segment } from "@/pages/admin/SegmentBar";
 
 /* -------------------------------------------------------------------------- */
 /* Sample data. TODO: replace with the admin API                              */
@@ -379,13 +380,28 @@ const primaryButton = "bg-brand text-white hover:bg-brand-deep";
 /* Summary                                                                    */
 /* -------------------------------------------------------------------------- */
 
+// Same colours as the status dots
+const statusColors: Record<Status, string> = {
+  Applied: barColors.ink,
+  "Under Review": barColors.brandDeep,
+  Shortlisted: barColors.gold,
+  "Interview Scheduled": barColors.brand,
+  Rejected: barColors.muted,
+};
+
 function Summary({ counts }: { counts: Record<Status | "All", number> }) {
+  const getSegment = (status: Status): Segment => ({
+    name: status,
+    value: counts[status],
+    color: statusColors[status],
+  });
   const cells: {
     label: string;
     value: number;
     note: string;
     icon: LucideIcon;
     dot?: string;
+    segments: Segment[];
     className: string; // borders for one column, then two, then a single row from 1200px
   }[] = [
     {
@@ -393,6 +409,7 @@ function Summary({ counts }: { counts: Record<Status | "All", number> }) {
       value: counts.All,
       note: "All job openings",
       icon: FileText,
+      segments: statuses.map(getSegment),
       className: "border-b sm:col-span-2 min-[1200px]:col-span-1 min-[1200px]:border-b-0",
     },
     {
@@ -401,6 +418,7 @@ function Summary({ counts }: { counts: Record<Status | "All", number> }) {
       note: "Under review",
       icon: Hourglass,
       dot: statusStyles["Under Review"].dot,
+      segments: [getSegment("Under Review")],
       className: "border-b sm:border-r min-[1200px]:border-b-0 min-[1200px]:border-l",
     },
     {
@@ -409,6 +427,7 @@ function Summary({ counts }: { counts: Record<Status | "All", number> }) {
       note: "Moved forward",
       icon: Star,
       dot: statusStyles.Shortlisted.dot,
+      segments: [getSegment("Shortlisted")],
       className: "border-b min-[1200px]:border-b-0 min-[1200px]:border-r",
     },
     {
@@ -417,6 +436,7 @@ function Summary({ counts }: { counts: Record<Status | "All", number> }) {
       note: "Date confirmed",
       icon: CalendarDays,
       dot: statusStyles["Interview Scheduled"].dot,
+      segments: [getSegment("Interview Scheduled")],
       className: "border-b sm:border-b-0 sm:border-r",
     },
     {
@@ -425,6 +445,7 @@ function Summary({ counts }: { counts: Record<Status | "All", number> }) {
       note: "Not selected",
       icon: CircleX,
       dot: statusStyles.Rejected.dot,
+      segments: [getSegment("Rejected")],
       className: "",
     },
   ];
@@ -434,7 +455,7 @@ function Summary({ counts }: { counts: Record<Status | "All", number> }) {
       aria-label="Applications Summary"
       className="grid grid-cols-1 overflow-hidden rounded-[20px] border border-ink/10 bg-white sm:grid-cols-2 min-[1200px]:grid-cols-5"
     >
-      {cells.map(({ label, value, note, icon: Icon, dot, className }) => (
+      {cells.map(({ label, value, note, icon: Icon, dot, segments, className }) => (
         <div key={label} className={cn("border-ink/10 p-5", className)}>
           <div className="flex items-center gap-1.5 whitespace-nowrap text-[12.5px] font-medium text-ink/75">
             <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-icon" />
@@ -449,6 +470,7 @@ function Summary({ counts }: { counts: Record<Status | "All", number> }) {
             )}
             {note}
           </p>
+          <SegmentBar segments={segments} total={counts.All} className="mt-3" />
         </div>
       ))}
     </section>
