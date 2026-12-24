@@ -9,6 +9,18 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
+import {
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { cn } from "@/lib/utils";
 import { adminPaths } from "@/routes/adminPaths";
 
@@ -22,14 +34,6 @@ const secondaryActions: { label: string; href: string; icon: LucideIcon }[] = [
   { label: "Manage Users", href: adminPaths.users, icon: Users },
 ];
 
-// growth: % change since the end of last month
-const stats: { label: string; value: number; growth: number; icon: LucideIcon }[] = [
-  { label: "Total Registered Users", value: 12450, growth: 8.4, icon: Users },
-  { label: "Active Jobs", value: 186, growth: 5.1, icon: BriefcaseBusiness },
-  { label: "Total Applications", value: 8920, growth: 15.2, icon: FileText },
-  { label: "Shortlisted Candidates", value: 1240, growth: 8, icon: ClipboardCheck },
-];
-
 type MonthValue = { month: string; value: number };
 
 // The last month in each series is still in progress and is drawn lighter/dashed
@@ -40,6 +44,30 @@ const toSeries = (values: number[]): MonthValue[] =>
 const applicationTrend = toSeries([980, 1120, 1260, 1390, 1510, 1180]);
 const jobPostingTrend = toSeries([38, 42, 47, 55, 61, 44]);
 const registrationTrend = toSeries([820, 910, 1040, 1180, 1320, 960]);
+
+// Totals at the end of each month. The last one is today's total, shown as the big number
+const stats: { label: string; icon: LucideIcon; history: MonthValue[] }[] = [
+  {
+    label: "Total Registered Users",
+    icon: Users,
+    history: toSeries([7040, 7950, 8990, 10170, 11490, 12450]),
+  },
+  {
+    label: "Active Jobs",
+    icon: BriefcaseBusiness,
+    history: toSeries([148, 155, 163, 170, 177, 186]),
+  },
+  {
+    label: "Total Applications",
+    icon: FileText,
+    history: toSeries([2460, 3580, 4840, 6230, 7740, 8920]),
+  },
+  {
+    label: "Shortlisted Candidates",
+    icon: ClipboardCheck,
+    history: toSeries([620, 745, 880, 1015, 1148, 1240]),
+  },
+];
 
 type Status =
   | "Active"
@@ -221,13 +249,53 @@ function SectionHeading({
 /* Statistics                                                                 */
 /* -------------------------------------------------------------------------- */
 
-// Cell borders for the 2-column layout; from 1200px the grid's divide-x takes over
+// Cell borders for one column, then two, then four from 1200px
 const statCellBorders = [
-  "sm:border-b sm:border-r min-[1200px]:border-b-0",
-  "sm:border-b min-[1200px]:border-b-0",
-  "sm:border-r",
+  "border-b sm:border-r min-[1200px]:border-b-0",
+  "border-b min-[1200px]:border-b-0 min-[1200px]:border-r",
+  "border-b sm:border-b-0 sm:border-r",
   "",
 ];
+
+/** Small trend line without axes. Hover or tap shows the total for a month */
+function StatTrend({ label, data }: { label: string; data: MonthValue[] }) {
+  const last = data.length - 1;
+  return (
+    <div role="img" aria-label={describeSeries(label, data)} className="mt-3">
+      <ResponsiveContainer width="100%" height={56}>
+        <AreaChart data={data} margin={{ top: 6, right: 6, bottom: 0, left: 6 }}>
+          <YAxis hide domain={[0, "dataMax"]} />
+          <Tooltip
+            cursor={{ stroke: chartColors.axisLine }}
+            content={({ active, payload }) => {
+              const point: MonthValue | undefined = payload?.[0]?.payload;
+              if (!active || !point) return null;
+              return (
+                <p className="whitespace-nowrap rounded-[8px] bg-ink px-2 py-1 text-[12px] text-white">
+                  {point.month} <span className="font-semibold">{formatNumber(point.value)}</span>
+                </p>
+              );
+            }}
+          />
+          <Area
+            dataKey="value"
+            stroke={chartColors.brand}
+            strokeWidth={2}
+            fill={chartColors.brand}
+            fillOpacity={0.1}
+            dot={({ cx, cy, index }) =>
+              index === last ? (
+                <circle key={index} cx={cx} cy={cy} r={4} fill={chartColors.brand} />
+              ) : (
+                <g key={index} />
+              )
+            }
+          />
+        </AreaChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
 
 function Statistics() {
   return (
@@ -235,40 +303,39 @@ function Statistics() {
       aria-label="Statistics"
       className="overflow-hidden rounded-[20px] border border-ink/10 bg-white"
     >
-      <div className="grid grid-cols-1 divide-y divide-ink/10 sm:grid-cols-2 sm:divide-y-0 min-[1200px]:grid-cols-4">
-        {stats.map(({ label, value, growth, icon: Icon }, i) => {
-          // Share of today's total that already existed last month
-          const previousShare = 100 / (1 + growth / 100);
+      <div className="grid grid-cols-1 sm:grid-cols-2 min-[1200px]:grid-cols-4">
+        {stats.map(({ label, icon: Icon, history }, i) => {
+          const [previous, current] = history.slice(-2).map(({ value }) => value);
+          const growth = (current / previous - 1) * 100;
+          const isUp = growth >= 0;
           return (
             <div
               key={label}
-              className={cn(
-                "border-ink/10 p-[22px]",
-                statCellBorders[i],
-                i < stats.length - 1 && "min-[1200px]:border-r",
-              )}
+              className={cn("min-w-0 border-ink/10 p-[22px]", statCellBorders[i])}
             >
               <div className="flex items-center gap-2 text-[13px] font-medium text-ink/75">
                 <Icon aria-hidden="true" className="h-4 w-4 text-brand-icon" />
                 {label}
               </div>
               <p className="mt-2.5 font-display text-[34px] font-semibold leading-none tracking-[-0.02em] text-ink">
-                {formatNumber(value)}
+                {formatNumber(current)}
               </p>
               <div className="mt-2.5 flex items-center gap-1.5 text-[12px]">
-                <span className="inline-flex items-center gap-0.5 font-semibold text-sage">
-                  <ArrowUp aria-label="Up" className="h-[13px] w-[13px]" />
-                  {growth.toFixed(1)}%
+                <span
+                  className={cn(
+                    "inline-flex items-center gap-0.5 font-semibold",
+                    isUp ? "text-sage" : "text-gold-dark",
+                  )}
+                >
+                  <ArrowUp
+                    aria-label={isUp ? "Up" : "Down"}
+                    className={cn("h-[13px] w-[13px]", !isUp && "rotate-180")}
+                  />
+                  {Math.abs(growth).toFixed(1)}%
                 </span>
                 <span className="text-ink/60">vs end of November</span>
               </div>
-              <div
-                aria-hidden="true"
-                className="mt-3 flex h-1 w-full gap-[2px] overflow-hidden rounded-full"
-              >
-                <div className="h-full bg-brand-deep" style={{ width: `${previousShare}%` }} />
-                <div className="h-full flex-1 bg-brand" />
-              </div>
+              <StatTrend label={label} data={history} />
             </div>
           );
         })}
@@ -278,280 +345,233 @@ function Statistics() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Charts: drawn twice (wide / narrow) so labels stay readable on phones      */
+/* Charts (Recharts): they redraw whenever their data changes                 */
 /* -------------------------------------------------------------------------- */
 
 const describeSeries = (title: string, data: MonthValue[]) =>
   `${title}: ${data.map((d) => `${d.month} ${formatNumber(d.value)}`).join(", ")}`;
 
-const axisText = "fill-ink/60 text-[12px]";
-
-const lineLayouts = {
-  wide: {
-    width: 520,
-    height: 390,
-    left: 48,
-    right: 508,
-    top: 20,
-    bottom: 350,
-    firstX: 86,
-    stepX: 77,
-    monthY: 374,
-    tickX: 40,
-    ticks: [0, 500, 1000, 1500, 2000],
-    radius: 4.5,
-    dotStroke: 2.5,
-    labelGap: 14,
-    valueText: "text-[12px]",
-    className: "hidden sm:block",
-  },
-  narrow: {
-    width: 290,
-    height: 220,
-    left: 40,
-    right: 282,
-    top: 20,
-    bottom: 190,
-    firstX: 56,
-    stepX: 41,
-    monthY: 210,
-    tickX: 34,
-    ticks: [0, 1000, 2000],
-    radius: 4,
-    dotStroke: 2,
-    labelGap: 11,
-    valueText: "text-[11px]",
-    className: "sm:hidden",
-  },
+// Recharts needs plain colours. These match the Tailwind theme
+const chartColors = {
+  brand: "#1D63EB",
+  brandDeep: "#123FA8",
+  ink: "#0E1A35",
+  ice: "#EEF3FF",
+  axisText: "#5E677B",
+  axisLine: "#C5CCDA",
+  grid: "#E6EBF5",
 };
 
-function LineChart({
-  title,
-  data,
-  layout,
-}: {
-  title: string;
-  data: MonthValue[];
-  layout: keyof typeof lineLayouts;
-}) {
-  const l = lineLayouts[layout];
-  const max = l.ticks[l.ticks.length - 1];
-  const toY = (value: number) => l.bottom - (value / max) * (l.bottom - l.top);
-  const points = data.map((d, i) => ({ ...d, x: l.firstX + i * l.stepX, y: toY(d.value) }));
-  const [previous, current] = points.slice(-2);
+/** Grid, axes and tooltip shared by every chart. unit: "jobs" shows "61 jobs" */
+const renderChartBase = (unit: string, axisWidth: number) => (
+  <>
+    <CartesianGrid vertical={false} stroke={chartColors.grid} />
+    <XAxis
+      dataKey="month"
+      tick={{ fill: chartColors.axisText, fontSize: 12 }}
+      tickLine={false}
+      axisLine={{ stroke: chartColors.axisLine }}
+    />
+    <YAxis
+      width={axisWidth}
+      tick={{ fill: chartColors.axisText, fontSize: 12 }}
+      tickLine={false}
+      axisLine={false}
+      tickFormatter={formatNumber}
+    />
+    <Tooltip
+      cursor={{ fill: chartColors.ice, stroke: chartColors.axisLine }}
+      content={({ active, payload }) => {
+        const point: MonthValue | undefined = payload?.[0]?.payload;
+        if (!active || !point) return null;
+        return (
+          <div className="rounded-[12px] bg-ink px-3 py-2 text-[12px] leading-normal text-white">
+            <p className="text-white/80">{point.month}</p>
+            <p className="font-semibold">
+              {formatNumber(point.value)} {unit}
+            </p>
+          </div>
+        );
+      }}
+    />
+  </>
+);
+
+function TrendChart({ title, data, unit }: { title: string; data: MonthValue[]; unit: string }) {
+  // Two lines that meet: solid for finished months, dashed for the month in progress
+  const last = data.length - 1;
+  const points = data.map((d, i) => ({
+    ...d,
+    finished: i < last ? d.value : null,
+    inProgress: i >= last - 1 ? d.value : null,
+  }));
+  const line = { stroke: chartColors.brand, strokeWidth: 2, fill: chartColors.brand };
 
   return (
-    <svg
-      role="img"
-      aria-label={describeSeries(title, data)}
-      viewBox={`0 0 ${l.width} ${l.height}`}
-      className={cn("h-auto w-full overflow-visible", l.className)}
-    >
-      {l.ticks.map((tick) => (
-        <React.Fragment key={tick}>
-          <line x1={l.left} x2={l.right} y1={toY(tick)} y2={toY(tick)} className="stroke-ink/10" />
-          <text x={l.tickX} y={toY(tick) + 4} textAnchor="end" className={axisText}>
-            {formatNumber(tick)}
-          </text>
-        </React.Fragment>
-      ))}
-      <polyline
-        points={points
-          .slice(0, -1)
-          .map((p) => `${p.x},${p.y}`)
-          .join(" ")}
-        className="fill-none stroke-brand"
-        strokeWidth={2.5}
-      />
-      <line
-        x1={previous.x}
-        y1={previous.y}
-        x2={current.x}
-        y2={current.y}
-        className="stroke-brand"
-        strokeWidth={2.5}
-        strokeDasharray="5 4"
-      />
-      {points.map((p) => (
-        <React.Fragment key={p.month}>
-          <circle
-            cx={p.x}
-            cy={p.y}
-            r={l.radius}
-            strokeWidth={l.dotStroke}
-            className="fill-white stroke-brand"
+    <div role="img" aria-label={describeSeries(title, data)}>
+      <ResponsiveContainer width="100%" height={270}>
+        <AreaChart data={points} margin={{ top: 8, right: 16, bottom: 0, left: 0 }}>
+          {renderChartBase(unit, 46)}
+          <Area
+            {...line}
+            dataKey="finished"
+            fillOpacity={0.1}
+            dot={{ r: 4, fill: chartColors.brand, fillOpacity: 1 }}
           />
-          <text
-            x={p.x}
-            y={p.y - l.labelGap}
-            textAnchor="middle"
-            strokeWidth={4}
-            strokeLinejoin="round"
-            className={cn("fill-ink stroke-white font-semibold [paint-order:stroke]", l.valueText)}
-          >
-            {formatNumber(p.value)}
-          </text>
-          <text x={p.x} y={l.monthY} textAnchor="middle" className={axisText}>
-            {p.month}
-          </text>
-        </React.Fragment>
-      ))}
-    </svg>
+          <Area
+            {...line}
+            dataKey="inProgress"
+            fillOpacity={0.04}
+            strokeDasharray="6 5"
+            isAnimationActive={false}
+            dot={({ cx, cy, index }) =>
+              index === last ? (
+                <circle
+                  key={index}
+                  cx={cx}
+                  cy={cy}
+                  r={5}
+                  fill="#fff"
+                  stroke={chartColors.brand}
+                  strokeWidth={2}
+                />
+              ) : (
+                <g key={index} />
+              )
+            }
+          />
+        </AreaChart>
+      </ResponsiveContainer>
+    </div>
   );
 }
 
-const barLayouts = {
-  wide: {
-    width: 420,
-    height: 150,
-    left: 16,
-    right: 404,
-    bottom: 120,
-    maxBar: 78,
-    firstX: 36,
-    stepX: 63,
-    barWidth: 28,
-    labelGap: 7,
-    className: "hidden sm:block",
-  },
-  narrow: {
-    width: 290,
-    height: 220,
-    left: 8,
-    right: 282,
-    bottom: 190,
-    maxBar: 130,
-    firstX: 17,
-    stepX: 46,
-    barWidth: 26,
-    labelGap: 8,
-    className: "sm:hidden",
-  },
-};
-
-function BarChart({
+function MonthlyBarChart({
   title,
   data,
-  layout,
-  barClassName,
+  unit,
+  color,
 }: {
   title: string;
   data: MonthValue[];
-  layout: keyof typeof barLayouts;
-  barClassName: string;
+  unit: string;
+  color: string;
 }) {
-  const l = barLayouts[layout];
-  const max = Math.max(...data.map((d) => d.value), 1);
-
   return (
-    <svg
-      role="img"
-      aria-label={describeSeries(title, data)}
-      viewBox={`0 0 ${l.width} ${l.height}`}
-      className={cn("h-auto w-full overflow-visible", l.className)}
-    >
-      <line x1={l.left} x2={l.right} y1={l.bottom} y2={l.bottom} className="stroke-ink/10" />
-      {data.map((d, i) => {
-        const height = (d.value / max) * l.maxBar;
-        const x = l.firstX + i * l.stepX;
-        const centre = x + l.barWidth / 2;
-        return (
-          <React.Fragment key={d.month}>
-            <rect
-              x={x}
-              y={l.bottom - height}
-              width={l.barWidth}
-              height={height}
-              rx={4}
-              fillOpacity={i === data.length - 1 ? 0.45 : 1}
-              className={barClassName}
-            />
-            <text
-              x={centre}
-              y={l.bottom - height - l.labelGap}
-              textAnchor="middle"
-              className="fill-ink text-[12px] font-semibold"
-            >
-              {formatNumber(d.value)}
-            </text>
-            <text x={centre} y={l.bottom + 20} textAnchor="middle" className={axisText}>
-              {d.month}
-            </text>
-          </React.Fragment>
-        );
-      })}
-    </svg>
+    <div role="img" aria-label={describeSeries(title, data)}>
+      <ResponsiveContainer width="100%" height={200}>
+        <BarChart data={data} margin={{ top: 8, right: 4, bottom: 0, left: 0 }}>
+          {renderChartBase(unit, 44)}
+          <Bar dataKey="value" maxBarSize={28} radius={[4, 4, 0, 0]}>
+            {data.map((d, i) => (
+              <Cell key={d.month} fill={color} fillOpacity={i === data.length - 1 ? 0.4 : 1} />
+            ))}
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
   );
 }
 
 function ChartCard({
   title,
   description,
-  className,
+  data,
   children,
 }: {
   title: string;
   description: string;
-  className?: string;
+  data: MonthValue[];
   children: React.ReactNode;
 }) {
+  const total = data.reduce((sum, { value }) => sum + value, 0);
   return (
-    <div className={cn("rounded-[20px] border border-ink/10 bg-white p-[22px]", className)}>
-      <h4 className="text-[15px] font-semibold text-ink">{title}</h4>
-      <p className="mt-0.5 text-[12px] text-ink/60">{description}</p>
-      <div className="mt-3 w-full">{children}</div>
+    <div className="min-w-0 rounded-[20px] border border-ink/10 bg-white p-[22px]">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h4 className="text-[15px] font-semibold text-ink">{title}</h4>
+          <p className="mt-0.5 text-[12px] text-ink/60">{description}</p>
+        </div>
+        <div className="shrink-0 text-right">
+          <p className="font-display text-[26px] font-semibold leading-none tracking-[-0.02em] text-ink">
+            {formatNumber(total)}
+          </p>
+          <p className="mt-1 text-[12px] text-ink/60">in {data.length} months</p>
+        </div>
+      </div>
+      <div className="mt-4 w-full">{children}</div>
     </div>
   );
 }
 
+const monthRanges = [3, 6];
+
 function Analytics() {
+  const [range, setRange] = React.useState(6);
+  const applicationData = applicationTrend.slice(-range);
+  const jobPostingData = jobPostingTrend.slice(-range);
+  const registrationData = registrationTrend.slice(-range);
+
   return (
     <section aria-label="Analytics">
-      <div className="mb-4 flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
-        <h3 className={sectionTitle}>Analytics</h3>
-        <p className="text-[13px] text-ink/60">
-          July to December 2026. December is up to the 22nd.
-        </p>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 className={sectionTitle}>Analytics</h3>
+          <p className="mt-1 text-[13px] text-ink/60">
+            {range === 6 ? "July" : "October"} to December 2026. December is up to the 22nd.
+          </p>
+        </div>
+        <div role="group" aria-label="Time range" className="flex rounded-full bg-ice p-1">
+          {monthRanges.map((months) => (
+            <button
+              key={months}
+              type="button"
+              aria-pressed={range === months}
+              onClick={() => setRange(months)}
+              className={cn(
+                "h-8 rounded-full px-4 text-[12px] font-semibold transition-colors",
+                range === months ? "bg-brand text-white" : "text-ink hover:bg-white",
+              )}
+            >
+              {months} months
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="grid grid-cols-1 gap-5 min-[1200px]:grid-cols-12">
-        <ChartCard
-          title="Application trends"
-          description="Applications received per month"
-          className="min-[1200px]:col-span-7"
-        >
-          <LineChart title="Application trends" data={applicationTrend} layout="wide" />
-          <LineChart title="Application trends" data={applicationTrend} layout="narrow" />
-        </ChartCard>
-        <div className="flex flex-col gap-5 min-[1200px]:col-span-5">
-          <ChartCard title="Job posting trends" description="New jobs posted per month">
-            <BarChart
-              title="Job posting trends"
-              data={jobPostingTrend}
-              layout="wide"
-              barClassName="fill-brand-deep"
-            />
-            <BarChart
-              title="Job posting trends"
-              data={jobPostingTrend}
-              layout="narrow"
-              barClassName="fill-brand-deep"
-            />
-          </ChartCard>
-          <ChartCard title="Candidate registrations" description="New candidates per month">
-            <BarChart
-              title="Candidate registrations"
-              data={registrationTrend}
-              layout="wide"
-              barClassName="fill-ink"
-            />
-            <BarChart
-              title="Candidate registrations"
-              data={registrationTrend}
-              layout="narrow"
-              barClassName="fill-ink"
-            />
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="min-w-0 md:col-span-2">
+          <ChartCard
+            title="Application trends"
+            description="Applications received per month"
+            data={applicationData}
+          >
+            <TrendChart title="Application trends" data={applicationData} unit="applications" />
           </ChartCard>
         </div>
+        <ChartCard
+          title="Job posting trends"
+          description="New jobs posted per month"
+          data={jobPostingData}
+        >
+          <MonthlyBarChart
+            title="Job posting trends"
+            data={jobPostingData}
+            unit="jobs"
+            color={chartColors.brandDeep}
+          />
+        </ChartCard>
+        <ChartCard
+          title="Candidate registrations"
+          description="New candidates per month"
+          data={registrationData}
+        >
+          <MonthlyBarChart
+            title="Candidate registrations"
+            data={registrationData}
+            unit="candidates"
+            color={chartColors.ink}
+          />
+        </ChartCard>
       </div>
     </section>
   );
