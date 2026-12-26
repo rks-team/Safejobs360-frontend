@@ -1,0 +1,6 @@
+export const BASE_URL = "http://localhost:5000/api";
+
+export const AUTH = {
+  register: "/auth/register",
+  login: "/auth/login",
+};

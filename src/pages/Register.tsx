@@ -3,7 +3,10 @@ import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import {
+import { api } from "@/lib/api";
+import { AUTH } from "@/lib/url";
+import axios from "axios";
+import{
   GoogleButton,
   MobileField,
   OrDivider,
@@ -78,9 +81,21 @@ export function RegisterForm({
   const isMismatch = confirm !== "" && confirm !== password;
 
   // TODO: connect to the registration API
-  const onSubmit = (event: React.FormEvent) => {
-    event.preventDefault();
-    toast.info("Registration isn't connected yet.");
+  const onSubmit = async(event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault(); 
+    const form = new FormData(event.currentTarget);
+    const details ={
+      fullName: form.get("full-name"),email,
+      mobile: form.get("mobile"), 
+      location: form.get("location"),password,
+    };
+    try{
+    const response = await api.post(AUTH.register, details);
+    toast.success(response.data.message);
+    }catch(error){
+      const message = axios.isAxiosError(error) && error.response?.data?.message;
+    toast.error(message || "Something went wrong. Please try again.");
+    }
   };
 
   return (
