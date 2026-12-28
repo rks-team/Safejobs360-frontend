@@ -27,6 +27,10 @@ const getUser = () =>{
     "https://lh3.googleusercontent.com/aida-public/AB6AXuBB_HMCViUyw1Vo2UUgvI4sY09MoxEVhmICPuNOkwV3z74xoAIA79-f2AZ9LjR9HwvOv8yvE9RZaZje10G5UGeb-fKISzLCRCOGbInBUpNVdr2AAlqap1lJYdxkL6nyaSlHw_aFuOx7t99PwhQU7IwX5HVxPqOgAkadwd1BaKaWoJGrHoANgzw6tMTgI2_Om3HRLtg8-iHLkEeZAjHppSvPKPDj9ob5vw6gZNszBCHgPGVcc9m--JCiGZ-S4B6SLHE",
 };
 }
+const logout= () =>{
+  localStorage.removeItem("token");
+  localStorage.removeItem("user");
+}
 
 const sidebarLinks = [
   { label: "Dashboard", to: "/dashboard", icon: LayoutGrid },
@@ -104,7 +108,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
         </div>
 
         <div className="border-t border-white/10 pt-3">
-          <Link to="/login" className={cn(sidebarItem, sidebarItemIdle)}>
+          <Link to="/login" onClick={logout} className={cn(sidebarItem, sidebarItemIdle)}>
             <LogOut className="h-5 w-5" strokeWidth={1.75} />
             Logout
           </Link>
@@ -168,7 +172,7 @@ function ProfileMenu() {
             Account Settings
           </Link>
           <div className="my-1 border-t border-ink/10" />
-          <Link to="/login" onClick={() => setOpen(false)} className={item}>
+          <Link to="/login" onClick={logout} className={item}>
             Logout
           </Link>
         </div>
