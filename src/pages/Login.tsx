@@ -1,6 +1,9 @@
 import * as React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
+import axios from "axios";
+import {api} from "@/lib/api";
+import {AUTH} from "@/lib/url";
 import {
   GoogleButton,
   OrDivider,
@@ -18,9 +21,26 @@ export function LoginForm({
   onEmailChange: (email: string) => void;
 }) {
   // TODO: connect to the authentication API
-  const onSubmit = (event: React.FormEvent) => {
+  const navigate = useNavigate();
+  const onSubmit = async(event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    toast.info("Login isn't connected yet.");
+    const form = new FormData(event.currentTarget);
+    const details = {
+      emailOrMobile : email,
+      password : form.get("password"),
+    }
+    try{
+      const response = await api.post(AUTH.login,details);
+      localStorage.setItem("token", response.data.token);
+      localStorage.setItem("user",JSON.stringify(response.data.user));
+      toast.success(response.data.message);
+       navigate(response.data.user.role=== "admin" ? "/admin" : "/dashboard");
+    }catch(error){
+      const message = axios.isAxiosError(error) &&
+      error.response?.data?.message;
+      toast.error(message||"Something went wrong, please try again");
+     
+    }
   };
 
   return (
@@ -34,10 +54,10 @@ export function LoginForm({
         <div className="space-y-5">
           <TextField
             id="email"
-            label="Email address"
-            type="email"
+            label="Email or mobile number"
+            type="text"
             autoComplete="email"
-            placeholder="name@example.com"
+            placeholder="email or 10-digit mobile number"
             value={email}
             onChange={(event) => onEmailChange(event.target.value)}
             required

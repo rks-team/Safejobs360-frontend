@@ -17,12 +17,16 @@ import { SafeLogo } from "@/components/layout/Header";
 import { cn } from "@/lib/utils";
 
 // Sample user. Replace with the logged-in user from the API
-const user = {
-  firstName: "Rahul",
-  fullName: "Rahul Mehta",
+const getUser = () =>{
+  const saved = JSON.parse(localStorage.getItem("user") ||"{}");
+  const fullName = saved.fullName || "User";
+  return{
+  firstName: fullName.split(" ")[0],
+  fullName: fullName,
   avatar:
     "https://lh3.googleusercontent.com/aida-public/AB6AXuBB_HMCViUyw1Vo2UUgvI4sY09MoxEVhmICPuNOkwV3z74xoAIA79-f2AZ9LjR9HwvOv8yvE9RZaZje10G5UGeb-fKISzLCRCOGbInBUpNVdr2AAlqap1lJYdxkL6nyaSlHw_aFuOx7t99PwhQU7IwX5HVxPqOgAkadwd1BaKaWoJGrHoANgzw6tMTgI2_Om3HRLtg8-iHLkEeZAjHppSvPKPDj9ob5vw6gZNszBCHgPGVcc9m--JCiGZ-S4B6SLHE",
 };
+}
 
 const sidebarLinks = [
   { label: "Dashboard", to: "/dashboard", icon: LayoutGrid },
@@ -111,6 +115,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
 }
 
 function ProfileMenu() {
+  const user = getUser();
   const [open, setOpen] = React.useState(false);
   const ref = React.useRef<HTMLDivElement>(null);
 
@@ -173,6 +178,7 @@ function ProfileMenu() {
 }
 
 function TopBar({ menuOpen, onOpenMenu }: { menuOpen: boolean; onOpenMenu: () => void }) {
+  const user = getUser();
   const now = new Date();
   const weekday = now.toLocaleDateString("en-GB", { weekday: "long" });
   const date = now.toLocaleDateString("en-GB", {
