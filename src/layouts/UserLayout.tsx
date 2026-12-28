@@ -245,6 +245,16 @@ export function UserLayout() {
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [sidebarOpen]);
+  if(!localStorage.getItem("token")){
+    // 
+    return (
+      <div className="flex min-h-screen  bg-white flex-col items-center justify-center gap-4 px-5 text-center">
+        <h1 className="font-display text-[28px] font-semibold text-ink">You are not logged in</h1>
+        <p className="text-[16px] text-ink/65">Please log in to open your dashboard</p>
+        <Link to="/login" className="rounded-full bg-brand px-6 py-3 text-[16px] font-semibold text-white hover:bg-brand-deep">Go to login page</Link>
+      </div>
+    );
+  };
 
   return (
     <div className="min-h-screen w-full bg-white text-ink">

@@ -257,6 +257,16 @@ export function AdminLayout() {
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
+     const saved = JSON.parse(localStorage.getItem("user") || "{}");
+     if(!localStorage.getItem("token")||saved.role !== "admin"){
+      return (
+        <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-white px-5 text-center">
+          <h1 className="font-display text-[28px] font-semibold text-ink">This page only for admins</h1>
+          <p className="text-[16px] text-ink/65">Please log in with an admin account</p>
+          <Link to="/login" className="rounded-full bg-brand px-6 py-3 text-[16px] font-semibold text-white hover:bg-brand-deep">Go to login page</Link>
+        </div>
+      );
+     }
 
   return (
     <div className="min-h-screen bg-white text-ink antialiased">
