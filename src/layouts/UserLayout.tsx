@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { SafeLogo } from "@/components/layout/Header";
 import { cn } from "@/lib/utils";
+import {logout} from "@/lib/auth"
 
 // Sample user. Replace with the logged-in user from the API
 const getUser = () =>{
@@ -27,10 +28,7 @@ const getUser = () =>{
     "https://lh3.googleusercontent.com/aida-public/AB6AXuBB_HMCViUyw1Vo2UUgvI4sY09MoxEVhmICPuNOkwV3z74xoAIA79-f2AZ9LjR9HwvOv8yvE9RZaZje10G5UGeb-fKISzLCRCOGbInBUpNVdr2AAlqap1lJYdxkL6nyaSlHw_aFuOx7t99PwhQU7IwX5HVxPqOgAkadwd1BaKaWoJGrHoANgzw6tMTgI2_Om3HRLtg8-iHLkEeZAjHppSvPKPDj9ob5vw6gZNszBCHgPGVcc9m--JCiGZ-S4B6SLHE",
 };
 }
-const logout= () =>{
-  localStorage.removeItem("token");
-  localStorage.removeItem("user");
-}
+
 
 const sidebarLinks = [
   { label: "Dashboard", to: "/dashboard", icon: LayoutGrid },

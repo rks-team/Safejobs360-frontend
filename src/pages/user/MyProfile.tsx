@@ -9,6 +9,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { api } from "@/lib/api";
+import { AUTH } from "@/lib/url";
 
 /* ---------- Shared styles ---------- */
 
@@ -464,6 +466,21 @@ export function MyProfile() {
   const [draft, setDraft] = React.useState(initialProfile);
   const [editing, setEditing] = React.useState<Editing>(null);
   const [newSkill, setNewSkill] = React.useState("");
+
+  React.useEffect(()=>{
+    const getProfile = async ()=>{
+      try{
+      const response = await api.get(AUTH.me);
+      const{fullName,email,mobile,location}= response.data.user;
+      const details = {name:fullName,email,mobile,location};
+      setSaved((current)=>({...current,...details}));
+      setDraft((current)=>({...current,...details}));
+      }catch(error){
+        toast.error("Could not load you profile.Please log in again.")
+      }
+    };
+    getProfile();
+  },[]);
 
   const hasChanges = JSON.stringify(draft) !== JSON.stringify(saved);
   const update = (changes: Partial<Profile>) =>

@@ -17,6 +17,7 @@ import {
 import { toast } from "sonner";
 import { SafeLogo } from "@/components/layout/Header";
 import { cn } from "@/lib/utils";
+import {logout} from "@/lib/auth"
 import { adminPaths } from "@/routes/adminPaths";
 
 const navItems: { label: string; href: string; icon: LucideIcon }[] = [
@@ -125,14 +126,14 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
         </div>
 
         <div className="mt-6 border-t border-ice-line pt-3">
-          <button
-            type="button"
-            onClick={() => notConnected("Logout")}
+          <Link
+            to="/login"
+            onClick={logout}
             className={cn(sidebarItem, sidebarItemIdle)}
           >
             <LogOut aria-hidden="true" className="h-[18px] w-[18px] shrink-0" strokeWidth={1.8} />
             Logout
-          </button>
+          </Link>
         </div>
       </aside>
     </>
@@ -191,9 +192,9 @@ function ProfileMenu() {
             My Account
           </button>
           <div className="my-1 border-t border-ink/10" />
-          <button type="button" className={itemClass} onClick={() => select("Logout")}>
+          <Link to="/login" className={itemClass} onClick={logout}>
             Logout
-          </button>
+          </Link>
         </div>
       )}
     </div>
