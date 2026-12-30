@@ -19,11 +19,54 @@ import {
   formatDate,
   formatExperience,
   formatPay,
-  jobs,
+  // jobs,
   matchesText,
   type Job,
 } from "@/data/jobs";
 import { cn } from "@/lib/utils";
+import {api} from "@/lib/api";
+import {JOBS} from "@/lib/url";
+
+type BackendJob = {
+  _id: string;
+  title: string;
+  company: string;
+  category: string;
+  location: string;
+  jobType: string;
+  mode: string;
+  education: string;
+  skills: string[];
+  minExperience: number;
+  maxExperience: number;
+  minCtc?: number;
+  maxCtc?: number;
+  description: string;
+  createdAt: string;
+};
+
+function toPageJob(job: BackendJob): Job {
+  return {
+    id: job._id,
+    title: job.title,
+    company: job.company,
+    category: job.category,
+    location: job.location,
+    type: job.jobType,
+    mode: job.mode,
+    education: job.education,
+    skills: job.skills,
+    experience: [job.minExperience, job.maxExperience],
+    ctc: job.minCtc && job.maxCtc ? [job.minCtc, job.maxCtc] : undefined,
+    description: job.description,
+    postedOn: job.createdAt,
+    applyBy: "",
+    about: [],
+    duties: [],
+    needs: [],
+    goodToHave: [],
+  };
+}
 
 const wrap = "mx-auto w-full max-w-[1440px] px-6 lg:px-[100px]";
 const heading = "font-display font-semibold tracking-[-0.02em]";
@@ -43,17 +86,17 @@ const searchFields = [
   { id: "location", label: "Location", placeholder: "City or town", icon: MapPin },
 ] as const;
 
-const categories = [
-  "Banking & lending",
-  "Stock broking & wealth",
-  "Insurance",
-  "Accounts & taxation",
-  "Sales & business development",
-  "Customer support",
-  "Data & operations",
-  "Training & education",
-];
-const locations = [...new Set(jobs.map((job) => job.location))].sort();
+// const categories = [
+//   "Banking & lending",
+//   "Stock broking & wealth",
+//   "Insurance",
+//   "Accounts & taxation",
+//   "Sales & business development",
+//   "Customer support",
+//   "Data & operations",
+//   "Training & education",
+// ];
+// const locations = [...new Set(jobs.map((job) => job.location))].sort();
 const employmentTypes = ["Full-time", "Part-time", "Contract", "Internship"];
 const workModes = ["On-site", "Remote", "Hybrid"];
 const educationLevels = ["12th pass", "Diploma", "Graduate", "Postgraduate", "CA / CS / CMA"];
@@ -334,9 +377,13 @@ function RangeGroup({
 }
 
 function FilterPanel({
+  locations,
+  categories,
   filters,
   onChange,
 }: {
+  locations : string[],
+  categories : string[],
   filters: Filters;
   onChange: (filters: Filters) => void;
 }) {
@@ -598,7 +645,8 @@ export function FindJobs() {
   const [filters, setFilters] = React.useState(noFilters);
   const [sort, setSort] = React.useState("relevant");
   const [page, setPage] = React.useState(1);
-  const [savedIds, setSavedIds] = React.useState<number[]>([]);
+  const [savedIds, setSavedIds] = React.useState<(number | string)[]>([]);
+  const[jobs,setJobs]= React.useState<Job[]>([]);
   const [searchKey, setSearchKey] = React.useState(0); // changing it empties the search boxes
   const resultsRef = React.useRef<HTMLElement>(null);
 
@@ -606,6 +654,20 @@ export function FindJobs() {
   React.useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  React.useEffect(()=>{
+    async function loadJobs (){
+      try{
+        const response = await api.get(JOBS.all);
+        setJobs(response.data.jobs.map(toPageJob))
+      }catch{
+        toast.error("Could not load to jobs");
+      }
+    }
+    loadJobs();
+  },[]);
+  const locations = [...new Set(jobs.map((job)=>job.location))].sort();
+  const categories = [...new Set(jobs.map((job=>job.category)))].sort();
 
   const results = sortJobs(
     jobs.filter((job) => matchesJob(job, search, filters)),
@@ -644,6 +706,8 @@ export function FindJobs() {
         )}
       >
         <FilterPanel
+        locations = {locations}
+        categories = {categories}
           filters={filters}
           onChange={(next) => {
             setFilters(next);

@@ -27,6 +27,8 @@ import {
 import { cn } from "@/lib/utils";
 import { barColors, SegmentBar, type Segment } from "@/pages/admin/SegmentBar";
 import { adminPaths, getJobPath } from "@/routes/adminPaths";
+import {api} from "@/lib/api";
+import {JOBS} from "@/lib/url";
 
 /* -------------------------------------------------------------------------- */
 /* Sample data. TODO: replace with the admin API                              */
@@ -35,7 +37,7 @@ import { adminPaths, getJobPath } from "@/routes/adminPaths";
 type JobStatus = "Published" | "Draft" | "Archived" | "Closed";
 
 type Job = {
-  id: number;
+  id: string;
   title: string;
   company: string;
   category: string;
@@ -48,172 +50,204 @@ type Job = {
   status: JobStatus;
 };
 
-// Newest first
-const sampleJobs: Job[] = [
-  {
-    id: 1,
-    title: "Relationship Manager",
-    company: "Aravali Wealth Partners",
-    category: "Wealth Management",
-    location: "Jaipur",
-    type: "Full-time",
-    ctc: "₹6–8.5 LPA",
-    experience: "3–5 yrs",
-    applications: 64,
-    posted: "21 Dec 2026",
-    status: "Published",
-  },
-  {
-    id: 2,
-    title: "Credit Underwriter",
-    company: "Marudhara Capital Finance",
-    category: "Credit & Risk",
-    location: "Jodhpur",
-    type: "Full-time",
-    ctc: "₹5–7 LPA",
-    experience: "2–4 yrs",
-    applications: 38,
-    posted: "20 Dec 2026",
-    status: "Published",
-  },
-  {
-    id: 3,
-    title: "Branch Operations Manager",
-    company: "Navkiran Small Finance Bank",
-    category: "Operations",
-    location: "Lucknow",
-    type: "Full-time",
-    ctc: "₹7–9 LPA",
-    experience: "5–8 yrs",
-    applications: 0,
-    posted: null,
-    status: "Draft",
-  },
-  {
-    id: 4,
-    title: "Equity Dealer, NISM Certified",
-    company: "Dhanvriksh Broking",
-    category: "Trading",
-    location: "Ahmedabad",
-    type: "Full-time",
-    ctc: "₹3.6–5 LPA",
-    experience: "1–3 yrs",
-    applications: 92,
-    posted: "17 Dec 2026",
-    status: "Published",
-  },
-  {
-    id: 5,
-    title: "Financial Analyst",
-    company: "Suvidha Asset Services",
-    category: "Finance",
-    location: "Mumbai",
-    type: "Full-time",
-    ctc: "₹6.5–9 LPA",
-    experience: "2–5 yrs",
-    applications: 128,
-    posted: "11 Dec 2026",
-    status: "Published",
-  },
-  {
-    id: 6,
-    title: "Business Development Executive",
-    company: "Pinkcity Securities",
-    category: "Sales",
-    location: "Delhi",
-    type: "Full-time",
-    ctc: "₹3.5–5 LPA",
-    experience: "1–3 yrs",
-    applications: 76,
-    posted: "10 Dec 2026",
-    status: "Published",
-  },
-  {
-    id: 7,
-    title: "Equity Research Analyst",
-    company: "Dhanvriksh Broking",
-    category: "Research",
-    location: "Pune",
-    type: "Full-time",
-    ctc: "₹8–12 LPA",
-    experience: "3–6 yrs",
-    applications: 54,
-    posted: "8 Dec 2026",
-    status: "Published",
-  },
-  {
-    id: 8,
-    title: "Customer Support Executive",
-    company: "Sahyadri Payments",
-    category: "Customer Support",
-    location: "Bengaluru",
-    type: "Contract",
-    ctc: "₹2.8–3.6 LPA",
-    experience: "0–2 yrs",
-    applications: 143,
-    posted: "4 Dec 2026",
-    status: "Published",
-  },
-  {
-    id: 9,
-    title: "Insurance Advisor, Health & Life",
-    company: "Jeevansetu Insurance",
-    category: "Insurance",
-    location: "Kota",
-    type: "Full-time",
-    ctc: "₹2.8–4 LPA",
-    experience: "1–3 yrs",
-    applications: 47,
-    posted: "28 Nov 2026",
-    status: "Archived",
-  },
-  {
-    id: 10,
-    title: "Home Loan Sales Officer",
-    company: "Gharonda Housing Finance",
-    category: "Sales",
-    location: "Indore",
-    type: "Full-time",
-    ctc: "₹3.6–5 LPA",
-    experience: "2–5 yrs",
-    applications: 61,
-    posted: "19 Nov 2026",
-    status: "Published",
-  },
-];
-
-// Jobs that exist in the design's totals (186) but have no sample row above
-const jobsWithoutSample: Record<JobStatus, number> = {
-  Published: 134,
-  Draft: 17,
-  Archived: 25,
-  Closed: 0,
+type BackendJob = {
+  _id: string;
+  title: string;
+  company: string;
+  category: string;
+  location: string;
+  jobType: string;
+  minExperience: number;
+  maxExperience: number;
+  minCtc?: number;
+  maxCtc?: number;
+  status: JobStatus;
+  createdAt: string;
 };
 
-const categories = [
-  "Wealth Management",
-  "Credit & Risk",
-  "Operations",
-  "Trading",
-  "Finance",
-  "Sales",
-  "Research",
-  "Customer Support",
-  "Insurance",
-];
+function toPageJob(job : BackendJob): Job{
+  return{
+     id: job._id,
+    title: job.title,
+    company: job.company,
+    category: job.category,
+    location: job.location,
+    type: job.jobType,
+    ctc: job.minCtc && job.maxCtc ? `₹${job.minCtc}–${job.maxCtc} LPA` : "Not given",
+    experience: job.maxExperience === 0 ? "Fresher" : `${job.minExperience}–${job.maxExperience} yrs`,
+    applications: 0,
+    posted: job.status === "Draft" ? null : new Date(job.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }),
+    status: job.status,
+  };
 
-const locations = [
-  "Jaipur",
-  "Jodhpur",
-  "Lucknow",
-  "Ahmedabad",
-  "Mumbai",
-  "Delhi",
-  "Pune",
-  "Bengaluru",
-  "Kota",
-  "Indore",
-];
+}
+
+// Newest first
+// const sampleJobs: Job[] = [
+//   {
+//     id: 1,
+//     title: "Relationship Manager",
+//     company: "Aravali Wealth Partners",
+//     category: "Wealth Management",
+//     location: "Jaipur",
+//     type: "Full-time",
+//     ctc: "₹6–8.5 LPA",
+//     experience: "3–5 yrs",
+//     applications: 64,
+//     posted: "21 Dec 2026",
+//     status: "Published",
+//   },
+//   {
+//     id: 2,
+//     title: "Credit Underwriter",
+//     company: "Marudhara Capital Finance",
+//     category: "Credit & Risk",
+//     location: "Jodhpur",
+//     type: "Full-time",
+//     ctc: "₹5–7 LPA",
+//     experience: "2–4 yrs",
+//     applications: 38,
+//     posted: "20 Dec 2026",
+//     status: "Published",
+//   },
+//   {
+//     id: 3,
+//     title: "Branch Operations Manager",
+//     company: "Navkiran Small Finance Bank",
+//     category: "Operations",
+//     location: "Lucknow",
+//     type: "Full-time",
+//     ctc: "₹7–9 LPA",
+//     experience: "5–8 yrs",
+//     applications: 0,
+//     posted: null,
+//     status: "Draft",
+//   },
+//   {
+//     id: 4,
+//     title: "Equity Dealer, NISM Certified",
+//     company: "Dhanvriksh Broking",
+//     category: "Trading",
+//     location: "Ahmedabad",
+//     type: "Full-time",
+//     ctc: "₹3.6–5 LPA",
+//     experience: "1–3 yrs",
+//     applications: 92,
+//     posted: "17 Dec 2026",
+//     status: "Published",
+//   },
+//   {
+//     id: 5,
+//     title: "Financial Analyst",
+//     company: "Suvidha Asset Services",
+//     category: "Finance",
+//     location: "Mumbai",
+//     type: "Full-time",
+//     ctc: "₹6.5–9 LPA",
+//     experience: "2–5 yrs",
+//     applications: 128,
+//     posted: "11 Dec 2026",
+//     status: "Published",
+//   },
+//   {
+//     id: 6,
+//     title: "Business Development Executive",
+//     company: "Pinkcity Securities",
+//     category: "Sales",
+//     location: "Delhi",
+//     type: "Full-time",
+//     ctc: "₹3.5–5 LPA",
+//     experience: "1–3 yrs",
+//     applications: 76,
+//     posted: "10 Dec 2026",
+//     status: "Published",
+//   },
+//   {
+//     id: 7,
+//     title: "Equity Research Analyst",
+//     company: "Dhanvriksh Broking",
+//     category: "Research",
+//     location: "Pune",
+//     type: "Full-time",
+//     ctc: "₹8–12 LPA",
+//     experience: "3–6 yrs",
+//     applications: 54,
+//     posted: "8 Dec 2026",
+//     status: "Published",
+//   },
+//   {
+//     id: 8,
+//     title: "Customer Support Executive",
+//     company: "Sahyadri Payments",
+//     category: "Customer Support",
+//     location: "Bengaluru",
+//     type: "Contract",
+//     ctc: "₹2.8–3.6 LPA",
+//     experience: "0–2 yrs",
+//     applications: 143,
+//     posted: "4 Dec 2026",
+//     status: "Published",
+//   },
+//   {
+//     id: 9,
+//     title: "Insurance Advisor, Health & Life",
+//     company: "Jeevansetu Insurance",
+//     category: "Insurance",
+//     location: "Kota",
+//     type: "Full-time",
+//     ctc: "₹2.8–4 LPA",
+//     experience: "1–3 yrs",
+//     applications: 47,
+//     posted: "28 Nov 2026",
+//     status: "Archived",
+//   },
+//   {
+//     id: 10,
+//     title: "Home Loan Sales Officer",
+//     company: "Gharonda Housing Finance",
+//     category: "Sales",
+//     location: "Indore",
+//     type: "Full-time",
+//     ctc: "₹3.6–5 LPA",
+//     experience: "2–5 yrs",
+//     applications: 61,
+//     posted: "19 Nov 2026",
+//     status: "Published",
+//   },
+// ];
+
+// Jobs that exist in the design's totals (186) but have no sample row above
+// const jobsWithoutSample: Record<JobStatus, number> = {
+//   Published: 134,
+//   Draft: 17,
+//   Archived: 25,
+//   Closed: 0,
+// };
+
+// const categories = [
+//   "Wealth Management",
+//   "Credit & Risk",
+//   "Operations",
+//   "Trading",
+//   "Finance",
+//   "Sales",
+//   "Research",
+//   "Customer Support",
+//   "Insurance",
+// ];
+
+// const locations = [
+//   "Jaipur",
+//   "Jodhpur",
+//   "Lucknow",
+//   "Ahmedabad",
+//   "Mumbai",
+//   "Delhi",
+//   "Pune",
+//   "Bengaluru",
+//   "Kota",
+//   "Indore",
+// ];
 
 const statuses: JobStatus[] = ["Published", "Draft", "Archived", "Closed"];
 type StatusFilter = "All" | JobStatus;
@@ -715,7 +749,7 @@ function Pagination({
 
 // The sidebar, top bar and footer line come from AdminLayout
 export function ManageJobs() {
-  const [jobs, setJobs] = React.useState(sampleJobs);
+  const [jobs, setJobs] = React.useState<Job[]>([]);
   const [status, setStatus] = React.useState<StatusFilter>("All");
   const [search, setSearch] = React.useState("");
   const [category, setCategory] = React.useState("");
@@ -726,10 +760,24 @@ export function ManageJobs() {
   // Kept while the dialog animates out, so its text doesn't disappear early
   const [confirmation, setConfirmation] = React.useState<Confirmation | null>(null);
   const [dialogOpen, setDialogOpen] = React.useState(false);
+  React.useEffect(()=>{
+    async function loadJobs (){
+      try{
+        const response = await api.get(JOBS.admin);
+        setJobs(response.data.jobs.map(toPageJob));
+      }catch{
+        toast.error("Could not load thejobs")
+      }
+    }
+    loadJobs()
+  },[]);
+
+  const categories = [...new Set(jobs.map((job)=> job.category))].sort();
+  const locations = [...new Set(jobs.map((job)=> job.location))].sort();
 
   const counts = { All: 0 } as Record<StatusFilter, number>;
   for (const s of statuses) {
-    counts[s] = jobsWithoutSample[s] + jobs.filter((job) => job.status === s).length;
+    counts[s] =  jobs.filter((job) => job.status === s).length;
     counts.All += counts[s];
   }
 

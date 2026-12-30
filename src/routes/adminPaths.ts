@@ -9,4 +9,4 @@ export const adminPaths = {
 };
 
 /** The page for one job: view, edit and update */
-export const getJobPath = (id: number) => `${adminPaths.jobs}/${id}`;
+export const getJobPath = (id: string) => `${adminPaths.jobs}/${id}`;

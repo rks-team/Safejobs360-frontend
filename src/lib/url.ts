@@ -5,3 +5,7 @@ export const AUTH = {
   login: "/auth/login",
   me:"/auth/me",
 };
+export const JOBS ={
+  all : "/jobs",
+  admin: "/jobs/admin",
+}

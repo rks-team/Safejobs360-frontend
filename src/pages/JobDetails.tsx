@@ -69,7 +69,7 @@ function JobLink({ job, active }: { job: Job; active: boolean }) {
   );
 }
 
-function JobList({ activeId }: { activeId?: number }) {
+function JobList({ activeId }: { activeId?: number|string}) {
   const [query, setQuery] = React.useState("");
   const results = jobs.filter((job) =>
     matchesText([job.title, job.company, job.location, ...job.skills].join(" "), query),
@@ -291,7 +291,7 @@ function Details({
 // The header and footer come from PublicLayout
 export function JobDetails() {
   const { id } = useParams();
-  const [savedIds, setSavedIds] = React.useState<number[]>([]);
+  const [savedIds, setSavedIds] = React.useState<(number|string)[]>([]);
   const job = jobs.find((item) => String(item.id) === id);
 
   // Start each job at the top

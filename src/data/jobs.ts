@@ -1,7 +1,7 @@
 // Sample jobs shared by Find Jobs and the job details page (replace with API data)
 
 export type Job = {
-  id: number;
+  id: number|string;
   title: string;
   company: string;
   postedOn: string; // YYYY-MM-DD
