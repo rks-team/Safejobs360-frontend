@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeJobs360 - Manage Job (View, Edit, Update)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    :root {
+      --ink: #0E1A35;
+      --brand-blue: #1D63EB;
+      --royal: #123FA8;
+      --icon-blue: #1E60D5;
+      --ice: #EEF3FF;
+      --ice-line: #DCE5F7;
+      --gold: #D99A2B;
+      --amber: #9A6A12;
+      --green: #2F7D62;
+      --sand: #F3ECDF;
+      --white: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background-color: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-fraunces {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-[#0E1A35] relative overflow-x-hidden"><div aria-hidden="true" class="hidden lg:block absolute left-0 top-0 bottom-0 w-[232px] bg-[#EEF3FF] border-r border-[#DCE5F7] pointer-events-none z-0"></div>
+<!-- Mobile Backdrop -->
+<div aria-hidden="true" class="fixed inset-0 z-40 hidden bg-[#0E1A35]/40 lg:hidden" id="sidebar-backdrop"></div>
+<!-- Left Sidebar (Light) -->
+<aside class="fixed inset-y-0 left-0 z-50 flex w-[232px] -translate-x-full flex-col justify-between border-r border-[#DCE5F7] bg-[#EEF3FF] px-4 py-6 transition-transform duration-200 lg:translate-x-0" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="flex items-start justify-between px-1">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-2.5 focus:outline-none" href="#">
+<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white">
+<svg aria-label="SAFE" class="h-[27px] w-auto" role="img" viewbox="0 0 582 628" xmlns="http://www.w3.org/2000/svg">
+<path d="M2 315 L536 2 L504 182 L291 308 C225 284 120 280 2 315 Z" fill="#3A86AD"></path>
+<path d="M52 475 L298 332 C395 350 436 430 431 525 C335 442 190 440 52 475 Z" fill="#3A86AD"></path>
+<path d="M320 316 L500 208 L446 461 C430 385 392 338 320 316 Z" fill="#155892"></path>
+<path d="M523 200 L580 167 L493 627 C485 598 470 570 449 547 Z" fill="#3A86AD"></path>
+<text fill="#155892" font-family="Plus Jakarta Sans, sans-serif" font-size="108" font-style="italic" font-weight="600" textlength="290" x="92" y="601">SAFE</text>
+</svg>
+</div>
+<span aria-hidden="true" class="h-6 w-px bg-[#DCE5F7]"></span>
+<span class="font-fraunces text-[21px] leading-none text-[#0E1A35]">Jobs<span class="text-[#123FA8]">360</span></span>
+</a>
+<span class="inline-flex w-fit items-center rounded-full bg-[#0E1A35] px-2.5 py-0.5 text-[11px] font-semibold text-white">Admin</span>
+</div>
+<button aria-label="Close menu" class="flex h-9 w-9 items-center justify-center rounded-full text-[#0E1A35]/75 hover:bg-white lg:hidden" id="sidebar-close" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Navigation -->
+<nav aria-label="Admin Navigation" class="mt-8 flex flex-col gap-1">
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+<span>Overview</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] bg-[#0E1A35] px-3.5 text-[14px] font-semibold text-white whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">work</span>
+<span>Manage Jobs</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Add New Job</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span>Manage Applications</span>
+</a>
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Manage Users</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Logout -->
+<div class="border-t border-[#DCE5F7] pt-3">
+<a class="flex h-[44px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-semibold text-[#0E1A35]/75 transition-colors hover:bg-white hover:text-[#0E1A35] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Right Content Shell -->
+<div class="flex min-h-screen flex-col lg:ml-[232px]">
+<!-- Top Bar -->
+<header class="border-b border-[#0E1A35]/10 bg-white px-5 py-3.5 sm:px-8">
+<div class="flex min-h-[44px] items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<button aria-label="Open menu" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0E1A35] text-white lg:hidden" id="sidebar-open" type="button">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+</button>
+<h1 class="font-fraunces leading-tight text-[#0E1A35] text-[20px] sm:text-[24px] whitespace-nowrap">Admin Dashboard</h1>
+</div>
+<div class="flex items-center gap-3">
+<!-- Desktop Search -->
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-[#0E1A35]/60">search</span>
+<input class="h-[44px] rounded-full border border-[#0E1A35]/20 bg-white pl-10 pr-4 text-[13px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none md:w-[220px] min-[1200px]:w-[310px] text-ellipsis" placeholder="Search jobs, candidates, companies" type="text"/>
+</div>
+<!-- Bell Button -->
+<button aria-label="Notifications" class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#0E1A35]/15 bg-white text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span aria-hidden="true" class="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-[#D99A2B]"></span>
+</button>
+<!-- Profile Dropdown -->
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="true" class="flex items-center gap-2.5 rounded-full border border-[#0E1A35]/15 bg-white p-1 lg:pr-3.5" id="profile-menu-btn" type="button">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0E1A35] text-[13px] font-semibold text-white">NS</span>
+<span class="hidden text-[14px] font-semibold text-[#0E1A35] whitespace-nowrap lg:inline">Neha Sharma</span>
+<span class="material-symbols-outlined hidden text-[18px] text-[#0E1A35]/60 lg:inline">keyboard_arrow_down</span>
+</button>
+<div class="absolute right-0 z-30 mt-2 hidden w-44 rounded-[16px] border border-[#0E1A35]/15 bg-white py-1.5" id="profile-dropdown" role="menu">
+<a class="block px-4 py-2 text-[14px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" href="#" role="menuitem">My Account</a>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<a class="block px-4 py-2 text-[14px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" href="#" role="menuitem">Logout</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Mobile Search Row (<768px) -->
+<div class="relative mt-3 md:hidden">
+<span class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-[#0E1A35]/60">search</span>
+<input class="h-[44px] w-full rounded-full border border-[#0E1A35]/20 bg-white pl-10 pr-4 text-[13px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none" placeholder="Search jobs, candidates, companies" type="text"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex flex-1 flex-col bg-white p-5 sm:p-8">
+<!-- 1. Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[13px]">
+<a class="inline-flex items-center gap-1.5 font-semibold text-[#1D63EB] hover:underline" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Manage Jobs</span>
+</a>
+<span class="text-[#0E1A35]/40">/</span>
+<span class="text-[#0E1A35]/60" id="breadcrumb-job-title">Relationship Manager</span>
+</nav>
+<!-- 2. Header Row -->
+<section aria-label="Job Header" class="mt-[20px] flex flex-wrap items-start justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#EEF3FF] font-fraunces text-[20px] text-[#123FA8]">
+AW
+</div>
+<div>
+<div class="flex flex-wrap items-center gap-3">
+<h2 class="font-fraunces text-[30px] leading-tight text-[#0E1A35]" id="header-job-title">Relationship Manager</h2>
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#123FA8]" id="header-status-pill">
+<span class="h-1.5 w-1.5 rounded-full bg-[#1D63EB]" id="header-status-dot"></span><span id="header-status-text">Published</span>
+</span>
+</div>
+<p class="mt-1 text-[15px] text-[#0E1A35]/65" id="header-company-dept">Aravali Wealth Partners / Private Clients</p>
+<p class="mt-1 text-[13px] text-[#0E1A35]/60">Posted 21 Dec 2026</p>
+</div>
+</div>
+<div class="relative flex shrink-0 flex-wrap items-center gap-3">
+<a class="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[14px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF] whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+<span>View on Website</span>
+</a>
+<button class="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1D63EB] px-5 text-[14px] font-semibold text-white hover:bg-[#123FA8] whitespace-nowrap" id="header-edit-all-btn" type="button">
+<span class="material-symbols-outlined text-[18px] text-white">edit</span>
+<span>Edit Job</span>
+</button>
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="menu" aria-label="More actions" class="flex h-11 w-11 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white text-[#0E1A35] hover:bg-[#EEF3FF]" id="header-more-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+<div class="absolute right-0 top-full z-30 mt-2 hidden w-[200px] rounded-[16px] border border-[#0E1A35]/10 bg-white py-1.5" id="header-more-menu" role="menu">
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" id="header-action-toggle-publish" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]" id="header-toggle-publish-icon">visibility_off</span>
+<span id="header-toggle-publish-label">Unpublish</span>
+</button>
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" id="header-action-archive" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">inventory_2</span>
+<span>Archive</span>
+</button>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<button class="flex h-10 w-full items-center gap-2.5 px-4 text-left text-[13px] font-medium text-[#0E1A35] hover:bg-[#EEF3FF]" id="header-action-delete" role="menuitem" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>
+<span>Delete</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Facts Strip -->
+<section aria-label="Job Key Facts" class="mt-[24px] overflow-hidden rounded-[24px] border border-[#0E1A35]/10 bg-white">
+<div class="grid grid-cols-1 sm:grid-cols-2 min-[1200px]:grid-cols-4">
+<!-- Cell 1 -->
+<div class="border-b border-[#0E1A35]/10 p-[20px] sm:border-r">
+<span class="material-symbols-outlined text-[20px] text-[#1E60D5]">category</span>
+<p class="mt-2 text-[13px] text-[#0E1A35]/60">Category</p>
+<p class="mt-0.5 text-[15px] font-semibold text-[#0E1A35]" id="fact-category">Wealth Management</p>
+</div>
+<!-- Cell 2 -->
+<div class="border-b border-[#0E1A35]/10 p-[20px] min-[1200px]:border-r">
+<span class="material-symbols-outlined text-[20px] text-[#1E60D5]">location_on</span>
+<p class="mt-2 text-[13px] text-[#0E1A35]/60">Location</p>
+<p class="mt-0.5 text-[15px] font-semibold text-[#0E1A35]" id="fact-location">Jaipur, Rajasthan</p>
+</div>
+<!-- Cell 3 -->
+<div class="border-b border-[#0E1A35]/10 p-[20px] sm:border-r">
+<span class="material-symbols-outlined text-[20px] text-[#1E60D5]">schedule</span>
+<p class="mt-2 text-[13px] text-[#0E1A35]/60">Employment Type</p>
+<p class="mt-0.5 text-[15px] font-semibold text-[#0E1A35]" id="fact-employment-type">Full-time</p>
+</div>
+<!-- Cell 4 -->
+<div class="border-b border-[#0E1A35]/10 p-[20px]">
+<span class="material-symbols-outlined text-[20px] text-[#1E60D5]">apartment</span>
+<p class="mt-2 text-[13px] text-[#0E1A35]/60">Work Mode</p>
+<p class="mt-0.5 text-[15px] font-semibold text-[#0E1A35]" id="fact-work-mode">On-site</p>
+</div>
+<!-- Cell 5 -->
+<div class="border-b border-[#0E1A35]/10 p-[20px] sm:border-r min-[1200px]:border-b-0">
+<span class="material-symbols-outlined text-[20px] text-[#1E60D5]">payments</span>
+<p class="mt-2 text-[13px] text-[#0E1A35]/60">CTC</p>
+<p class="mt-0.5 text-[15px] font-semibold text-[#0E1A35]" id="fact-ctc">₹6–8.5 LPA</p>
+</div>
+<!-- Cell 6 -->
+<div class="border-b border-[#0E1A35]/10 p-[20px] min-[1200px]:border-b-0 min-[1200px]:border-r">
+<span class="material-symbols-outlined text-[20px] text-[#1E60D5]">trending_up</span>
+<p class="mt-2 text-[13px] text-[#0E1A35]/60">Experience</p>
+<p class="mt-0.5 text-[15px] font-semibold text-[#0E1A35]" id="fact-experience">3–5 yrs</p>
+</div>
+<!-- Cell 7 -->
+<div class="border-b border-[#0E1A35]/10 p-[20px] sm:border-b-0 sm:border-r">
+<span class="material-symbols-outlined text-[20px] text-[#1E60D5]">group</span>
+<p class="mt-2 text-[13px] text-[#0E1A35]/60">Openings</p>
+<p class="mt-0.5 text-[15px] font-semibold text-[#0E1A35]" id="fact-openings">2</p>
+</div>
+<!-- Cell 8 -->
+<div class="p-[20px]">
+<span class="material-symbols-outlined text-[20px] text-[#1E60D5]">event</span>
+<p class="mt-2 text-[13px] text-[#0E1A35]/60">Application Deadline</p>
+<p class="mt-0.5 text-[15px] font-semibold text-[#0E1A35]" id="fact-deadline">15 Jan 2027</p>
+</div>
+</div>
+</section>
+<!-- 4. Two Columns -->
+<section aria-label="Job Details and Applications" class="mt-[32px] flex flex-col gap-[40px] min-[1200px]:flex-row min-[1200px]:items-start">
+<!-- Left Column (~65%): First Two View/Edit Sections -->
+<div class="min-w-0 flex-1 divide-y divide-[#0E1A35]/10" id="left-sections-container">
+<!-- SECTION 1: Basic Job Information -->
+<div class="pb-7" id="section-1">
+<!-- VIEW STATE -->
+<div id="section-1-view">
+<div class="flex items-center justify-between gap-4">
+<h3 class="font-fraunces text-[20px] text-[#0E1A35]">Basic Job Information</h3>
+<button class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#0E1A35]/20 bg-white px-4 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF] whitespace-nowrap" onclick="enterEditMode(1)" type="button">
+<span class="material-symbols-outlined text-[16px] text-[#1E60D5]">edit</span>
+<span>Edit</span>
+</button>
+</div>
+<div class="mt-5 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
+<div>
+<p class="text-[13px] text-[#0E1A35]/60">Job Title</p>
+<p class="mt-1 text-[14px] text-[#0E1A35]" id="view-job-title">Relationship Manager</p>
+</div>
+<div>
+<p class="text-[13px] text-[#0E1A35]/60">Company / Department</p>
+<p class="mt-1 text-[14px] text-[#0E1A35]" id="view-company-dept">Aravali Wealth Partners / Private Clients</p>
+</div>
+<div>
+<p class="text-[13px] text-[#0E1A35]/60">Job Category</p>
+<p class="mt-1 text-[14px] text-[#0E1A35]" id="view-job-category">Wealth Management</p>
+</div>
+<div>
+<p class="text-[13px] text-[#0E1A35]/60">Employment Type</p>
+<p class="mt-1 text-[14px] text-[#0E1A35]" id="view-employment-type">Full-time</p>
+</div>
+<div>
+<p class="text-[13px] text-[#0E1A35]/60">Number of Openings</p>
+<p class="mt-1 text-[14px] text-[#0E1A35]" id="view-openings">2</p>
+</div>
+<div class="sm:col-span-2">
+<p class="text-[13px] text-[#0E1A35]/60">Job Description</p>
+<p class="mt-1 text-[14px] leading-[1.7] text-[#0E1A35]" id="view-job-description">You will manage a group of existing investors and build relationships with new ones referred by the branch. Most of your time goes into understanding each client's goals and keeping their portfolio in line with them.</p>
+</div>
+</div>
+</div>
+<!-- EDIT STATE -->
+<div class="hidden rounded-[24px] bg-[#EEF3FF] p-6" id="section-1-edit">
+<div class="flex items-center justify-between gap-4">
+<h3 class="font-fraunces text-[20px] text-[#0E1A35]">Basic Job Information</h3>
+<span class="inline-flex h-8 shrink-0 items-center gap-2 rounded-full bg-white px-3.5 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-2 w-2 rounded-full bg-[#D99A2B]"></span>
+<span>Editing</span>
+</span>
+</div>
+<div class="mt-5 grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2">
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35]" for="input-job-title">Job Title <span class="text-[#9A6A12]">*</span></label>
+<input class="mt-2 h-12 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[14px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="input-job-title" type="text" value="Relationship Manager"/>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="error-job-title"><span class="material-symbols-outlined text-[15px]">error</span><span>This field is required.</span></p>
+</div>
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35]" for="input-company-dept">Company / Department <span class="text-[#9A6A12]">*</span></label>
+<input class="mt-2 h-12 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[14px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="input-company-dept" type="text" value="Aravali Wealth Partners / Private Clients"/>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="error-company-dept"><span class="material-symbols-outlined text-[15px]">error</span><span>This field is required.</span></p>
+</div>
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35]" for="input-job-category">Job Category <span class="text-[#9A6A12]">*</span></label>
+<select class="mt-2 h-12 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[14px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="input-job-category">
+<option selected="" value="Wealth Management">Wealth Management</option>
+<option value="Credit &amp; Risk">Credit &amp; Risk</option>
+<option value="Operations">Operations</option>
+<option value="Trading">Trading</option>
+<option value="Finance">Finance</option>
+<option value="Sales">Sales</option>
+<option value="Research">Research</option>
+<option value="Customer Support">Customer Support</option>
+<option value="Insurance">Insurance</option>
+</select>
+</div>
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35]" for="input-employment-type">Employment Type <span class="text-[#9A6A12]">*</span></label>
+<select class="mt-2 h-12 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[14px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="input-employment-type">
+<option value="Full-time">Full-time</option>
+<option value="Part-time">Part-time</option>
+<option value="Contract">Contract</option>
+<option value="Internship">Internship</option>
+</select>
+</div>
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35]" for="input-openings">Number of Openings <span class="text-[#9A6A12]">*</span></label>
+<input class="mt-2 h-12 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[14px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="input-openings" min="1" type="number" value="2"/>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="error-openings"><span class="material-symbols-outlined text-[15px]">error</span><span>Enter at least 1 opening.</span></p>
+</div>
+<div class="sm:col-span-2">
+<label class="block text-[14px] font-semibold text-[#0E1A35]" for="input-job-description">Job Description <span class="text-[#9A6A12]">*</span></label>
+<textarea class="mt-2 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white p-3.5 text-[14px] leading-[1.6] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="input-job-description" rows="4">You will manage a group of existing investors and build relationships with new ones referred by the branch. Most of your time goes into understanding each client's goals and keeping their portfolio in line with them.</textarea>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="error-job-description"><span class="material-symbols-outlined text-[15px]">error</span><span>This field is required.</span></p>
+</div>
+</div>
+<div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#0E1A35]/10 pt-5">
+<p class="text-[13px] text-[#0E1A35]/65">Changes show on the website as soon as you update.</p>
+<div class="flex items-center gap-2.5">
+<button class="inline-flex h-10 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] hover:bg-white/80 whitespace-nowrap" onclick="cancelEditMode(1)" type="button">Cancel</button>
+<button class="inline-flex h-10 items-center justify-center rounded-full bg-[#1D63EB] px-5 text-[13px] font-semibold text-white hover:bg-[#123FA8] whitespace-nowrap" onclick="updateSection(1)" type="button">Update Job</button>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 2: Job Requirements -->
+<div class="pt-7" id="section-2">
+<!-- VIEW STATE -->
+<div id="section-2-view">
+<div class="flex items-center justify-between gap-4">
+<h3 class="font-fraunces text-[20px] text-[#0E1A35]">Job Requirements</h3>
+<button class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#0E1A35]/20 bg-white px-4 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF] whitespace-nowrap" onclick="enterEditMode(2)" type="button">
+<span class="material-symbols-outlined text-[16px] text-[#1E60D5]">edit</span>
+<span>Edit</span>
+</button>
+</div>
+<div class="mt-5 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
+<div class="sm:col-span-2">
+<p class="text-[13px] text-[#0E1A35]/60">Required Qualifications</p>
+<p class="mt-1 text-[14px] leading-[1.7] text-[#0E1A35]" id="view-qualifications">MBA Finance or graduate in any discipline, with NISM Series V-A</p>
+</div>
+<div class="sm:col-span-2">
+<p class="text-[13px] text-[#0E1A35]/60">Required Skills</p>
+<div class="mt-2 flex flex-wrap gap-2" id="view-skills-list">
+<span class="inline-flex items-center rounded-full bg-[#EEF3FF] px-3.5 py-1.5 text-[13px] font-medium text-[#0E1A35]">Mutual Funds</span>
+<span class="inline-flex items-center rounded-full bg-[#EEF3FF] px-3.5 py-1.5 text-[13px] font-medium text-[#0E1A35]">Client Relations</span>
+<span class="inline-flex items-center rounded-full bg-[#EEF3FF] px-3.5 py-1.5 text-[13px] font-medium text-[#0E1A35]">Portfolio Review</span>
+</div>
+</div>
+<div>
+<p class="text-[13px] text-[#0E1A35]/60">Minimum Experience</p>
+<p class="mt-1 text-[14px] text-[#0E1A35]" id="view-min-exp">3 years</p>
+</div>
+<div>
+<p class="text-[13px] text-[#0E1A35]/60">Maximum Experience</p>
+<p class="mt-1 text-[14px] text-[#0E1A35]" id="view-max-exp">5 years</p>
+</div>
+<div class="sm:col-span-2">
+<p class="text-[13px] text-[#0E1A35]/60">Job Responsibilities</p>
+<ul class="mt-2.5 flex flex-col gap-3 text-[14px] leading-[1.7] text-[#0E1A35]" id="view-responsibilities-list">
+<li class="flex items-start gap-3">
+<span aria-hidden="true" class="mt-[11px] h-[2px] w-[12px] shrink-0 bg-[#D99A2B]"></span>
+<span>Review client portfolios every quarter and suggest changes where goals or risk have shifted</span>
+</li>
+<li class="flex items-start gap-3">
+<span aria-hidden="true" class="mt-[11px] h-[2px] w-[12px] shrink-0 bg-[#D99A2B]"></span>
+<span>Explain mutual fund, bond and fixed income options in plain language</span>
+</li>
+<li class="flex items-start gap-3">
+<span aria-hidden="true" class="mt-[11px] h-[2px] w-[12px] shrink-0 bg-[#D99A2B]"></span>
+<span>Grow assets under management through referrals and new client meetings</span>
+</li>
+<li class="flex items-start gap-3">
+<span aria-hidden="true" class="mt-[11px] h-[2px] w-[12px] shrink-0 bg-[#D99A2B]"></span>
+<span>Keep client records, KYC and suitability notes complete and up to date</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- EDIT STATE -->
+<div class="hidden rounded-[24px] bg-[#EEF3FF] p-6" id="section-2-edit">
+<div class="flex items-center justify-between gap-4">
+<h3 class="font-fraunces text-[20px] text-[#0E1A35]">Job Requirements</h3>
+<span class="inline-flex h-8 shrink-0 items-center gap-2 rounded-full bg-white px-3.5 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-2 w-2 rounded-full bg-[#D99A2B]"></span>
+<span>Editing</span>
+</span>
+</div>
+<div class="mt-5 grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2">
+<div class="sm:col-span-2">
+<label class="block text-[14px] font-semibold text-[#0E1A35]" for="input-qualifications">Required Qualifications <span class="text-[#9A6A12]">*</span></label>
+<input class="mt-2 h-12 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[14px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="input-qualifications" type="text" value="MBA Finance or graduate in any discipline, with NISM Series V-A"/>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="error-qualifications"><span class="material-symbols-outlined text-[15px]">error</span><span>This field is required.</span></p>
+</div>
+<div class="sm:col-span-2">
+<label class="block text-[14px] font-semibold text-[#0E1A35]" for="input-skill-add">Required Skills <span class="text-[#9A6A12]">*</span></label>
+<div class="mt-2 flex flex-wrap gap-2" id="edit-skills-chips"></div>
+<div class="mt-2.5 flex gap-2">
+<input class="h-12 flex-1 rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[14px] text-[#0E1A35] placeholder:text-[#0E1A35]/50 focus:border-[#1D63EB] focus:outline-none" id="input-skill-add" placeholder="Type a skill and press Add" type="text"/>
+<button class="inline-flex h-12 shrink-0 items-center justify-center rounded-[12px] border border-[#0E1A35]/20 bg-white px-4 text-[13px] font-semibold text-[#0E1A35] hover:bg-white/80" id="btn-add-skill" type="button">Add</button>
+</div>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="error-skills"><span class="material-symbols-outlined text-[15px]">error</span><span>This field is required.</span></p>
+</div>
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35]" for="input-min-exp">Minimum Experience <span class="text-[#9A6A12]">*</span></label>
+<select class="mt-2 h-12 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[14px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="input-min-exp">
+<option value="0">Fresher</option>
+<option value="1">1 year</option>
+<option value="2">2 years</option>
+<option selected="" value="3">3 years</option>
+<option value="5">5 years</option>
+<option value="8">8 years</option>
+<option value="10">10 years</option>
+</select>
+</div>
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35]" for="input-max-exp">Maximum Experience <span class="text-[#9A6A12]">*</span></label>
+<select class="mt-2 h-12 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[14px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="input-max-exp">
+<option value="1">1 year</option>
+<option value="2">2 years</option>
+<option value="3">3 years</option>
+<option selected="" value="5">5 years</option>
+<option value="8">8 years</option>
+<option value="10">10 years</option>
+<option value="15">15 years</option>
+</select>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="error-max-exp"><span class="material-symbols-outlined text-[15px]">error</span><span>Maximum experience must be more than the minimum.</span></p>
+</div>
+<div class="sm:col-span-2">
+<label class="block text-[14px] font-semibold text-[#0E1A35]" for="input-responsibilities">Job Responsibilities <span class="text-[#9A6A12]">*</span></label>
+<textarea class="mt-2 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white p-3.5 text-[14px] leading-[1.6] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="input-responsibilities" rows="5">Review client portfolios every quarter and suggest changes where goals or risk have shifted
+Explain mutual fund, bond and fixed income options in plain language
+Grow assets under management through referrals and new client meetings
+Keep client records, KYC and suitability notes complete and up to date</textarea>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="error-responsibilities"><span class="material-symbols-outlined text-[15px]">error</span><span>This field is required.</span></p>
+</div>
+</div>
+<div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#0E1A35]/10 pt-5">
+<p class="text-[13px] text-[#0E1A35]/65">Changes show on the website as soon as you update.</p>
+<div class="flex items-center gap-2.5">
+<button class="inline-flex h-10 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] hover:bg-white/80 whitespace-nowrap" onclick="cancelEditMode(2)" type="button">Cancel</button>
+<button class="inline-flex h-10 items-center justify-center rounded-full bg-[#1D63EB] px-5 text-[13px] font-semibold text-white hover:bg-[#123FA8] whitespace-nowrap" onclick="updateSection(2)" type="button">Update Job</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (~35%) -->
+<div class="flex w-full shrink-0 flex-col gap-[20px] min-[1200px]:w-[35%]">
+<!-- Panel A: Applications -->
+<div class="rounded-[24px] bg-[#EEF3FF] p-6">
+<h3 class="font-fraunces text-[20px] text-[#0E1A35]">Applications</h3>
+<div class="mt-3 flex items-baseline gap-2.5">
+<span class="font-fraunces text-[40px] leading-none text-[#0E1A35]">64</span>
+<span class="text-[13px] text-[#0E1A35]/60">received so far</span>
+</div>
+<!-- Stacked Bar (28, 17, 9, 4, 6) -->
+<div aria-hidden="true" class="mt-5 flex h-2 w-full gap-[2px]">
+<div class="h-full rounded-l-full bg-[#1D63EB]" style="flex-grow: 28;"></div>
+<div class="h-full bg-[#123FA8]" style="flex-grow: 17;"></div>
+<div class="h-full bg-[#D99A2B]" style="flex-grow: 9;"></div>
+<div class="h-full bg-[#0E1A35]" style="flex-grow: 4;"></div>
+<div class="h-full rounded-r-full bg-[#0E1A35]/25" style="flex-grow: 6;"></div>
+</div>
+<!-- Breakdown Rows -->
+<div class="mt-5 flex flex-col gap-3 text-[13px]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5 text-[#0E1A35]/80">
+<span class="h-2 w-2 rounded-full bg-[#1D63EB]"></span>
+<span>Applied</span>
+</div>
+<span class="font-semibold text-[#0E1A35]">28</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5 text-[#0E1A35]/80">
+<span class="h-2 w-2 rounded-full bg-[#123FA8]"></span>
+<span>Under Review</span>
+</div>
+<span class="font-semibold text-[#0E1A35]">17</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5 text-[#0E1A35]/80">
+<span class="h-2 w-2 rounded-full bg-[#D99A2B]"></span>
+<span>Shortlisted</span>
+</div>
+<span class="font-semibold text-[#0E1A35]">9</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5 text-[#0E1A35]/80">
+<span class="h-2 w-2 rounded-full bg-[#0E1A35]"></span>
+<span>Interview Scheduled</span>
+</div>
+<span class="font-semibold text-[#0E1A35]">4</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5 text-[#0E1A35]/80">
+<span class="h-2 w-2 rounded-full bg-[#0E1A35]/25"></span>
+<span>Rejected</span>
+</div>
+<span class="font-semibold text-[#0E1A35]">6</span>
+</div>
+</div>
+<a class="mt-6 flex h-11 w-full items-center justify-center rounded-full border border-[#0E1A35]/10 bg-white text-[14px] font-semibold text-[#0E1A35] hover:bg-white/80" href="#">Review Applications</a>
+</div>
+<!-- Panel B: Listing Settings -->
+<div class="rounded-[24px] border border-[#0E1A35]/10 bg-white p-6">
+<h3 class="font-fraunces text-[20px] text-[#0E1A35]">Listing Settings</h3>
+<div class="mt-4 divide-y divide-[#0E1A35]/10 text-[13px]">
+<div class="flex items-center justify-between py-3">
+<span class="text-[#0E1A35]/60">Status</span>
+<span class="font-semibold text-[#0E1A35]" id="listing-status">Published</span>
+</div>
+<div class="flex items-center justify-between py-3">
+<span class="text-[#0E1A35]/60">Salary shown publicly</span>
+<span class="font-semibold text-[#0E1A35]" id="listing-salary-public">Yes</span>
+</div>
+<div class="flex items-center justify-between py-3">
+<span class="text-[#0E1A35]/60">Salary period</span>
+<span class="font-semibold text-[#0E1A35]" id="listing-salary-period">Per year</span>
+</div>
+<div class="flex items-center justify-between py-3">
+<span class="text-[#0E1A35]/60">Posted by</span>
+<span class="font-semibold text-[#0E1A35]">Neha Sharma</span>
+</div>
+<div class="flex items-center justify-between pt-3">
+<span class="text-[#0E1A35]/60">Last updated</span>
+<span class="font-semibold text-[#0E1A35]">21 Dec 2026</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Full-Width Sections Below Two-Column Area -->
+<section aria-label="Additional Job Details" class="mt-7 divide-y divide-[#0E1A35]/10 border-t border-[#0E1A35]/10">
+<!-- SECTION 3: Location and Work Details -->
+<div class="py-7" id="section-3">
+<!-- VIEW STATE -->
+<div id="section-3-view">
+<div class="flex items-center justify-between gap-4">
+<h3 class="font-fraunces text-[20px] text-[#0E1A35]">Location and Work Details</h3>
+<button class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#0E1A35]/20 bg-white px-4 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF] whitespace-nowrap" onclick="enterEditMode(3)" type="button">
+<span class="material-symbols-outlined text-[16px] text-[#1E60D5]">edit</span>
+<span>Edit</span>
+</button>
+</div>
+<div class="mt-5 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+<div>
+<p class="text-[13px] text-[#0E1A35]/60">Job Location</p>
+<p class="mt-1 text-[14px] text-[#0E1A35]" id="view-location">Jaipur, Rajasthan</p>
+</div>
+<div>
+<p class="text-[13px] text-[#0E1A35]/60">Work Mode</p>
+<p class="mt-1 text-[14px] text-[#0E1A35]" id="view-work-mode">On-site</p>
+</div>
+</div>
+</div>
+<!-- EDIT STATE -->
+<div class="hidden rounded-[24px] bg-[#EEF3FF] p-6" id="section-3-edit">
+<div class="flex items-center justify-between gap-4">
+<h3 class="font-fraunces text-[20px] text-[#0E1A35]">Location and Work Details</h3>
+<span class="inline-flex h-8 shrink-0 items-center gap-2 rounded-full bg-white px-3.5 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-2 w-2 rounded-full bg-[#D99A2B]"></span>
+<span>Editing</span>
+</span>
+</div>
+<div class="mt-5 grid grid-cols-1 gap-5">
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35]" for="input-location">Job Location <span class="text-[#9A6A12]">*</span></label>
+<input class="mt-2 h-12 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[14px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="input-location" type="text" value="Jaipur, Rajasthan"/>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="error-location"><span class="material-symbols-outlined text-[15px]">error</span><span>This field is required.</span></p>
+</div>
+<div>
+<span class="block text-[14px] font-semibold text-[#0E1A35]">Work Mode <span class="text-[#9A6A12]">*</span></span>
+<div class="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-3" id="work-mode-cards">
+<button class="work-mode-card flex h-12 items-center justify-center gap-2 rounded-[12px] border-[1.5px] border-[#1D63EB] bg-white px-4 text-[14px] font-semibold text-[#123FA8]" data-value="On-site" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1D63EB]">apartment</span>
+<span>On-site</span>
+</button>
+<button class="work-mode-card flex h-12 items-center justify-center gap-2 rounded-[12px] border border-[#0E1A35]/20 bg-white px-4 text-[14px] font-medium text-[#0E1A35]" data-value="Remote" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">home_work</span>
+<span>Remote</span>
+</button>
+<button class="work-mode-card flex h-12 items-center justify-center gap-2 rounded-[12px] border border-[#0E1A35]/20 bg-white px-4 text-[14px] font-medium text-[#0E1A35]" data-value="Hybrid" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">sync_alt</span>
+<span>Hybrid</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#0E1A35]/10 pt-5">
+<p class="text-[13px] text-[#0E1A35]/65">Changes show on the website as soon as you update.</p>
+<div class="flex items-center gap-2.5">
+<button class="inline-flex h-10 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] hover:bg-white/80 whitespace-nowrap" onclick="cancelEditMode(3)" type="button">Cancel</button>
+<button class="inline-flex h-10 items-center justify-center rounded-full bg-[#1D63EB] px-5 text-[13px] font-semibold text-white hover:bg-[#123FA8] whitespace-nowrap" onclick="updateSection(3)" type="button">Update Job</button>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 4: Salary Details (Initially in EDIT state) -->
+<div class="py-7" id="section-4">
+<!-- VIEW STATE (hidden initially) -->
+<div class="hidden" id="section-4-view">
+<div class="flex items-center justify-between gap-4">
+<h3 class="font-fraunces text-[20px] text-[#0E1A35]">Salary Details</h3>
+<button class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#0E1A35]/20 bg-white px-4 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF] whitespace-nowrap" onclick="enterEditMode(4)" type="button">
+<span class="material-symbols-outlined text-[16px] text-[#1E60D5]">edit</span>
+<span>Edit</span>
+</button>
+</div>
+<div class="mt-5 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+<div>
+<p class="text-[13px] text-[#0E1A35]/60">Minimum CTC</p>
+<p class="mt-1 text-[14px] text-[#0E1A35]" id="view-min-ctc">₹6,00,000</p>
+</div>
+<div>
+<p class="text-[13px] text-[#0E1A35]/60">Maximum CTC</p>
+<p class="mt-1 text-[14px] text-[#0E1A35]" id="view-max-ctc">₹8,50,000</p>
+</div>
+<div>
+<p class="text-[13px] text-[#0E1A35]/60">Salary Period</p>
+<p class="mt-1 text-[14px] text-[#0E1A35]" id="view-salary-period">Per year</p>
+</div>
+<div>
+<p class="text-[13px] text-[#0E1A35]/60">Show salary publicly</p>
+<p class="mt-1 text-[14px] text-[#0E1A35]" id="view-show-salary">Yes</p>
+</div>
+</div>
+</div>
+<!-- EDIT STATE (visible initially) -->
+<div class="rounded-[24px] bg-[#EEF3FF] p-6" id="section-4-edit">
+<div class="flex items-center justify-between gap-4">
+<h3 class="font-fraunces text-[20px] text-[#0E1A35]">Salary Details</h3>
+<span class="inline-flex h-8 shrink-0 items-center gap-2 rounded-full bg-white px-3.5 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-2 w-2 rounded-full bg-[#D99A2B]"></span>
+<span>Editing</span>
+</span>
+</div>
+<div class="mt-5 grid grid-cols-1 items-start gap-x-5 gap-y-5 md:grid-cols-2 lg:grid-cols-4">
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35]" for="input-min-ctc">Minimum CTC <span class="text-[#9A6A12]">*</span></label>
+<div class="relative mt-2">
+<span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[14px] text-[#0E1A35]/60">₹</span>
+<input class="h-12 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white pl-8 pr-3.5 text-[14px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="input-min-ctc" type="text" value="6,00,000"/>
+</div>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="error-min-ctc"><span class="material-symbols-outlined text-[15px]">error</span><span>This field is required.</span></p>
+</div>
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35]" for="input-max-ctc">Maximum CTC <span class="text-[#9A6A12]">*</span></label>
+<div class="relative mt-2">
+<span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[14px] text-[#0E1A35]/60">₹</span>
+<input class="h-12 w-full rounded-[12px] border-[1.5px] border-[#1D63EB] bg-white pl-8 pr-3.5 text-[14px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="input-max-ctc" type="text" value="9,00,000"/>
+</div>
+<p class="mt-1.5 text-[12px] text-[#0E1A35]/60" id="helper-max-ctc">Changed from ₹8,50,000</p>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="error-max-ctc"><span class="material-symbols-outlined text-[15px]">error</span><span id="error-max-ctc-text">Maximum CTC must be more than the minimum.</span></p>
+</div>
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35]" for="input-salary-period">Salary Period <span class="text-[#9A6A12]">*</span></label>
+<select class="mt-2 h-12 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[14px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="input-salary-period">
+<option selected="" value="Per year">Per year</option>
+<option value="Per month">Per month</option>
+</select>
+</div>
+<div>
+<span class="block text-[14px] font-semibold text-[#0E1A35]">Show salary publicly</span>
+<div class="mt-2 flex h-12 items-center gap-3">
+<button aria-checked="true" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-[#1D63EB] transition-colors focus:outline-none" id="input-show-salary-switch" role="switch" type="button">
+<span class="inline-block h-5 w-5 translate-x-6 rounded-full bg-white transition-transform" id="input-show-salary-thumb"></span>
+</button>
+<span class="text-[14px] font-medium text-[#0E1A35]" id="input-show-salary-label">Yes</span>
+</div>
+</div>
+</div>
+<div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#0E1A35]/10 pt-5">
+<p class="text-[13px] text-[#0E1A35]/65">Changes show on the website as soon as you update.</p>
+<div class="flex items-center gap-2.5">
+<button class="inline-flex h-10 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] hover:bg-white/80 whitespace-nowrap" onclick="cancelEditMode(4)" type="button">Cancel</button>
+<button class="inline-flex h-10 items-center justify-center rounded-full bg-[#1D63EB] px-5 text-[13px] font-semibold text-white hover:bg-[#123FA8] whitespace-nowrap" onclick="updateSection(4)" type="button">Update Job</button>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 5: Application Details -->
+<div class="pt-7" id="section-5">
+<!-- VIEW STATE -->
+<div id="section-5-view">
+<div class="flex items-center justify-between gap-4">
+<h3 class="font-fraunces text-[20px] text-[#0E1A35]">Application Details</h3>
+<button class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#0E1A35]/20 bg-white px-4 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF] whitespace-nowrap" onclick="enterEditMode(5)" type="button">
+<span class="material-symbols-outlined text-[16px] text-[#1E60D5]">edit</span>
+<span>Edit</span>
+</button>
+</div>
+<div class="mt-5 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+<div>
+<p class="text-[13px] text-[#0E1A35]/60">Application Deadline</p>
+<p class="mt-1 text-[14px] text-[#0E1A35]" id="view-deadline">15 Jan 2027</p>
+</div>
+<div>
+<p class="text-[13px] text-[#0E1A35]/60">Job Status</p>
+<p class="mt-1 text-[14px] text-[#0E1A35]" id="view-job-status">Published</p>
+</div>
+<div class="sm:col-span-2 lg:col-span-4">
+<p class="text-[13px] text-[#0E1A35]/60">Application Instructions</p>
+<p class="mt-1 text-[14px] leading-[1.7] text-[#0E1A35]" id="view-instructions">Attach your latest resume and your NISM certificate. Shortlisted candidates get a call within 7 working days.</p>
+</div>
+</div>
+</div>
+<!-- EDIT STATE -->
+<div class="hidden rounded-[24px] bg-[#EEF3FF] p-6" id="section-5-edit">
+<div class="flex items-center justify-between gap-4">
+<h3 class="font-fraunces text-[20px] text-[#0E1A35]">Application Details</h3>
+<span class="inline-flex h-8 shrink-0 items-center gap-2 rounded-full bg-white px-3.5 text-[12px] font-semibold text-[#0E1A35]">
+<span class="h-2 w-2 rounded-full bg-[#D99A2B]"></span>
+<span>Editing</span>
+</span>
+</div>
+<div class="mt-5 grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2">
+<div>
+<label class="block text-[14px] font-semibold text-[#0E1A35]" for="input-deadline">Application Deadline <span class="text-[#9A6A12]">*</span></label>
+<input class="mt-2 h-12 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white px-3.5 text-[14px] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="input-deadline" type="text" value="15 Jan 2027"/>
+<p class="mt-1.5 hidden items-center gap-1 text-[12px] font-semibold text-[#9A6A12]" id="error-deadline"><span class="material-symbols-outlined text-[15px]">error</span><span>This field is required.</span></p>
+</div>
+<div>
+<span class="block text-[14px] font-semibold text-[#0E1A35]">Job Status <span class="text-[#9A6A12]">*</span></span>
+<div class="mt-2 inline-flex h-12 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white p-1" id="job-status-segmented">
+<button class="status-seg-btn flex-1 rounded-[8px] text-[13px] font-semibold text-[#0E1A35]/70" data-status="Draft" type="button">Draft</button>
+<button class="status-seg-btn flex-1 rounded-[8px] bg-[#1D63EB] text-[13px] font-semibold text-white" data-status="Published" type="button">Published</button>
+</div>
+</div>
+<div class="sm:col-span-2">
+<label class="block text-[14px] font-semibold text-[#0E1A35]" for="input-instructions">Application Instructions</label>
+<textarea class="mt-2 w-full rounded-[12px] border border-[#0E1A35]/20 bg-white p-3.5 text-[14px] leading-[1.6] text-[#0E1A35] focus:border-[#1D63EB] focus:outline-none" id="input-instructions" rows="3">Attach your latest resume and your NISM certificate. Shortlisted candidates get a call within 7 working days.</textarea>
+<p class="mt-1.5 text-[12px] text-[#0E1A35]/60">Optional</p>
+</div>
+</div>
+<div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#0E1A35]/10 pt-5">
+<p class="text-[13px] text-[#0E1A35]/65">Changes show on the website as soon as you update.</p>
+<div class="flex items-center gap-2.5">
+<button class="inline-flex h-10 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] hover:bg-white/80 whitespace-nowrap" onclick="cancelEditMode(5)" type="button">Cancel</button>
+<button class="inline-flex h-10 items-center justify-center rounded-full bg-[#1D63EB] px-5 text-[13px] font-semibold text-white hover:bg-[#123FA8] whitespace-nowrap" onclick="updateSection(5)" type="button">Update Job</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Preview Strip -->
+<div class="mt-10 border-t border-dashed border-[#0E1A35]/20 pt-6 mb-8">
+<p class="mb-3 text-[12px] font-semibold text-[#0E1A35]/60">Three-dot menu, dialogs and update message: open over this page</p>
+<div class="rounded-[28px] bg-[#0E1A35] p-5 min-[1200px]:p-8">
+<!-- First Row: Compact 200px Menu Card on Left + Update Message Pill at Top Right -->
+<div class="flex flex-col items-start justify-between gap-4 sm:flex-row">
+<div class="w-[200px] shrink-0 rounded-[16px] bg-white py-2">
+<div class="flex h-[44px] items-center gap-3 px-4 text-[13px] font-medium text-[#0E1A35]">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">visibility_off</span>
+<span>Unpublish</span>
+</div>
+<div class="flex h-[44px] items-center gap-3 px-4 text-[13px] font-medium text-[#0E1A35]">
+<span class="material-symbols-outlined text-[18px] text-[#1E60D5]">inventory_2</span>
+<span>Archive</span>
+</div>
+<div class="my-1 border-t border-[#0E1A35]/10"></div>
+<div class="flex h-[44px] items-center gap-3 px-4 text-[13px] font-medium text-[#0E1A35]">
+<span class="material-symbols-outlined text-[18px] text-[#0E1A35]">delete</span>
+<span>Delete</span>
+</div>
+</div>
+<div class="inline-flex items-center gap-2.5 rounded-full bg-white px-5 py-2.5 text-[14px] font-semibold text-[#0E1A35]">
+<span class="material-symbols-outlined text-[20px] text-[#2F7D62]">check_circle</span>
+<span>Job updated. Your changes are live.</span>
+</div>
+</div>
+<!-- Second Row: Three Dialogs Side by Side -->
+<div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+<!-- Unpublish Dialog -->
+<div class="flex h-full flex-col rounded-[24px] bg-white p-6">
+<div>
+<div class="flex h-11 w-11 items-center justify-center rounded-full bg-[#EEF3FF] text-[#1E60D5]">
+<span class="material-symbols-outlined text-[22px]">visibility_off</span>
+</div>
+<h3 class="font-fraunces mt-4 text-[22px] leading-tight text-[#0E1A35]">Unpublish this job?</h3>
+<p class="mt-2 text-[14px] leading-relaxed text-[#0E1A35]/70">Relationship Manager, Jaipur will be hidden from candidates and saved as a draft. Its 64 applications are kept.</p>
+</div>
+<div class="mt-auto flex items-center justify-end gap-2.5 pt-6">
+<span class="inline-flex h-10 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] whitespace-nowrap">Cancel</span>
+<span class="inline-flex h-10 items-center justify-center rounded-full bg-[#1D63EB] px-5 text-[13px] font-semibold text-white whitespace-nowrap">Unpublish Job</span>
+</div>
+</div>
+<!-- Archive Dialog -->
+<div class="flex h-full flex-col rounded-[24px] bg-white p-6">
+<div>
+<div class="flex h-11 w-11 items-center justify-center rounded-full bg-[#EEF3FF] text-[#1E60D5]">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+</div>
+<h3 class="font-fraunces mt-4 text-[22px] leading-tight text-[#0E1A35]">Archive this job?</h3>
+<p class="mt-2 text-[14px] leading-relaxed text-[#0E1A35]/70">Relationship Manager, Jaipur will be removed from the website. Its 64 applications are kept and you can publish it again.</p>
+</div>
+<div class="mt-auto flex items-center justify-end gap-2.5 pt-6">
+<span class="inline-flex h-10 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] whitespace-nowrap">Cancel</span>
+<span class="inline-flex h-10 items-center justify-center rounded-full bg-[#1D63EB] px-5 text-[13px] font-semibold text-white whitespace-nowrap">Archive Job</span>
+</div>
+</div>
+<!-- Delete Dialog -->
+<div class="flex h-full flex-col rounded-[24px] bg-white p-6">
+<div>
+<div class="flex h-11 w-11 items-center justify-center rounded-full bg-[#F3ECDF] text-[#0E1A35]">
+<span class="material-symbols-outlined text-[22px]">delete</span>
+</div>
+<h3 class="font-fraunces mt-4 text-[22px] leading-tight text-[#0E1A35]">Delete this job?</h3>
+<p class="mt-2 text-[14px] leading-relaxed text-[#0E1A35]/70">Relationship Manager, Jaipur and its 64 applications will be permanently removed. This cannot be undone.</p>
+</div>
+<div class="mt-auto flex items-center justify-end gap-2.5 pt-6">
+<span class="inline-flex h-10 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] whitespace-nowrap">Cancel</span>
+<span class="inline-flex h-10 items-center justify-center rounded-full bg-[#0E1A35] px-5 text-[13px] font-semibold text-white whitespace-nowrap">Delete Job</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-auto border-t border-[#0E1A35]/10 pt-5 text-[13px] text-[#0E1A35]/60">
+<p>© 2026 Sodhani Academy of Fintech Enablers Ltd.</p>
+</footer>
+</main>
+</div>
+<!-- Fixed Top-Right Toast -->
+<div aria-live="polite" class="fixed right-5 top-5 z-[70] hidden items-center gap-2.5 rounded-full border border-[#0E1A35]/15 bg-white px-5 py-3 text-[14px] font-semibold text-[#0E1A35]" id="update-toast" role="status">
+<span class="material-symbols-outlined text-[20px] text-[#2F7D62]">check_circle</span>
+<span>Job updated. Your changes are live.</span>
+</div>
+<!-- 6. Working Confirmation Dialogs Overlay -->
+<div class="fixed inset-0 z-[60] hidden items-center justify-center bg-[#0E1A35]/55 p-4" id="dialog-overlay">
+<!-- Unpublish / Publish Dialog -->
+<div aria-labelledby="unpublish-dialog-title" aria-modal="true" class="hidden w-full max-w-[440px] rounded-[24px] bg-white p-6" id="unpublish-dialog" role="dialog">
+<div class="flex h-11 w-11 items-center justify-center rounded-full bg-[#EEF3FF] text-[#1E60D5]">
+<span class="material-symbols-outlined text-[22px]" id="unpublish-dialog-icon">visibility_off</span>
+</div>
+<h3 class="font-fraunces mt-4 text-[22px] leading-tight text-[#0E1A35]" id="unpublish-dialog-title">Unpublish this job?</h3>
+<p class="mt-2 text-[14px] leading-relaxed text-[#0E1A35]/70" id="unpublish-dialog-desc">Relationship Manager, Jaipur will be hidden from candidates and saved as a draft. Its 64 applications are kept.</p>
+<div class="mt-6 flex flex-wrap items-center justify-end gap-2.5">
+<button class="dialog-cancel inline-flex h-10 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">Cancel</button>
+<button class="inline-flex h-10 items-center justify-center rounded-full bg-[#1D63EB] px-5 text-[13px] font-semibold text-white hover:bg-[#123FA8]" id="unpublish-dialog-confirm" type="button">Unpublish Job</button>
+</div>
+</div>
+<!-- Archive Dialog -->
+<div aria-labelledby="archive-dialog-title" aria-modal="true" class="hidden w-full max-w-[440px] rounded-[24px] bg-white p-6" id="archive-dialog" role="dialog">
+<div class="flex h-11 w-11 items-center justify-center rounded-full bg-[#EEF3FF] text-[#1E60D5]">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+</div>
+<h3 class="font-fraunces mt-4 text-[22px] leading-tight text-[#0E1A35]" id="archive-dialog-title">Archive this job?</h3>
+<p class="mt-2 text-[14px] leading-relaxed text-[#0E1A35]/70" id="archive-dialog-desc"></p>
+<div class="mt-6 flex flex-wrap items-center justify-end gap-2.5">
+<button class="dialog-cancel inline-flex h-10 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">Cancel</button>
+<button class="dialog-confirm inline-flex h-10 items-center justify-center rounded-full bg-[#1D63EB] px-5 text-[13px] font-semibold text-white hover:bg-[#123FA8]" type="button">Archive Job</button>
+</div>
+</div>
+<!-- Delete Dialog -->
+<div aria-labelledby="delete-dialog-title" aria-modal="true" class="hidden w-full max-w-[440px] rounded-[24px] bg-white p-6" id="delete-dialog" role="dialog">
+<div class="flex h-11 w-11 items-center justify-center rounded-full bg-[#F3ECDF] text-[#0E1A35]">
+<span class="material-symbols-outlined text-[22px]">delete</span>
+</div>
+<h3 class="font-fraunces mt-4 text-[22px] leading-tight text-[#0E1A35]" id="delete-dialog-title">Delete this job?</h3>
+<p class="mt-2 text-[14px] leading-relaxed text-[#0E1A35]/70" id="delete-dialog-desc"></p>
+<div class="mt-6 flex flex-wrap items-center justify-end gap-2.5">
+<button class="dialog-cancel inline-flex h-10 items-center justify-center rounded-full border border-[#0E1A35]/20 bg-white px-5 text-[13px] font-semibold text-[#0E1A35] hover:bg-[#EEF3FF]" type="button">Cancel</button>
+<button class="dialog-confirm inline-flex h-10 items-center justify-center rounded-full bg-[#0E1A35] px-5 text-[13px] font-semibold text-white" type="button">Delete Job</button>
+</div>
+</div>
+</div>
+<script>
+    // Saved job state
+    const jobState = {
+      title: 'Relationship Manager',
+      companyDept: 'Aravali Wealth Partners / Private Clients',
+      category: 'Wealth Management',
+      employmentType: 'Full-time',
+      openings: 2,
+      description: "You will manage a group of existing investors and build relationships with new ones referred by the branch. Most of your time goes into understanding each client's goals and keeping their portfolio in line with them.",
+      qualifications: 'MBA Finance or graduate in any discipline, with NISM Series V-A',
+      skills: ['Mutual Funds', 'Client Relations', 'Portfolio Review'],
+      minExp: '3',
+      maxExp: '5',
+      responsibilities: [
+        'Review client portfolios every quarter and suggest changes where goals or risk have shifted',
+        'Explain mutual fund, bond and fixed income options in plain language',
+        'Grow assets under management through referrals and new client meetings',
+        'Keep client records, KYC and suitability notes complete and up to date'
+      ],
+      location: 'Jaipur, Rajasthan',
+      workMode: 'On-site',
+      minCtc: '6,00,000',
+      maxCtc: '8,50,000',
+      salaryPeriod: 'Per year',
+      showSalary: true,
+      deadline: '15 Jan 2027',
+      status: 'Published',
+      instructions: 'Attach your latest resume and your NISM certificate. Shortlisted candidates get a call within 7 working days.'
+    };
+
+    let editSkillsTemp = [...jobState.skills];
+    let editWorkModeTemp = jobState.workMode;
+    let editShowSalaryTemp = jobState.showSalary;
+    let editStatusTemp = jobState.status;
+    let toastTimer = null;
+
+    function showToast() {
+      const toast = document.getElementById('update-toast');
+      if (!toast) return;
+      toast.classList.remove('hidden');
+      toast.classList.add('inline-flex');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.add('hidden');
+        toast.classList.remove('inline-flex');
+      }, 4000);
+    }
+
+    function parseINR(str) {
+      const num = parseInt(String(str).replace(/[^0-9]/g, ''), 10);
+      return isNaN(num) ? 0 : num;
+    }
+
+    function formatIndianNumber(val) {
+      const digits = String(val).replace(/[^0-9]/g, '');
+      if (!digits) return '';
+      return Number(digits).toLocaleString('en-IN');
+    }
+
+    function formatLPA(minStr, maxStr) {
+      const minNum = parseINR(minStr) / 100000;
+      const maxNum = parseINR(maxStr) / 100000;
+      const fmt = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, ''));
+      return '₹' + fmt(minNum) + '–' + fmt(maxNum) + ' LPA';
+    }
+
+    function setFieldError(inputEl, errorEl, hasError, msg) {
+      if (hasError) {
+        if (inputEl) {
+          inputEl.classList.remove('border-[#0E1A35]/20', 'border-[#1D63EB]');
+          inputEl.classList.add('border-[1.5px]', 'border-[#9A6A12]');
+        }
+        if (errorEl) {
+          if (msg) {
+            const span = errorEl.querySelector('span:last-child');
+            if (span) span.textContent = msg;
+          }
+          errorEl.classList.remove('hidden');
+          errorEl.classList.add('flex');
+        }
+      } else {
+        if (inputEl) {
+          inputEl.classList.remove('border-[1.5px]', 'border-[#9A6A12]');
+          inputEl.classList.add('border-[#0E1A35]/20');
+        }
+        if (errorEl) {
+          errorEl.classList.add('hidden');
+          errorEl.classList.remove('flex');
+        }
+      }
+    }
+
+    function renderEditSkills() {
+      const container = document.getElementById('edit-skills-chips');
+      if (!container) return;
+      container.innerHTML = '';
+      editSkillsTemp.forEach(function (skill, idx) {
+        const chip = document.createElement('span');
+        chip.className = 'inline-flex items-center gap-1.5 rounded-full bg-white border border-[#0E1A35]/15 px-3.5 py-1.5 text-[13px] font-medium text-[#0E1A35]';
+        chip.innerHTML = '<span></span><button type="button" aria-label="Remove skill" class="flex items-center text-[#0E1A35]/60 hover:text-[#0E1A35]"><span class="material-symbols-outlined text-[16px]">close</span></button>';
+        chip.querySelector('span').textContent = skill;
+        chip.querySelector('button').addEventListener('click', function () {
+          editSkillsTemp.splice(idx, 1);
+          renderEditSkills();
+        });
+        container.appendChild(chip);
+      });
+    }
+
+    function syncWorkModeCards() {
+      document.querySelectorAll('.work-mode-card').forEach(function (card) {
+        const val = card.getAttribute('data-value');
+        const icon = card.querySelector('.material-symbols-outlined');
+        if (val === editWorkModeTemp) {
+          card.classList.remove('border', 'border-[#0E1A35]/20', 'font-medium', 'text-[#0E1A35]');
+          card.classList.add('border-[1.5px]', 'border-[#1D63EB]', 'font-semibold', 'text-[#123FA8]');
+          if (icon) { icon.classList.remove('text-[#1E60D5]'); icon.classList.add('text-[#1D63EB]'); }
+        } else {
+          card.classList.remove('border-[1.5px]', 'border-[#1D63EB]', 'font-semibold', 'text-[#123FA8]');
+          card.classList.add('border', 'border-[#0E1A35]/20', 'font-medium', 'text-[#0E1A35]');
+          if (icon) { icon.classList.remove('text-[#1D63EB]'); icon.classList.add('text-[#1E60D5]'); }
+        }
+      });
+    }
+
+    function syncShowSalarySwitch() {
+      const sw = document.getElementById('input-show-salary-switch');
+      const thumb = document.getElementById('input-show-salary-thumb');
+      const lbl = document.getElementById('input-show-salary-label');
+      if (!sw || !thumb || !lbl) return;
+      sw.setAttribute('aria-checked', String(editShowSalaryTemp));
+      if (editShowSalaryTemp) {
+        sw.classList.remove('bg-[#0E1A35]/25');
+        sw.classList.add('bg-[#1D63EB]');
+        thumb.classList.remove('translate-x-1');
+        thumb.classList.add('translate-x-6');
+        lbl.textContent = 'Yes';
+      } else {
+        sw.classList.remove('bg-[#1D63EB]');
+        sw.classList.add('bg-[#0E1A35]/25');
+        thumb.classList.remove('translate-x-6');
+        thumb.classList.add('translate-x-1');
+        lbl.textContent = 'No';
+      }
+    }
+
+    function syncStatusSegmented() {
+      document.querySelectorAll('.status-seg-btn').forEach(function (btn) {
+        const st = btn.getAttribute('data-status');
+        if (st === editStatusTemp) {
+          btn.classList.add('bg-[#1D63EB]', 'text-white');
+          btn.classList.remove('text-[#0E1A35]/70');
+        } else {
+          btn.classList.remove('bg-[#1D63EB]', 'text-white');
+          btn.classList.add('text-[#0E1A35]/70');
+        }
+      });
+    }
+
+    function applyStatusToUI(newStatus) {
+      jobState.status = newStatus;
+      editStatusTemp = newStatus;
+      const headerPill = document.getElementById('header-status-pill');
+      const headerDot = document.getElementById('header-status-dot');
+      const headerText = document.getElementById('header-status-text');
+      const viewStatus = document.getElementById('view-job-status');
+      const listingStatus = document.getElementById('listing-status');
+      const toggleIcon = document.getElementById('header-toggle-publish-icon');
+      const toggleLabel = document.getElementById('header-toggle-publish-label');
+
+      if (newStatus === 'Published') {
+        headerPill.className = 'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[12px] font-semibold text-[#123FA8]';
+        headerDot.className = 'h-1.5 w-1.5 rounded-full bg-[#1D63EB]';
+        headerText.textContent = 'Published';
+        if (toggleIcon) toggleIcon.textContent = 'visibility_off';
+        if (toggleLabel) toggleLabel.textContent = 'Unpublish';
+      } else {
+        headerPill.className = 'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#F3ECDF] px-2.5 py-1 text-[12px] font-semibold text-[#0E1A35]';
+        headerDot.className = 'h-1.5 w-1.5 rounded-full bg-[#D99A2B]';
+        headerText.textContent = 'Draft';
+        if (toggleIcon) toggleIcon.textContent = 'publish';
+        if (toggleLabel) toggleLabel.textContent = 'Publish';
+      }
+      if (viewStatus) viewStatus.textContent = newStatus;
+      if (listingStatus) listingStatus.textContent = newStatus;
+      syncStatusSegmented();
+    }
+
+    function populateEditInputs(sectionNum) {
+      if (sectionNum === 1) {
+        document.getElementById('input-job-title').value = jobState.title;
+        document.getElementById('input-company-dept').value = jobState.companyDept;
+        document.getElementById('input-job-category').value = jobState.category;
+        document.getElementById('input-employment-type').value = jobState.employmentType;
+        document.getElementById('input-openings').value = jobState.openings;
+        document.getElementById('input-job-description').value = jobState.description;
+        setFieldError(document.getElementById('input-job-title'), document.getElementById('error-job-title'), false);
+        setFieldError(document.getElementById('input-company-dept'), document.getElementById('error-company-dept'), false);
+        setFieldError(document.getElementById('input-openings'), document.getElementById('error-openings'), false);
+        setFieldError(document.getElementById('input-job-description'), document.getElementById('error-job-description'), false);
+      } else if (sectionNum === 2) {
+        document.getElementById('input-qualifications').value = jobState.qualifications;
+        editSkillsTemp = [...jobState.skills];
+        renderEditSkills();
+        document.getElementById('input-min-exp').value = jobState.minExp;
+        document.getElementById('input-max-exp').value = jobState.maxExp;
+        document.getElementById('input-responsibilities').value = jobState.responsibilities.join('\n');
+        setFieldError(document.getElementById('input-qualifications'), document.getElementById('error-qualifications'), false);
+        setFieldError(document.getElementById('input-skill-add'), document.getElementById('error-skills'), false);
+        setFieldError(document.getElementById('input-max-exp'), document.getElementById('error-max-exp'), false);
+        setFieldError(document.getElementById('input-responsibilities'), document.getElementById('error-responsibilities'), false);
+      } else if (sectionNum === 3) {
+        document.getElementById('input-location').value = jobState.location;
+        editWorkModeTemp = jobState.workMode;
+        syncWorkModeCards();
+        setFieldError(document.getElementById('input-location'), document.getElementById('error-location'), false);
+      } else if (sectionNum === 4) {
+        document.getElementById('input-min-ctc').value = jobState.minCtc;
+        document.getElementById('input-max-ctc').value = jobState.maxCtc;
+        document.getElementById('input-salary-period').value = jobState.salaryPeriod;
+        editShowSalaryTemp = jobState.showSalary;
+        syncShowSalarySwitch();
+        const helper = document.getElementById('helper-max-ctc');
+        if (helper) helper.classList.add('hidden');
+        setFieldError(document.getElementById('input-min-ctc'), document.getElementById('error-min-ctc'), false);
+        setFieldError(document.getElementById('input-max-ctc'), document.getElementById('error-max-ctc'), false);
+      } else if (sectionNum === 5) {
+        document.getElementById('input-deadline').value = jobState.deadline;
+        editStatusTemp = jobState.status;
+        syncStatusSegmented();
+        document.getElementById('input-instructions').value = jobState.instructions;
+        setFieldError(document.getElementById('input-deadline'), document.getElementById('error-deadline'), false);
+      }
+    }
+
+    function enterEditMode(sectionNum) {
+      populateEditInputs(sectionNum);
+      document.getElementById('section-' + sectionNum + '-view').classList.add('hidden');
+      document.getElementById('section-' + sectionNum + '-edit').classList.remove('hidden');
+    }
+
+    function cancelEditMode(sectionNum) {
+      populateEditInputs(sectionNum);
+      document.getElementById('section-' + sectionNum + '-edit').classList.add('hidden');
+      document.getElementById('section-' + sectionNum + '-view').classList.remove('hidden');
+    }
+
+    function updateSection(sectionNum) {
+      let valid = true;
+
+      if (sectionNum === 1) {
+        const titleEl = document.getElementById('input-job-title');
+        const compEl = document.getElementById('input-company-dept');
+        const catEl = document.getElementById('input-job-category');
+        const empEl = document.getElementById('input-employment-type');
+        const openEl = document.getElementById('input-openings');
+        const descEl = document.getElementById('input-job-description');
+
+        if (!titleEl.value.trim()) { setFieldError(titleEl, document.getElementById('error-job-title'), true); valid = false; } else { setFieldError(titleEl, document.getElementById('error-job-title'), false); }
+        if (!compEl.value.trim()) { setFieldError(compEl, document.getElementById('error-company-dept'), true); valid = false; } else { setFieldError(compEl, document.getElementById('error-company-dept'), false); }
+        const openNum = parseInt(openEl.value, 10);
+        if (isNaN(openNum) || openNum < 1) { setFieldError(openEl, document.getElementById('error-openings'), true); valid = false; } else { setFieldError(openEl, document.getElementById('error-openings'), false); }
+        if (!descEl.value.trim()) { setFieldError(descEl, document.getElementById('error-job-description'), true); valid = false; } else { setFieldError(descEl, document.getElementById('error-job-description'), false); }
+
+        if (!valid) return;
+
+        jobState.title = titleEl.value.trim();
+        jobState.companyDept = compEl.value.trim();
+        jobState.category = catEl.value;
+        jobState.employmentType = empEl.value;
+        jobState.openings = openNum;
+        jobState.description = descEl.value.trim();
+
+        document.getElementById('view-job-title').textContent = jobState.title;
+        document.getElementById('view-company-dept').textContent = jobState.companyDept;
+        document.getElementById('view-job-category').textContent = jobState.category;
+        document.getElementById('view-employment-type').textContent = jobState.employmentType;
+        document.getElementById('view-openings').textContent = String(jobState.openings);
+        document.getElementById('view-job-description').textContent = jobState.description;
+
+        document.getElementById('header-job-title').textContent = jobState.title;
+        document.getElementById('breadcrumb-job-title').textContent = jobState.title;
+        document.getElementById('header-company-dept').textContent = jobState.companyDept;
+        document.getElementById('fact-category').textContent = jobState.category;
+        document.getElementById('fact-employment-type').textContent = jobState.employmentType;
+        document.getElementById('fact-openings').textContent = String(jobState.openings);
+      } else if (sectionNum === 2) {
+        const qualEl = document.getElementById('input-qualifications');
+        const skillInputEl = document.getElementById('input-skill-add');
+        const minExpEl = document.getElementById('input-min-exp');
+        const maxExpEl = document.getElementById('input-max-exp');
+        const respEl = document.getElementById('input-responsibilities');
+
+        if (!qualEl.value.trim()) { setFieldError(qualEl, document.getElementById('error-qualifications'), true); valid = false; } else { setFieldError(qualEl, document.getElementById('error-qualifications'), false); }
+        if (editSkillsTemp.length === 0) { setFieldError(skillInputEl, document.getElementById('error-skills'), true); valid = false; } else { setFieldError(skillInputEl, document.getElementById('error-skills'), false); }
+        if (parseInt(maxExpEl.value, 10) <= parseInt(minExpEl.value, 10)) {
+          setFieldError(maxExpEl, document.getElementById('error-max-exp'), true);
+          valid = false;
+        } else {
+          setFieldError(maxExpEl, document.getElementById('error-max-exp'), false);
+        }
+        const respLines = respEl.value.split('\n').map(s => s.trim()).filter(Boolean);
+        if (respLines.length === 0) { setFieldError(respEl, document.getElementById('error-responsibilities'), true); valid = false; } else { setFieldError(respEl, document.getElementById('error-responsibilities'), false); }
+
+        if (!valid) return;
+
+        jobState.qualifications = qualEl.value.trim();
+        jobState.skills = [...editSkillsTemp];
+        jobState.minExp = minExpEl.value;
+        jobState.maxExp = maxExpEl.value;
+        jobState.responsibilities = respLines;
+
+        document.getElementById('view-qualifications').textContent = jobState.qualifications;
+        const skillsList = document.getElementById('view-skills-list');
+        skillsList.innerHTML = '';
+        jobState.skills.forEach(function (s) {
+          const pill = document.createElement('span');
+          pill.className = 'inline-flex items-center rounded-full bg-[#EEF3FF] px-3.5 py-1.5 text-[13px] font-medium text-[#0E1A35]';
+          pill.textContent = s;
+          skillsList.appendChild(pill);
+        });
+        document.getElementById('view-min-exp').textContent = jobState.minExp === '0' ? 'Fresher' : jobState.minExp + (jobState.minExp === '1' ? ' year' : ' years');
+        document.getElementById('view-max-exp').textContent = jobState.maxExp + (jobState.maxExp === '1' ? ' year' : ' years');
+        document.getElementById('fact-experience').textContent = jobState.minExp + '–' + jobState.maxExp + ' yrs';
+
+        const respList = document.getElementById('view-responsibilities-list');
+        respList.innerHTML = '';
+        jobState.responsibilities.forEach(function (r) {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-3';
+          li.innerHTML = '<span aria-hidden="true" class="mt-[11px] h-[2px] w-[12px] shrink-0 bg-[#D99A2B]"></span><span></span>';
+          li.querySelector('span:last-child').textContent = r;
+          respList.appendChild(li);
+        });
+      } else if (sectionNum === 3) {
+        const locEl = document.getElementById('input-location');
+        if (!locEl.value.trim()) { setFieldError(locEl, document.getElementById('error-location'), true); valid = false; } else { setFieldError(locEl, document.getElementById('error-location'), false); }
+        if (!valid) return;
+
+        jobState.location = locEl.value.trim();
+        jobState.workMode = editWorkModeTemp;
+
+        document.getElementById('view-location').textContent = jobState.location;
+        document.getElementById('view-work-mode').textContent = jobState.workMode;
+        document.getElementById('fact-location').textContent = jobState.location;
+        document.getElementById('fact-work-mode').textContent = jobState.workMode;
+      } else if (sectionNum === 4) {
+        const minCtcEl = document.getElementById('input-min-ctc');
+        const maxCtcEl = document.getElementById('input-max-ctc');
+        const periodEl = document.getElementById('input-salary-period');
+        const helper = document.getElementById('helper-max-ctc');
+        if (helper) helper.classList.add('hidden');
+
+        if (!minCtcEl.value.trim()) { setFieldError(minCtcEl, document.getElementById('error-min-ctc'), true); valid = false; } else { setFieldError(minCtcEl, document.getElementById('error-min-ctc'), false); }
+        if (!maxCtcEl.value.trim()) {
+          setFieldError(maxCtcEl, document.getElementById('error-max-ctc'), true, 'This field is required.');
+          valid = false;
+        } else {
+          const minVal = parseINR(minCtcEl.value);
+          const maxVal = parseINR(maxCtcEl.value);
+          if (maxVal <= minVal) {
+            setFieldError(maxCtcEl, document.getElementById('error-max-ctc'), true, 'Maximum CTC must be more than the minimum.');
+            valid = false;
+          } else {
+            setFieldError(maxCtcEl, document.getElementById('error-max-ctc'), false);
+          }
+        }
+        if (!valid) return;
+
+        jobState.minCtc = formatIndianNumber(minCtcEl.value);
+        jobState.maxCtc = formatIndianNumber(maxCtcEl.value);
+        jobState.salaryPeriod = periodEl.value;
+        jobState.showSalary = editShowSalaryTemp;
+
+        document.getElementById('view-min-ctc').textContent = '₹' + jobState.minCtc;
+        document.getElementById('view-max-ctc').textContent = '₹' + jobState.maxCtc;
+        document.getElementById('view-salary-period').textContent = jobState.salaryPeriod;
+        document.getElementById('view-show-salary').textContent = jobState.showSalary ? 'Yes' : 'No';
+        document.getElementById('fact-ctc').textContent = formatLPA(jobState.minCtc, jobState.maxCtc);
+        document.getElementById('listing-salary-public').textContent = jobState.showSalary ? 'Yes' : 'No';
+        document.getElementById('listing-salary-period').textContent = jobState.salaryPeriod;
+      } else if (sectionNum === 5) {
+        const deadEl = document.getElementById('input-deadline');
+        const instEl = document.getElementById('input-instructions');
+        if (!deadEl.value.trim()) { setFieldError(deadEl, document.getElementById('error-deadline'), true); valid = false; } else { setFieldError(deadEl, document.getElementById('error-deadline'), false); }
+        if (!valid) return;
+
+        jobState.deadline = deadEl.value.trim();
+        jobState.instructions = instEl.value.trim();
+        applyStatusToUI(editStatusTemp);
+
+        document.getElementById('view-deadline').textContent = jobState.deadline;
+        document.getElementById('view-instructions').textContent = jobState.instructions;
+        document.getElementById('fact-deadline').textContent = jobState.deadline;
+      }
+
+      document.getElementById('section-' + sectionNum + '-edit').classList.add('hidden');
+      document.getElementById('section-' + sectionNum + '-view').classList.remove('hidden');
+      showToast();
+    }
+
+    (function () {
+      const profileBtn = document.getElementById('profile-menu-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      const sidebar = document.getElementById('sidebar');
+      const sidebarOpen = document.getElementById('sidebar-open');
+      const sidebarClose = document.getElementById('sidebar-close');
+      const backdrop = document.getElementById('sidebar-backdrop');
+
+      if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = !profileDropdown.classList.contains('hidden');
+          profileDropdown.classList.toggle('hidden', isOpen);
+          profileBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!profileDropdown.contains(e.target) && !profileBtn.contains(e.target)) {
+            profileDropdown.classList.add('hidden');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      function openDrawer() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+
+      function closeDrawer() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      if (sidebarOpen) sidebarOpen.addEventListener('click', openDrawer);
+      if (sidebarClose) sidebarClose.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+      // Indian digit grouping while typing in Minimum CTC and Maximum CTC
+      ['input-min-ctc', 'input-max-ctc'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', function () {
+            this.value = formatIndianNumber(this.value);
+          });
+        }
+      });
+
+      // Header "Edit Job" puts all 5 sections in EDIT state and scrolls smoothly
+      const headerEditAllBtn = document.getElementById('header-edit-all-btn');
+      if (headerEditAllBtn) {
+        headerEditAllBtn.addEventListener('click', function () {
+          [1, 2, 3, 4, 5].forEach(function (n) {
+            if (document.getElementById('section-' + n + '-edit').classList.contains('hidden')) {
+              enterEditMode(n);
+            }
+          });
+          document.getElementById('section-1').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      // Skill add
+      const addSkillBtn = document.getElementById('btn-add-skill');
+      const addSkillInput = document.getElementById('input-skill-add');
+      if (addSkillBtn && addSkillInput) {
+        addSkillBtn.addEventListener('click', function () {
+          const val = addSkillInput.value.trim();
+          if (val && !editSkillsTemp.includes(val)) {
+            editSkillsTemp.push(val);
+            addSkillInput.value = '';
+            renderEditSkills();
+          }
+        });
+      }
+
+      // Work mode cards
+      document.querySelectorAll('.work-mode-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          editWorkModeTemp = card.getAttribute('data-value');
+          syncWorkModeCards();
+        });
+      });
+
+      // Show salary switch
+      const salarySwitch = document.getElementById('input-show-salary-switch');
+      if (salarySwitch) {
+        salarySwitch.addEventListener('click', function () {
+          editShowSalaryTemp = !editShowSalaryTemp;
+          syncShowSalarySwitch();
+        });
+      }
+
+      // Job status segmented control
+      document.querySelectorAll('.status-seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          editStatusTemp = btn.getAttribute('data-status');
+          syncStatusSegmented();
+        });
+      });
+
+      // Header three-dot dropdown menu
+      const headerMoreBtn = document.getElementById('header-more-btn');
+      const headerMoreMenu = document.getElementById('header-more-menu');
+
+      function closeHeaderMoreMenu() {
+        if (headerMoreMenu && headerMoreBtn) {
+          headerMoreMenu.classList.add('hidden');
+          headerMoreBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      if (headerMoreBtn && headerMoreMenu) {
+        headerMoreBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = !headerMoreMenu.classList.contains('hidden');
+          headerMoreMenu.classList.toggle('hidden', isOpen);
+          headerMoreBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!headerMoreMenu.contains(e.target) && !headerMoreBtn.contains(e.target)) {
+            closeHeaderMoreMenu();
+          }
+        });
+      }
+
+      // Confirmation dialogs
+      const dialogOverlay = document.getElementById('dialog-overlay');
+      const unpublishDialog = document.getElementById('unpublish-dialog');
+      const archiveDialog = document.getElementById('archive-dialog');
+      const deleteDialog = document.getElementById('delete-dialog');
+      const archiveDesc = document.getElementById('archive-dialog-desc');
+      const deleteDesc = document.getElementById('delete-dialog-desc');
+
+      function openDialog(type) {
+        closeHeaderMoreMenu();
+        dialogOverlay.classList.remove('hidden');
+        dialogOverlay.classList.add('flex');
+        unpublishDialog.classList.add('hidden');
+        archiveDialog.classList.add('hidden');
+        deleteDialog.classList.add('hidden');
+
+        const shortLoc = jobState.location.split(',')[0].trim();
+
+        if (type === 'toggle-publish') {
+          const icon = document.getElementById('unpublish-dialog-icon');
+          const title = document.getElementById('unpublish-dialog-title');
+          const desc = document.getElementById('unpublish-dialog-desc');
+          const confirmBtn = document.getElementById('unpublish-dialog-confirm');
+
+          if (jobState.status === 'Published') {
+            icon.textContent = 'visibility_off';
+            title.textContent = 'Unpublish this job?';
+            desc.textContent = jobState.title + ', ' + shortLoc + ' will be hidden from candidates and saved as a draft. Its 64 applications are kept.';
+            confirmBtn.textContent = 'Unpublish Job';
+          } else {
+            icon.textContent = 'publish';
+            title.textContent = 'Publish this job?';
+            desc.textContent = jobState.title + ', ' + shortLoc + ' will be visible to candidates on the website straight away.';
+            confirmBtn.textContent = 'Publish Job';
+          }
+          unpublishDialog.classList.remove('hidden');
+        } else if (type === 'archive') {
+          archiveDesc.textContent = jobState.title + ', ' + shortLoc + ' will be removed from the website. Its 64 applications are kept and you can publish it again.';
+          archiveDialog.classList.remove('hidden');
+        } else if (type === 'delete') {
+          deleteDesc.textContent = jobState.title + ', ' + shortLoc + ' and its 64 applications will be permanently removed. This cannot be undone.';
+          deleteDialog.classList.remove('hidden');
+        }
+      }
+
+      function closeDialogs() {
+        dialogOverlay.classList.add('hidden');
+        dialogOverlay.classList.remove('flex');
+        unpublishDialog.classList.add('hidden');
+        archiveDialog.classList.add('hidden');
+        deleteDialog.classList.add('hidden');
+      }
+
+      const togglePublishBtn = document.getElementById('header-action-toggle-publish');
+      const archiveBtn = document.getElementById('header-action-archive');
+      const deleteBtn = document.getElementById('header-action-delete');
+      const unpublishConfirmBtn = document.getElementById('unpublish-dialog-confirm');
+
+      if (togglePublishBtn) {
+        togglePublishBtn.addEventListener('click', function () {
+          openDialog('toggle-publish');
+        });
+      }
+
+      if (unpublishConfirmBtn) {
+        unpublishConfirmBtn.addEventListener('click', function () {
+          const nextStatus = jobState.status === 'Published' ? 'Draft' : 'Published';
+          applyStatusToUI(nextStatus);
+          closeDialogs();
+        });
+      }
+
+      if (archiveBtn) {
+        archiveBtn.addEventListener('click', function () {
+          openDialog('archive');
+        });
+      }
+
+      if (deleteBtn) {
+        deleteBtn.addEventListener('click', function () {
+          openDialog('delete');
+        });
+      }
+
+      document.querySelectorAll('.dialog-cancel, .dialog-confirm').forEach(function (btn) {
+        btn.addEventListener('click', closeDialogs);
+      });
+
+      dialogOverlay.addEventListener('click', function (e) {
+        if (e.target === dialogOverlay) {
+          closeDialogs();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeHeaderMoreMenu();
+          closeDialogs();
+        }
+      });
+    })();
+  </script>
+</body></html>
