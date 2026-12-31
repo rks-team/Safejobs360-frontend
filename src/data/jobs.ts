@@ -21,6 +21,27 @@ export type Job = {
   goodToHave: string[];
 };
 
+export type BackendJob = {
+  _id: string;
+  title: string;
+  company: string;
+  category: string;
+  location: string;
+  jobType: string;
+  mode: string;
+  education: string;
+  skills: string[];
+  minExperience: number;
+  maxExperience: number;
+  minCtc?: number;
+  maxCtc?: number;
+  description: string;
+  qualifications?: string;
+  responsibilities?: string;
+  deadline?: string | null;
+  createdAt: string;
+};
+
 export const jobs: Job[] = [
   {
     id: 1,

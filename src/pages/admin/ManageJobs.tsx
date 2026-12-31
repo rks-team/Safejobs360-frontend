@@ -529,7 +529,7 @@ function JobRow({ job, ...actions }: { job: Job } & JobActions) {
         <Detail label="Category" className="min-[1200px]:order-2">
           {job.category}
         </Detail>
-        <Detail label="Location" className="whitespace-nowrap min-[1200px]:order-3">
+        <Detail label="Location" className="break-words min-[1200px]:order-3">
           {job.location}
         </Detail>
         <Detail label="Type" className="whitespace-nowrap min-[1200px]:order-4">
@@ -772,8 +772,8 @@ export function ManageJobs() {
     loadJobs()
   },[]);
 
-  const categories = [...new Set(jobs.map((job)=> job.category))].sort();
-  const locations = [...new Set(jobs.map((job)=> job.location))].sort();
+  const categories = [...new Set(jobs.map((job)=> job.category).filter(Boolean))].sort();
+  const locations = [...new Set(jobs.map((job)=> job.location).filter(Boolean))].sort();
 
   const counts = { All: 0 } as Record<StatusFilter, number>;
   for (const s of statuses) {

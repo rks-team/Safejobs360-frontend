@@ -1,5 +1,6 @@
 import * as React from "react";
-import { Link } from "react-router-dom";
+import { Link,useNavigate } from "react-router-dom";
+import axios from "axios";
 import {
   Building,
   Building2,
@@ -14,6 +15,8 @@ import {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { adminPaths } from "@/routes/adminPaths";
+import {api} from "@/lib/api";
+import {JOBS}from "@/lib/url";
 
 /* -------------------------------------------------------------------------- */
 /* Options                                                                    */
@@ -50,6 +53,7 @@ const maxExperienceOptions = [
   "15 years",
 ];
 const salaryPeriods = ["Per year", "Per month"];
+const educationLevels = ["12th pass", "Diploma", "Graduate", "Postgraduate", "CA / CS / CMA"];
 
 const workModes: { value: string; description: string; icon: LucideIcon }[] = [
   { value: "On-site", description: "At the office every day", icon: Building2 },
@@ -73,6 +77,7 @@ const emptyJob = {
   openings: "",
   description: "",
   qualifications: "",
+  education:"Graduate",
   skills: [] as string[],
   minExperience: "",
   maxExperience: "",
@@ -159,6 +164,36 @@ function validate(values: JobValues): Errors {
     }
   }
   return errors;
+}
+const toLakh = (value:string,period:string)=>{
+  const rupees = toNumber(value);
+  const perYear = period ==="Per month" ? rupees *12 : rupees;
+  return Math.round(perYear/1000)/100;
+}
+
+function toBackendJob(values: JobValues, status: string) {
+  return {
+    title: values.title,
+    company: values.company,
+    category: values.category,
+    location: values.location,
+    jobType: values.employmentType,
+    mode: values.workMode,
+    education: values.education,
+    skills: values.skills,
+    minExperience: toNumber(values.minExperience),
+    maxExperience: toNumber(values.maxExperience),
+    minCtc: toLakh(values.minCtc, values.salaryPeriod),
+    maxCtc: toLakh(values.maxCtc, values.salaryPeriod),
+    description: values.description,
+    openings: Number(values.openings) || 1,
+    qualifications: values.qualifications,
+    responsibilities: values.responsibilities,
+    showSalary: values.showSalary,
+    deadline: values.deadline,
+    instructions: values.instructions,
+    status,
+  };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -328,6 +363,7 @@ const focusRing = "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand";
 // The sidebar, top bar and footer line come from AdminLayout
 export function AddJob() {
   const [values, setValues] = React.useState(emptyJob);
+    const navigate = useNavigate();
   // Fields whose errors may be shown: filled in and left, or part of a save attempt
   const [checked, setChecked] = React.useState<FieldName[]>([]);
 
@@ -406,18 +442,30 @@ export function AddJob() {
   };
 
   // TODO: send `values` to the admin API, then go to Manage Jobs
-  const publish = (event: React.FormEvent) => {
+  const publish = async(event: React.FormEvent) => {
     event.preventDefault();
     if (!check(fieldNames)) return;
-    setValue("status", "Published");
-    toast.info("The form is complete, but publishing isn't connected yet.");
+    try{
+      await api.post(JOBS.all, toBackendJob(values, "Published"));
+      toast.success("Job published .");
+      navigate(adminPaths.jobs);
+    }catch (error){
+      const message = axios.isAxiosError(error)&& error.response?.data?.message;
+      toast.error(message || "Could not publish the job");
+    }
   };
 
   // A draft can be incomplete; it only needs a title to be found again
-  const saveDraft = () => {
+  const saveDraft = async() => {
     if (!check(["title"])) return;
-    setValue("status", "Draft");
-    toast.info("Saving drafts isn't connected yet.");
+    try{
+    await api.post(JOBS.all,toBackendJob(values,"Draft"));
+    toast.success("Draft saved");
+    navigate(adminPaths.jobs);
+    }catch(error){
+      const message = axios.isAxiosError(error)&&error.response?.data?.message;
+      toast.error(message||"Could not save the draft")
+    }
   };
 
   return (
@@ -501,6 +549,9 @@ export function AddJob() {
               type="text"
               placeholder="For example: MBA Finance, B.Com, NISM Series V-A"
             />
+          </Field>
+          <Field name="education" label="Education" error = {errorOf("education")} wide>
+            {renderSelect("education",educationLevels)}
           </Field>
           <Field name="skills" label="Required Skills" error={errorOf("skills")} wide>
             <SkillsInput

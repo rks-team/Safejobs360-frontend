@@ -8,4 +8,5 @@ export const AUTH = {
 export const JOBS ={
   all : "/jobs",
   admin: "/jobs/admin",
+  one :(id:string)=>`/jobs/${id}`
 }
